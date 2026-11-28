@@ -114,7 +114,11 @@ cap spent; the 2026-W47 audit closed that week over budget on both lanes, 157 of
 encoding and output
 budget rather than in task complexity (round 61 theory mapping): the curve that bends with
 depth at constant load is the delivery curve, so the depth ceiling d* cannot be placed from
-accuracy (round 50, issue #71); the 2048 cap-bound panel premise is refuted on the current
+accuracy (round 50, issue #71). The 2026-11-24 exit-gate verdict that placed d* = 1 on OLMo 32B
+(#234) is refuted by round 87 (#65, #236): 3 items per level on 8 options gives a constant-answer
+floor of 1/3, the grid's only non-zero cell sits at that content-free floor (1/12 total, below the
+1/8 chance expectation), and the frozen trained_depth walk returns d_hat = 0 (no_mastery_case).
+The 2048 cap-bound panel premise is refuted on the current
 builds (issue #126) and the generator's k = 49 ceiling is an item-size artifact, not a depth
 ceiling (issue #129). The round-51 load-floor reading carries a forward-only erratum (issue
 #135). The per-firing ledgers and the round-by-round narrative are in
@@ -131,10 +135,13 @@ owed, #77), the refuted cap-bound panel premise (#126) and the entity-pool ceili
 item-size artifact (#129). The thesis program (study design execution on open-data models) is
 tracked in the [issue board](https://github.com/satwareAG-ironMike/reason-out-of-the-box/issues)
 under milestones M1 (protocol freeze + pre-registration, 2026-09-30) to M5 (paper + public
-release, 2027-04-30); as of 2026-11-22 the M1 computational-layer package is closed in-repo
+release, 2027-04-30); as of 2026-11-28 the M1 computational-layer package is closed in-repo
 (issue #11: version-lock manifest pinned, analysis-plan Addendum 1, GATES-M1 ledger) while the
 OSF/AsPredicted submission stays owner-gated and the M1 milestone stays open on the IRB path
 (#7), M2 (pilot #8, generator half issue #4 partly shipped) is past its 2026-10-31 due date and
-open, and M3 is due 2026-12-31; see [docs/next-investigations.md](docs/next-investigations.md).
+open: the 2026-11-24 exit-gate row recorded d* = 1 on OLMo 32B (#234), and round 87 (2026-11-25,
+#236, landed as 1e21037) confronts it - the delivered d* grid meets no_mastery_case, d_hat = 0 at
+n = 3 per level against the rule's n = 40 calibration pool, and the censored pilot archive is a
+delivery failure, so d* = 1 is not certified; and M3 is due 2026-12-31; see [docs/next-investigations.md](docs/next-investigations.md).
 University students can join the thesis program: apply via bewerbung@satware.com or
 message https://github.com/satwareAG-ironMike.

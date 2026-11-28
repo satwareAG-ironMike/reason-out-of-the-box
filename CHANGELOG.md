@@ -30,6 +30,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-11-28 (doc collection: M2/d* status alignment, issue #83): the README M2 milestone
+row and the d* refutation row are synced with the 2026-11-24 exit-gate row (#234) and round 87
+(#236, #65); the M1 as-of date moves from 2026-11-22 to 2026-11-28.
+
 ### 2026-11-26 (M2 exit-gate sidecar, issue #234): verdict and raw d* grid for the p8-pilot run
 - `runs/p8-pilot-2026-11-24-olmo32b-pythia28b/dstar-verdict.md`: the M2
   exit-gate verdict as a dated sidecar record - all three gate criteria MET
