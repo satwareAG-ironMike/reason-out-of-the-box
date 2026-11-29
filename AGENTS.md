@@ -118,8 +118,9 @@ When the user requests a durable behavior change, record it here or in the relev
   scan, and a serving-id guard (`scripts/check_serving_ids.py`, literal endpoint
   host:port (localhost, 127.x, IPv4) / named device host plus port / GGUF file
   names / quantization-tagged deployment labels / absolute home paths that carry a user name,
-  issues #85, #149 and #207; the guard also scans the push-range commit messages on `main`
-  and the PR title plus body - the squashed commits' own subjects and bodies are the third
+  issues #85, #149 and #207; the guard also scans the push-range commit messages on `main`,
+  the PR title plus body and the PR's own commit list on `pull_request` (issue #225) - the
+  squashed commits' own subjects and bodies are the third
   source a squash landing message composes from, issue #206). The first
   three are the ruleset-required checks; the serving-id guard job (owner go 2026-11-04) runs on
   every push to `main`, and on every PR, but is not in the ruleset's required list. The single
@@ -134,7 +135,8 @@ When the user requests a durable behavior change, record it here or in the relev
   copy in a dirty side-branch checkout is not the authority (2026-11-24 sweep: a stale local
   `check_pr_reviewer_verdict.py` passed a comment the real gate rejects).
 - Local git hooks (`hooks/`, installed via `bash hooks/install.sh` which sets
-  `core.hooksPath=hooks`): pre-commit = betterleaks scan of staged files + the house
+  `core.hooksPath=hooks`): pre-commit = a checkout-integrity probe that refuses a re-armed bare
+  shared checkout (issue #205) + betterleaks scan of staged files + the house
   quality checks; pre-push = full-history betterleaks scan + the full suite with
   selftests. The hooks are the early local gate; CI still enforces the pinned
   gitleaks full-history scan and the 3 ruleset-required checks
@@ -151,7 +153,8 @@ When the user requests a durable behavior change, record it here or in the relev
 - The automated repo-round family (tracker #83) runs via systemd user timers on the maintainer
   workstation; all runners live outside this repository (public-only rule: they hold the local
   inference pool and local state). Cadence: nightly research 02:00+04:00 (#65); daily PR review
-  06:30 (skill-verified validation of open PRs, merge-if-green); weekly maintenance Sun 05:00
+  21:30 (skill-verified validation of open PRs, merge-if-green; corrected from the stale 06:30
+  against the live timer, issue #240, verified 2026-11-29); weekly maintenance Sun 05:00
   (branch hygiene, deep PR pass); weekly doc collection Sun 08:00 (intro pages synced via the DOX
   closeout rules); weekly issue audit Sun 09:00 (open issues validated against in-repo
   knowledge). The merge gate is unchanged: branch + PR, the 3 ruleset-required checks green,
@@ -163,8 +166,9 @@ When the user requests a durable behavior change, record it here or in the relev
 | Path | Scope | File |
 |------|-------|------|
 | `archive/` | Paper archive: 141 entries, 19 thematic rounds, INDEX catalog and provenance standards | [AGENTS.md](archive/AGENTS.md) |
-| `generators/` | Condition-2 task generators (issue #4): digit matrices, k-hop ladders and the TRAP arithmetic arm (issue #77 T7) shipped; ladders mult_mult/dp_puzzle and ARC-style planned; seed policy, solvability and manifest contracts; permutation-calibrated leak gate, pinned issue #67 negative-control fixtures and the seed-paired shortcut probe (issue #67; a true matched pair is owed, issue #78) | [AGENTS.md](generators/AGENTS.md) |
-| `docs/` | Durable project documents (acceptance criteria, counterargument ledger with claim ladder C1-C5, study design, pre-registration package: analysis plan + registration skeleton + version-lock manifest (issue #11), IRB protocol draft (issue #7), agent-execution operating model + standards (issue #39), next investigations + thesis timeline, claim ledgers: Hinton-Lemoine, Marcus wall, insect-sentience threshold, round-level adversarial review records in review-rounds/); governed by root rules | - |
+| `generators/` | Condition-2 task generators (issue #4): digit matrices, k-hop ladders, the TRAP arithmetic arm (issue #77 T7) and the ARC-style grid arm shipped; ladders mult_mult/dp_puzzle planned; the contamination audit with the digit-matrix canary (issue #3, recall 1.0 calibrated on a Dolma v1.6 slice, Pile corpus access open); seed policy, solvability and manifest contracts; permutation-calibrated leak gate, pinned issue #67 negative-control fixtures and the seed-paired shortcut probe (issue #67; a true matched pair is owed, issue #78) | [AGENTS.md](generators/AGENTS.md) |
+| `docs/` | Durable project documents (acceptance criteria, counterargument ledger with claim ladder C1-C5, study design, pre-registration package: analysis plan + registration skeleton + version-lock manifest (issue #11), IRB protocol draft (issue #7), agent-execution operating model + standards (issue #39), activation-patching protocol (issue #6), next investigations + thesis timeline, claim ledgers: Hinton-Lemoine, Marcus wall, insect-sentience threshold, round-level adversarial review records in review-rounds/); governed by root rules | - |
+| `harness/` | The #5 inference harness: `config.json` as the single source of decoding and seed policy, `harness_run.py` dispatch with a documented raw archive; no child AGENTS.md yet | - |
 | `runs/` | Executed-run record: per-round manifests, raw per-prompt responses, calibration records, regeneration and battery scripts, independent verification records, round reports; immutable manifests, public-only artifacts, Executed/Reproduced/Validated labels | [AGENTS.md](runs/AGENTS.md) |
 | `scripts/` | `check_archive.py` archive consistency checker, `check_links.py` markdown link checker and `check_serving_ids.py` endpoint serving-id guard (issue #85; stdlib, each with `--selftest`); run all three before any closeout. The frozen-instrument guards `check_frozen_integrity.py` and `check_frozen_owner_go.py` (issue #194) run whenever a change touches `evaluation/frozen/` | - |
 | `evaluation/frozen/` | The frozen judge (issue #194): the decision rule, model pins, per-family verifiers, novelty backends, registered baselines, scorer and sha256 manifest that decide the README claim. Owner-merge-only lane; agents prepare and score, never merge or amend a threshold | [AGENTS.md](evaluation/frozen/AGENTS.md) |
