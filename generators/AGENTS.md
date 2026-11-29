@@ -4,7 +4,9 @@
 
 Task generators for study-design Condition 2 (novel, contamination-audited tasks,
 issue #4): digit matrices (Webb-style Raven analogues), compositional ladders
-(Faith-and-Fate style), ARC-style grid transforms. Generators are stdlib-only
+(Faith-and-Fate style), the TRAP arithmetic arm (issue #77 T7), ARC-style grid
+transforms, plus the contamination audit and its canary primitive (issue #3).
+Generators are stdlib-only
 Python with a `--selftest` negative control, matching `scripts/` house style.
 
 ## Ownership
@@ -44,6 +46,19 @@ land one PR at a time (Baby Steps).
   hop_chain item (the #77 leak class, the pinned issue #67 fixture shape) and asserts
   the family rejects it - the planted-defect negative control required of every
   generator selftest.
+- ARC arm `arc_grid.py` (issue #4, Condition 2 family "ARC-style"): a self-contained,
+  seed-hashed stand-in for the ARC-GEN (2511.00162) reference infrastructure. One transform
+  from a small grammar composed 1..K times over a random input grid (K = the depth knob
+  "number of composed transforms"); gold unique by construction; every item stamped `seed`
+  and `seed_hash` drawn from the study's held-out seed space so the contamination audit can
+  verify the study-design audit row "no leak via generator-seed hash".
+- Contamination audit `contamination_audit.py` + canary `digit_matrices_canary.py`
+  (issue #3): three matchers - exact n-gram, embedding, rule signature - over a corpus
+  slice, an item is a hit if ANY fires; the metric is planted-canary recall (issue #3's
+  acceptance criterion). The canary primitive is the digit-matrix recovery half (selftest
+  plants 2/2, negative control 0/2). Calibration status (2026-11-24): canary recall 1.0 on a
+  real Dolma v1.6 slice (1,194 MiB of OLMo training text), 0/10 pilot items hit; the Pile
+  side is a recorded corpus-access blocker, never an assumed pass.
 - Leak gate `audit_ladder_leaks.py`: permutation-calibrated, not an absolute floor.
   The null is the exact hit-count distribution of the best rule in the audited
   hypothesis class under label permutation (binomial weights over the bitmask
@@ -151,6 +166,10 @@ land one PR at a time (Baby Steps).
 - `python3 generators/digit_matrices.py --selftest`
 - `python3 generators/ladders.py --selftest`
 - `python3 generators/trap.py --selftest` (plants the #77 leaky hop_chain item and asserts the family rejects it)
+- `python3 generators/arc_grid.py --selftest` (determinism, unique gold, format, negative control)
+- `python3 generators/contamination_audit.py --selftest` (planted hit via exact_prompt +
+  rule_signature, clean corpus no-hit)
+- `python3 generators/digit_matrices_canary.py --selftest` (planted canary recall 2/2, negative control 0/2)
 - `python3 generators/audit_ladder_leaks.py --selftest` (10 controls, planted leak
   plus label-shuffle null)
 - `python3 generators/audit_ladder_leaks.py --audit-fixtures` (exit 0 required: the
