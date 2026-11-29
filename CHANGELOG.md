@@ -1,34 +1,30 @@
 # Changelog
 
-Al
-### 2026-11-24 (backfill: the 2026-11-20 cascade part 2, issue #192 - seven merged PRs with no entry)
-- `scripts/check_serving_ids.py` gained the home-path rule and the commit-range
-  (`--commits`) and PR-text (`--text`) scan modes (PR #163, squash `1545d59`): the
-  guard now scans the push-range commit messages and the PR title plus body, the
-  two additional sources a squash landing message composes from.
-- New CI job plus `scripts/check_pr_reviewer_verdict.py` (PR #171, squash
-  `05bbc52`): a `[pr-reviewer]` verdict at the exact head SHA is required before
-  merge; the merge gate is the fourth source of the house merge contract.
-- New CI job plus `scripts/check_workflow_syntax.py` (PR #172, squash `6a6f7d5`):
-  an unparsable `.github/workflows` YAML fails the required check, fail-loud on
-  workflow drift.
-- New CI job plus `scripts/check_no_agent_artifacts.py` and `.gitignore` rules
-  (PR #173, squash `f039756`): agent helper artifacts (`*.log`, merge scripts)
-  are refused in tracked files and the check runs as a CI job, not only as a hook
-  step.
-- `docs/counterarguments.md` gained the related-work rows and the Chollet and
-  Kambhampati counterarguments; `docs/next-investigations.md` the matching
-  consequences (PR #174, squash `be520c6`).
-- `docs/version-lock-manifest.md` Section 4c: OLMo 2 / Pythia model-card
-  metadata pinned via the HF Hub API (PR #188, squash `c85fdfe`).
-- `GATES-M1.md`: the owner ruling that accepts G5-G7 as goal-met at the #11
-  close (PR #190, squash `92b38f0`) - the later, stronger decision behind the
-  parked #189 note.
-
- notable changes to this project are documented here.
+All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+
+### 2026-11-29 (doc collection, issue #83): intro pages synced through round 87 and the M2 closeout
+- README.md: Status moved to round 87 (rounds 84/85/87 and the 2026-11-24 refreeze in tree;
+  dispatch resumed in 2026-W48; the 2026-11-27 cap-refused firings left no in-tree record,
+  issue #239); the cap-bound line rewritten to the refreeze verdict (the wall is back on the
+  current builds, the panel re-anchors to 5 dispatches, issue #126); the confirmatory track
+  recorded as unblocked (issue #196 closed, pythia-2.8b promoted, first pilot dispatch,
+  determinism gate passed); M2 aligned with the closed work packages #3-#6 and M3 gated on
+  Pile-slice corpus access (#234); the open-problems list swaps the #126 line for the harness
+  scoring and reproducibility defect (#237); the layout gained `evaluation/frozen/` and
+  `harness/` and the generators/docs rows name the ARC arm, the contamination audit and the
+  activation-patching protocol.
+- AGENTS.md (root): Child DOX Index generators and docs rows plus a `harness/` row; the
+  serving-id guard scans the PR's own commit list on `pull_request` (#225); the pre-commit
+  checkout-integrity probe (#230); the daily PR-review cadence corrected 06:30 -> 21:30
+  against the live timer (issue #240).
+- generators/AGENTS.md: local contracts and verification lines for `arc_grid.py`,
+  `contamination_audit.py` and `digit_matrices_canary.py` (issues #4 and #3, shipped #232/#233).
+- CHANGELOG.md: repaired the header sentence the 2026-11-24 backfill insert (`9aad33f`) split,
+  and re-seated that section in [Unreleased] at its landing order; the missing-entry family for
+  those landings stays tracked on #235.
 
 ### 2026-11-28 (doc collection: M2/d* status alignment, issue #83): the README M2 milestone
 row and the d* refutation row are synced with the 2026-11-24 exit-gate row (#234) and round 87
@@ -99,6 +95,31 @@ row and the d* refutation row are synced with the 2026-11-24 exit-gate row (#234
   The #8 pilot's canary-recovery gate runs on it: 0/10 recovered against the
   only locally-available slice (the repo's own public text, 222 KB). The
   real-corpus sweep over Dolma/Pile remains the named blocker on #3.
+
+
+### 2026-11-24 (backfill: the 2026-11-20 cascade part 2, issue #192 - seven merged PRs with no entry)
+- `scripts/check_serving_ids.py` gained the home-path rule and the commit-range
+  (`--commits`) and PR-text (`--text`) scan modes (PR #163, squash `1545d59`): the
+  guard now scans the push-range commit messages and the PR title plus body, the
+  two additional sources a squash landing message composes from.
+- New CI job plus `scripts/check_pr_reviewer_verdict.py` (PR #171, squash
+  `05bbc52`): a `[pr-reviewer]` verdict at the exact head SHA is required before
+  merge; the merge gate is the fourth source of the house merge contract.
+- New CI job plus `scripts/check_workflow_syntax.py` (PR #172, squash `6a6f7d5`):
+  an unparsable `.github/workflows` YAML fails the required check, fail-loud on
+  workflow drift.
+- New CI job plus `scripts/check_no_agent_artifacts.py` and `.gitignore` rules
+  (PR #173, squash `f039756`): agent helper artifacts (`*.log`, merge scripts)
+  are refused in tracked files and the check runs as a CI job, not only as a hook
+  step.
+- `docs/counterarguments.md` gained the related-work rows and the Chollet and
+  Kambhampati counterarguments; `docs/next-investigations.md` the matching
+  consequences (PR #174, squash `be520c6`).
+- `docs/version-lock-manifest.md` Section 4c: OLMo 2 / Pythia model-card
+  metadata pinned via the HF Hub API (PR #188, squash `c85fdfe`).
+- `GATES-M1.md`: the owner ruling that accepts G5-G7 as goal-met at the #11
+  close (PR #190, squash `92b38f0`) - the later, stronger decision behind the
+  parked #189 note.
 
 
 ### 2026-11-24 (panel re-freeze: issue #126, owner go executed in W48)
