@@ -30,6 +30,38 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-11-30 (nightly round 89, issue #65): the M2 d\* cell was never a measurement - the archived field is the prompt
+- `research/nightly-2026-11-30-0230/`: frozen gate (blob `f8956717b433f18389a798276cf3f35b76cb98b1df5e3d068cd12b2784f75f24`),
+  script with 43 selftest checks (9 labelled negative controls) plus `--check-readme`, `measure.json`
+  (pre-dispatch rate 48.68 tok/s, plan full k = 3), `prompts.jsonl` (the 12 prompt texts, keyed to
+  `raw.jsonl` by `prompt_sha256`), `raw.jsonl` (36 records), `budget-probe.jsonl` (2 records,
+  `registered: false`), `summary.json`. Spend 38 of the 40-prompt cap.
+- Content forensics on the tracked `runs/p8-pilot-2026-11-24-olmo32b-pythia28b/dstar3-grid-raw.jsonl`:
+  **all 12 `raw_content` values are byte-identical to the prompt**, not to any completion, and all
+  12 `parsed_answer` values equal the last digit-only token of that prompt. The single non-zero cell
+  (level 1, seed 21261124) is the collision between gold 3 and the last listed option `7: 3`;
+  `gold_equals_last_option_value` holds for exactly 1 of 12 records. The archived token fields are
+  prompt-derived too: `completion_tokens == prompt_tokens - 7` at every level. The `d* = 1` exit-gate
+  row (2026-11-24, #234) is therefore an absent measurement, not a disputed one, which supersedes
+  round 87's chance-floor grounds; #249 carries the erratum, filed comment 2026-11-30.
+- Prompt identity: 12/12 regenerated digests reproduce the archived `prompt_sha256` through
+  `generators/digit_matrices.py` at `seed_base = 20261124` and `harness/harness_run.py:grid_prompt`.
+- Identical-prompt self-agreement on the served model (#100): TARr = 1.000 with identical
+  completion-token counts over k = 3, and **TARa = 1.000 is vacuous** - 36 of 36 records are
+  `finish_reason: length` with an empty visible `content` channel (sha256 `e3b0c44298fc1c14`), the
+  budget consumed by `reasoning_content`. Post-hoc: 0 content chars at 1024 (2990 reasoning chars)
+  and at 2048 (4824 reasoning chars). Scope: the archived grid ran on the OLMo 2 32B pin, so this
+  re-run is an identical-prompt run on a different checkpoint and the McNemar row (b = 0, c = 1) is
+  descriptive only; the level-1 cell reading here is 0/9, Wilson 95% [0.0, 0.299].
+- Two issues filed: #252 (the harness reads only `message["content"]`, `harness_run.py:96`, so every
+  arm-A record on a reasoning-channel deployment is an empty delivery and no depth claim is admissible
+  from it; refs #5, #105, #126, #145, #100) and #253 (the harness and the frozen judge emit different
+  prompt bytes for the same item, 379 vs 307 chars at level 1, so the judge's byte-identical-prompt
+  requirement is unsatisfiable; refs #5, #194, #100, #237). Comments posted on #249 and #100.
+- Not learned here: the round-87 constant-answer-floor test (G7) is not evaluable on a build that
+  delivers nothing, and the harness-parser versus frozen-extractor cross-check (G8) was not exercised
+  because both return no-delivery on an empty channel.
+
 ### 2026-11-28 (doc collection: M2/d* status alignment, issue #83): the README M2 milestone
 row and the d* refutation row are synced with the 2026-11-24 exit-gate row (#234) and round 87
 (#236, #65); the M1 as-of date moves from 2026-11-22 to 2026-11-28.
