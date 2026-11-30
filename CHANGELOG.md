@@ -30,6 +30,39 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-11-30 (nightly round 90, issue #65): the delivery knee is between 256 and 1024, and the rate gate measured its own probe
+- `research/nightly-2026-11-30-0400/`: frozen gate (blob `10478a0f8fcca3692220d32748831cc91da5d103bb174b422b86113a1158db03`), script with 117 selftest
+  checks (13 labelled negative controls) plus `--check-readme`, `measure.json`, `sampler.json`,
+  `prompts.jsonl` (the 8 frozen-judge prompt texts), `recon.jsonl` (3 records, `registered: false`)
+  and `reprobe.jsonl` (6 records, `registered: false`). Spend 10 of the 40-prompt cap: 4 inside the
+  firing window (health probe, 2 reconnaissance grid calls, 1 gate calibration completion) plus 6
+  post-window reprobe calls. **No registered arm dispatched** (row G2 selected `plan: none` at
+  0.171 tok/s measured on a 31-token calibration completion).
+- Delivery knee on a build with a reachable answer channel (`model_digest` `c62b81e96826354e`): the
+  same frozen-judge prompt bytes on one level-2 item give 0 visible content characters at
+  `max_tokens` 256 (`finish_reason: length`, 256 reasoning tokens, judged `not_delivered`) and the
+  judged gold at 1024 (`finish_reason: stop`, 532 tokens of which 529 reasoning, 1 character of
+  visible content). Round 89's build delivered nothing at 2048, so the knee is a build property and
+  a per-build delivery-budget calibration must precede any depth arm (#252, #126). n = 1 per budget.
+- The registered pre-dispatch rate gate refused the panel on a 0.171 tok/s short-probe figure while
+  the same slot measured 19.1 and 30.0 tok/s on 256- and 532-token completions in the same firing:
+  on a thinking deployment a short-probe completion-token rate reports probe length and queue wait,
+  not throughput. Second consecutive firing this week refused by this gate (#141, #73).
+- Post-window reprobe (6 calls over 78 s): the identical probe returned 31 completion tokens at
+  both a 32 and a 64 budget and rates from 1.045 to 8.033 tok/s, a 7.7x spread on one slot, so a
+  single short-probe sample cannot support a dispatch-plan decision. Filed as issue #255;
+  `reprobe.jsonl` is the record.
+- Lane state, corrected after the round's own summary: the nightly cap charges each round's full
+  40-prompt request up front, so the 2026-11-30 02:00 and 04:00 firings closed the batch lane for
+  2026-W49 at 80 of 80 with 48 prompts actually dispatched. The owed panel re-fires no earlier than
+  the 2026-W50 rollover on 2026-12-07. Filed as #257; the runner's abnormal-exit line also repeats a
+  serving-identifier leak class already recorded on #207.
+- Offline content-free floors measured on the 8 dispatched items with zero prompts: best constant
+  option index 1.00 at level 1 (the two level-1 items share their gold index) and 0.50 at levels
+  2-4; a one-component partial solver leaves 3.5 to 7.0 of 8 options open per item and reaches
+  0.29 / 0.25 / 0.18 at levels 2 / 3 / 4 under a uniform tie-break. At 2 items per level the 0.80
+  mastery test is beatable content-free at level 1 (#71, #237, #249).
+
 ### 2026-11-28 (doc collection: M2/d* status alignment, issue #83): the README M2 milestone
 row and the d* refutation row are synced with the 2026-11-24 exit-gate row (#234) and round 87
 (#236, #65); the M1 as-of date moves from 2026-11-22 to 2026-11-28.

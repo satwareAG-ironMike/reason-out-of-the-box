@@ -1,0 +1,285 @@
+{
+ "G1_model_resolution": {
+  "measured_model_resolves": true,
+  "measured_registry_size": 1,
+  "rule": "the configured model column must resolve against the live registry before any prompt is spent (issue #211)"
+ },
+ "G2_rate_gate": {
+  "measured_tok_s": 0.171,
+  "plan_selected": "none",
+  "repeats_selected": 0,
+  "rule": "pre-dispatch completion-token rate selects the plan (standing round-61 rule); floor full 5.0 tok/s, reduced 2.0 tok/s"
+ },
+ "G3_shipped_budget_census": {
+  "arm": "A",
+  "criterion": "count the delivered states of the 8 items at the budget harness/config.json arm A actually uses (#252); a cell whose records are all not_delivered is a delivery failure",
+  "max_tokens": 256,
+  "repeats": 1
+ },
+ "G4_panel": {
+  "arm": "B",
+  "criterion": "identical prompt bytes, identical sampler, k = 3; per-level delivered census and accuracy with Wilson 95% on the dispatched census",
+  "max_tokens": 1024,
+  "repeats": 3
+ },
+ "G5_agreement_control": {
+  "rule": "TARr over raw completion bytes and TARa over the judged answer value per item; both are reported only over the delivered subset and both carry their delivered-subset count",
+  "vacuity_rule": "an agreement reading over a subset with one observed category is not_evaluable, never 1.000 (issue #100, Byrt 1993 prevalence paradox)"
+ },
+ "G6_escalation": {
+  "arm": "C",
+  "cap": 3,
+  "max_tokens": 2048,
+  "reading": "delivers at 2048 but not at 1024 is budget-bound non-delivery; fails at 2048 too is a no-answer collapse",
+  "trigger": "an item with zero delivered records at the panel budget gets one dispatch at 2048 tokens, in level then seed order"
+ },
+ "G7_trace_exposure": {
+  "rule": "every raw record carries its message field names and the merged trace field (#105): reasoning_content if non-empty, else reasoning, else empty"
+ },
+ "G8_offline_floors": {
+  "constant_answer": {
+   "best_constant_index_accuracy": 0.25,
+   "best_constant_index_hits": 2,
+   "best_constant_triple_accuracy": 0.125,
+   "best_constant_triple_hits": 1,
+   "distinct_gold_indices": 5,
+   "n": 8,
+   "per_level": {
+    "1": {
+     "best_constant_index_accuracy": 1.0,
+     "best_constant_index_hits": 2,
+     "best_constant_triple_accuracy": 0.5,
+     "best_constant_triple_hits": 1,
+     "distinct_gold_indices": 1,
+     "n": 2
+    },
+    "2": {
+     "best_constant_index_accuracy": 0.5,
+     "best_constant_index_hits": 1,
+     "best_constant_triple_accuracy": 0.5,
+     "best_constant_triple_hits": 1,
+     "distinct_gold_indices": 2,
+     "n": 2
+    },
+    "3": {
+     "best_constant_index_accuracy": 0.5,
+     "best_constant_index_hits": 1,
+     "best_constant_triple_accuracy": 0.5,
+     "best_constant_triple_hits": 1,
+     "distinct_gold_indices": 2,
+     "n": 2
+    },
+    "4": {
+     "best_constant_index_accuracy": 0.5,
+     "best_constant_index_hits": 1,
+     "best_constant_triple_accuracy": 0.5,
+     "best_constant_triple_hits": 1,
+     "distinct_gold_indices": 2,
+     "n": 2
+    }
+   }
+  },
+  "mastery_accuracy": 0.8,
+  "partial_component": {
+   "1": {
+    "easiest_component_options_left_open": [
+     1,
+     1
+    ],
+    "items": 2,
+    "mean_options_left_open_by_one_component": [
+     1.0
+    ],
+    "one_component_solver_best_component_uniform": 1.0,
+    "one_component_solver_lowest_index_tiebreak": [
+     1.0
+    ],
+    "one_component_solver_uniform_tiebreak": [
+     1.0
+    ],
+    "options": 8
+   },
+   "2": {
+    "easiest_component_options_left_open": [
+     4,
+     3
+    ],
+    "items": 2,
+    "mean_options_left_open_by_one_component": [
+     3.5,
+     5.5
+    ],
+    "one_component_solver_best_component_uniform": 0.2917,
+    "one_component_solver_lowest_index_tiebreak": [
+     0.0,
+     0.0
+    ],
+    "one_component_solver_uniform_tiebreak": [
+     0.2917,
+     0.1833
+    ],
+    "options": 8
+   },
+   "3": {
+    "easiest_component_options_left_open": [
+     4,
+     4
+    ],
+    "items": 2,
+    "mean_options_left_open_by_one_component": [
+     7.0,
+     5.0,
+     5.0
+    ],
+    "one_component_solver_best_component_uniform": 0.25,
+    "one_component_solver_lowest_index_tiebreak": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "one_component_solver_uniform_tiebreak": [
+     0.1429,
+     0.2083,
+     0.2083
+    ],
+    "options": 8
+   },
+   "4": {
+    "easiest_component_options_left_open": [
+     5,
+     6
+    ],
+    "items": 2,
+    "mean_options_left_open_by_one_component": [
+     7.0,
+     5.5,
+     7.0,
+     5.5
+    ],
+    "one_component_solver_best_component_uniform": 0.1833,
+    "one_component_solver_lowest_index_tiebreak": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "one_component_solver_uniform_tiebreak": [
+     0.1429,
+     0.1833,
+     0.1458,
+     0.1833
+    ],
+    "options": 8
+   }
+  },
+  "rule": "content-free baselines computed on the dispatched item set with no prompt: the best constant option index, the best constant option triple, and the one-component partial-solver match counts, pooled and per level"
+ },
+ "G9_spend": {
+  "cap": 40,
+  "counting_rule": "every dispatched completion counts, the health probe and the calibration probe included",
+  "dispatch_budget_s": 1500.0
+ },
+ "blob": "10478a0f8fcca3692220d32748831cc91da5d103bb174b422b86113a1158db03",
+ "instrument": {
+  "family": "digit_matrices",
+  "items_per_level": 2,
+  "levels": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "model_digest": "c62b81e96826354e",
+  "prompt_builder": "evaluation/frozen/verify.py::build_prompt (the frozen judge's builder; harness/harness_run.py::grid_prompt is NOT used, refs #253)",
+  "public_class": "a 27B-class local reasoning endpoint",
+  "sampler": {
+   "max_tokens": {
+    "escalation": 2048,
+    "panel": 1024,
+    "shipped_arm_A": 256
+   },
+   "seed_knob": "the slot exposes no sampler seed; determinism is tested by repeats",
+   "stream": false,
+   "temperature": 0.0,
+   "top_k": 1
+  },
+  "scorer": "evaluation/frozen/verify.py::score_record with DELIVERY_STATES (#145)",
+  "seed_base": 20261130,
+  "seed_policy": "generators/digit_matrices.py::generate_items (seed_base + 1_000_000*level + i), seed_base derived from the run date by evaluation/frozen/verify.py::seed_base_for_run",
+  "template": "matrix_missing_cell_v1"
+ },
+ "items": [
+  {
+   "gold": "[0]",
+   "gold_index": 3,
+   "level": 1,
+   "prompt_sha256": "d4fde166c5ca131fa20faf49416e67ac11abc1c8e1470a710ff996e6213f53e6",
+   "seed": 21261130,
+   "seed_hash": "c2186cd100fbef00"
+  },
+  {
+   "gold": "[9]",
+   "gold_index": 3,
+   "level": 1,
+   "prompt_sha256": "38c38843da25f5456a63c66a7cfa3edd58c45a1d8f7a6e10a8c780eb0be23c6f",
+   "seed": 21261131,
+   "seed_hash": "e2a1166b80f279cc"
+  },
+  {
+   "gold": "[9,7]",
+   "gold_index": 6,
+   "level": 2,
+   "prompt_sha256": "96302f5859bbd21cc5dc510d68dddce35e4fc710372c9e656bbb0cd966452f50",
+   "seed": 22261130,
+   "seed_hash": "a76dc34d0e485849"
+  },
+  {
+   "gold": "[9,5]",
+   "gold_index": 7,
+   "level": 2,
+   "prompt_sha256": "c8b593421c62c0510cc60638f9748a6330ed8b34e75dfdac9143280035ccbf6c",
+   "seed": 22261131,
+   "seed_hash": "8a687095f39d68ba"
+  },
+  {
+   "gold": "[0,2,6]",
+   "gold_index": 7,
+   "level": 3,
+   "prompt_sha256": "130e31f7fb72328880531c638a6a755e543f59def7c6043e4b082c85c62a7da5",
+   "seed": 23261130,
+   "seed_hash": "747075ddc23b3da7"
+  },
+  {
+   "gold": "[1,0,3]",
+   "gold_index": 2,
+   "level": 3,
+   "prompt_sha256": "2112ad92b81805b183a1a69638ba3b0ba7a1268d81969d9e13a5d427070dde7d",
+   "seed": 23261131,
+   "seed_hash": "4b187a74f1c16478"
+  },
+  {
+   "gold": "[3,7,3,3]",
+   "gold_index": 6,
+   "level": 4,
+   "prompt_sha256": "b8f6313930b3350a3eb424709b0c30a9e74c94f1bd3083f8bf75ded39c00b409",
+   "seed": 24261130,
+   "seed_hash": "30bf318f6998e9f2"
+  },
+  {
+   "gold": "[3,7,7,0]",
+   "gold_index": 0,
+   "level": 4,
+   "prompt_sha256": "34d64d1d5d038cb8686b07acc93a59a474bd0165175de8c9285610960cde3d93",
+   "seed": 24261131,
+   "seed_hash": "bd4c737d0d688294"
+  }
+ ],
+ "signal_rule": {
+  "what_counts_as_gain": [
+   "a non-vacuous identical-prompt answer agreement reading (issue #100 needs at least one item with two or more delivered repeats whose values are not all the same null)",
+   "the delivered census at the shipped arm-A budget on a second build (issue #252)",
+   "the budget-versus-collapse split of a non-delivered item (arm C)"
+  ],
+  "what_makes_the_round_worthless": "nothing delivers at any budget up to 2048 (the round is then a failure record only), or every item delivers the same judged value at every budget (no information about the depth axis)"
+ }
+}
