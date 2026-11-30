@@ -130,9 +130,14 @@ python3 research/nightly-2026-11-30-0400/delivery_curve_depth.py --dispatch   # 
 `--dispatch` is expected to print `{"stopped": "rate_gate_refused_plan", ...}` on this
 `measure.json`. The item set, the prompt digests, the baselines and every arm are in
 `gate.json`, so the panel re-fires unchanged on a window whose measured throughput clears a
-gate that measures throughput: the registered rule itself must be changed first (see the
-issue filed from this round), and a re-fire on the current rule with a different
-`measure.json` is a legitimate outcome, not a workaround.
+gate that measures throughput: the registered rule itself must be changed first (issue #255),
+and a re-fire on the current rule with a different `measure.json` is a legitimate outcome, not
+a workaround.
+
+Earliest re-fire date: **2026-12-07**. The nightly runner reserves each round's full 40-prompt
+request against an 80-prompt weekly cap, so the 2026-11-30 firings at 02:00 and 04:00 closed
+the batch lane for 2026-W49 (48 prompts actually dispatched, counter reading 80 of 80), and
+every nightly firing through Sunday is refused before it starts. Issue #257.
 
 ## Owed
 

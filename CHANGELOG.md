@@ -52,6 +52,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   both a 32 and a 64 budget and rates from 1.045 to 8.033 tok/s, a 7.7x spread on one slot, so a
   single short-probe sample cannot support a dispatch-plan decision. Filed as issue #255;
   `reprobe.jsonl` is the record.
+- Lane state, corrected after the round's own summary: the nightly cap charges each round's full
+  40-prompt request up front, so the 2026-11-30 02:00 and 04:00 firings closed the batch lane for
+  2026-W49 at 80 of 80 with 48 prompts actually dispatched. The owed panel re-fires no earlier than
+  the 2026-W50 rollover on 2026-12-07. Filed as #257; the runner's abnormal-exit line also repeats a
+  serving-identifier leak class already recorded on #207.
 - Offline content-free floors measured on the 8 dispatched items with zero prompts: best constant
   option index 1.00 at level 1 (the two level-1 items share their gold index) and 0.50 at levels
   2-4; a one-component partial solver leaves 3.5 to 7.0 of 8 options open per item and reaches
