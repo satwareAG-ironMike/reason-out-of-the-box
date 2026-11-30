@@ -1,0 +1,11 @@
+{
+ "max_tokens": {
+  "escalation": 2048,
+  "panel": 1024,
+  "shipped_arm_A": 256
+ },
+ "seed_knob": "the slot exposes no sampler seed; determinism is tested by repeats",
+ "stream": false,
+ "temperature": 0.0,
+ "top_k": 1
+}

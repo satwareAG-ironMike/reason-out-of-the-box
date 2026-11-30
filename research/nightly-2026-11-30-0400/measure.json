@@ -1,0 +1,15 @@
+{
+ "calib_completion_tokens": 31,
+ "calib_content_chars": 5,
+ "calib_finish": "stop",
+ "calib_reasoning_chars": 116,
+ "calib_state": "non_answer",
+ "calib_trace_field": "reasoning_content",
+ "health": "ok",
+ "model_digest": "c62b81e96826354e",
+ "model_resolves": true,
+ "public_class": "a 27B-class local reasoning endpoint",
+ "rate_tok_s": 0.171,
+ "registry_probe_s": 0.01,
+ "registry_size": 1
+}
