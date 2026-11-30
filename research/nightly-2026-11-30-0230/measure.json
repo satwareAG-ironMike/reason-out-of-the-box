@@ -1,0 +1,12 @@
+{
+  "calib_completion_tokens": 44,
+  "calib_finish": "stop",
+  "calib_parsed": 68,
+  "health": "ok",
+  "model_digest": "4075b5949b2b0487",
+  "model_resolves": true,
+  "public_class": "a flash-class local reasoning endpoint",
+  "rate_tok_s": 48.684,
+  "registry_probe_s": 0.06,
+  "registry_size": 1
+}
