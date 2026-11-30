@@ -1,0 +1,180 @@
+{
+  "G9_forensics": {
+    "parsed_equals_last_option_value": 7,
+    "parsed_equals_prompt_last_digit": 12,
+    "per_item": {
+      "1|21261124": {
+        "gold_equals_last_option_value": true,
+        "parsed_equals_last_option_value": true,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 379
+      },
+      "1|21261125": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": true,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 379
+      },
+      "1|21261126": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": true,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 379
+      },
+      "2|22261124": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": true,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 411
+      },
+      "2|22261125": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": false,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 411
+      },
+      "2|22261126": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": true,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 411
+      },
+      "3|23261124": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": true,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 443
+      },
+      "3|23261125": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": false,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 443
+      },
+      "3|23261126": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": true,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 443
+      },
+      "4|24261124": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": false,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 475
+      },
+      "4|24261125": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": false,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 475
+      },
+      "4|24261126": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": false,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 475
+      }
+    },
+    "prompt_sha256_matches": 12,
+    "raw_content_is_prompt": 12,
+    "records": 12
+  },
+  "agreement_floor": 0.9,
+  "arm": "A",
+  "blob": "f8956717b433f18389a798276cf3f35b76cb98b1df5e3d068cd12b2784f75f24",
+  "criteria": {
+    "G1": "regenerated prompt bytes reproduce the archived prompt_sha256 for all 12 items",
+    "G10": "exact McNemar on paired per-item correctness, run 1 vs the archived row",
+    "G2": "pre-dispatch rate measurement selects the plan (round-61 standing rule)",
+    "G3": "TARr: mean raw-output exact agreement across repeats >= 0.9",
+    "G4": "TARa: mean parsed-answer agreement across repeats >= 0.9",
+    "G5": "delivery-state agreement across repeats >= 0.9",
+    "G6": "per-level accuracy vector reproduced across runs; Wilson interval on the level-1 cell",
+    "G7": "per-item modal answer stability: stable bias vs run noise (round-87 floor test)",
+    "G8": "harness last-integer-token vs frozen option-index extractor on the same bytes",
+    "G9": "content forensics: is archived raw_content the completion or the prompt, and what does the harness parser return when handed a prompt echo"
+  },
+  "decoding_source": "harness/config.json arms.A (the runner reads no inline overrides)",
+  "family": "digit_matrices",
+  "fired": "2026-11-30T02:30:00+01:00",
+  "items_per_level": 3,
+  "labels": {
+    "confirmatory_cell": false,
+    "evidence": "Executed",
+    "track": "exploratory"
+  },
+  "levels": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "measure": {
+    "calib_completion_tokens": 44,
+    "calib_finish": "stop",
+    "calib_parsed": 68,
+    "health": "ok",
+    "model_digest": "4075b5949b2b0487",
+    "model_resolves": true,
+    "public_class": "a flash-class local reasoning endpoint",
+    "rate_tok_s": 48.684,
+    "registry_probe_s": 0.06,
+    "registry_size": 1
+  },
+  "model_digest": "4075b5949b2b0487",
+  "prompt_identity_expected": {
+    "n": 12,
+    "regenerated_prompt_sha_match_required": true
+  },
+  "public_class": "a flash-class local reasoning endpoint",
+  "question": "Does the 2026-11-24 M2 exit-gate d* grid reading reproduce: does the archived raw_content hold a model completion, and what is the identical-prompt self-agreement (TARr/TARa) of the 12-item arm-A depth grid on the live build?",
+  "rate_gate": {
+    "any_at": 2.5,
+    "dispatch_budget_s": 900.0,
+    "full_at": 5.0,
+    "measured_tok_s": 48.684,
+    "plan_selected": "full",
+    "prompt_cap": 40,
+    "repeats": 3
+  },
+  "round": 89,
+  "seed_base": 20261124,
+  "tracker": 65
+}

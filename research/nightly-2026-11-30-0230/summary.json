@@ -1,0 +1,598 @@
+{
+  "agreement_floor": 0.9,
+  "archive_content_forensics": {
+    "parsed_equals_last_option_value": 7,
+    "parsed_equals_prompt_last_digit": 12,
+    "per_item": {
+      "1|21261124": {
+        "gold_equals_last_option_value": true,
+        "parsed_equals_last_option_value": true,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 379
+      },
+      "1|21261125": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": true,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 379
+      },
+      "1|21261126": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": true,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 379
+      },
+      "2|22261124": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": true,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 411
+      },
+      "2|22261125": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": false,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 411
+      },
+      "2|22261126": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": true,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 411
+      },
+      "3|23261124": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": true,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 443
+      },
+      "3|23261125": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": false,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 443
+      },
+      "3|23261126": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": true,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 443
+      },
+      "4|24261124": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": false,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 475
+      },
+      "4|24261125": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": false,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 475
+      },
+      "4|24261126": {
+        "gold_equals_last_option_value": false,
+        "parsed_equals_last_option_value": false,
+        "parsed_equals_prompt_last_digit": true,
+        "prompt_sha256_matches": true,
+        "raw_content_is_prefix_of_prompt": true,
+        "raw_content_is_prompt": true,
+        "raw_content_len": 475
+      }
+    },
+    "prompt_sha256_matches": 12,
+    "raw_content_is_prompt": 12,
+    "records": 12
+  },
+  "arm": "A",
+  "completion_token_identity_mean": 1.0,
+  "criteria": {
+    "G3": {
+      "floor": 0.9,
+      "measured": 1.0,
+      "verdict": "pass"
+    },
+    "G4": {
+      "floor": 0.9,
+      "measured": 1.0,
+      "verdict": "pass"
+    },
+    "G5": {
+      "floor": 0.9,
+      "measured": 1.0,
+      "verdict": "pass"
+    }
+  },
+  "delivery_state_agreement_mean": 1.0,
+  "dispatch_errors": 0,
+  "distinct_per_level_vectors": 1,
+  "family": "digit_matrices",
+  "firing": "2026-11-30 02:30",
+  "gate_blob": "f8956717b433f18389a798276cf3f35b76cb98b1df5e3d068cd12b2784f75f24",
+  "items_with_any_correctness_flip": 0,
+  "level1_cell": {
+    "accuracy": 0.0,
+    "correct": 0,
+    "n": 9,
+    "wilson95": [
+      0.0,
+      0.2991
+    ]
+  },
+  "mcnemar_run1_vs_archived": {
+    "b": 0,
+    "c": 1,
+    "p_exact": 1.0
+  },
+  "n_items": 12,
+  "n_records": 36,
+  "per_item": {
+    "1|21261124": {
+      "completion_tokens": [
+        256,
+        256,
+        256
+      ],
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "delivery_state_agreement": 1.0,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "judge_values": [
+        null,
+        null,
+        null
+      ],
+      "parsed_answers": [
+        null,
+        null,
+        null
+      ],
+      "repeats": 3,
+      "tara": 1.0,
+      "tarr": 1.0
+    },
+    "1|21261125": {
+      "completion_tokens": [
+        256,
+        256,
+        256
+      ],
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "delivery_state_agreement": 1.0,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "judge_values": [
+        null,
+        null,
+        null
+      ],
+      "parsed_answers": [
+        null,
+        null,
+        null
+      ],
+      "repeats": 3,
+      "tara": 1.0,
+      "tarr": 1.0
+    },
+    "1|21261126": {
+      "completion_tokens": [
+        256,
+        256,
+        256
+      ],
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "delivery_state_agreement": 1.0,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "judge_values": [
+        null,
+        null,
+        null
+      ],
+      "parsed_answers": [
+        null,
+        null,
+        null
+      ],
+      "repeats": 3,
+      "tara": 1.0,
+      "tarr": 1.0
+    },
+    "2|22261124": {
+      "completion_tokens": [
+        256,
+        256,
+        256
+      ],
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "delivery_state_agreement": 1.0,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "judge_values": [
+        null,
+        null,
+        null
+      ],
+      "parsed_answers": [
+        null,
+        null,
+        null
+      ],
+      "repeats": 3,
+      "tara": 1.0,
+      "tarr": 1.0
+    },
+    "2|22261125": {
+      "completion_tokens": [
+        256,
+        256,
+        256
+      ],
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "delivery_state_agreement": 1.0,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "judge_values": [
+        null,
+        null,
+        null
+      ],
+      "parsed_answers": [
+        null,
+        null,
+        null
+      ],
+      "repeats": 3,
+      "tara": 1.0,
+      "tarr": 1.0
+    },
+    "2|22261126": {
+      "completion_tokens": [
+        256,
+        256,
+        256
+      ],
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "delivery_state_agreement": 1.0,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "judge_values": [
+        null,
+        null,
+        null
+      ],
+      "parsed_answers": [
+        null,
+        null,
+        null
+      ],
+      "repeats": 3,
+      "tara": 1.0,
+      "tarr": 1.0
+    },
+    "3|23261124": {
+      "completion_tokens": [
+        256,
+        256,
+        256
+      ],
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "delivery_state_agreement": 1.0,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "judge_values": [
+        null,
+        null,
+        null
+      ],
+      "parsed_answers": [
+        null,
+        null,
+        null
+      ],
+      "repeats": 3,
+      "tara": 1.0,
+      "tarr": 1.0
+    },
+    "3|23261125": {
+      "completion_tokens": [
+        256,
+        256,
+        256
+      ],
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "delivery_state_agreement": 1.0,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "judge_values": [
+        null,
+        null,
+        null
+      ],
+      "parsed_answers": [
+        null,
+        null,
+        null
+      ],
+      "repeats": 3,
+      "tara": 1.0,
+      "tarr": 1.0
+    },
+    "3|23261126": {
+      "completion_tokens": [
+        256,
+        256,
+        256
+      ],
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "delivery_state_agreement": 1.0,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "judge_values": [
+        null,
+        null,
+        null
+      ],
+      "parsed_answers": [
+        null,
+        null,
+        null
+      ],
+      "repeats": 3,
+      "tara": 1.0,
+      "tarr": 1.0
+    },
+    "4|24261124": {
+      "completion_tokens": [
+        256,
+        256,
+        256
+      ],
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "delivery_state_agreement": 1.0,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "judge_values": [
+        null,
+        null,
+        null
+      ],
+      "parsed_answers": [
+        null,
+        null,
+        null
+      ],
+      "repeats": 3,
+      "tara": 1.0,
+      "tarr": 1.0
+    },
+    "4|24261125": {
+      "completion_tokens": [
+        256,
+        256,
+        256
+      ],
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "delivery_state_agreement": 1.0,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "judge_values": [
+        null,
+        null,
+        null
+      ],
+      "parsed_answers": [
+        null,
+        null,
+        null
+      ],
+      "repeats": 3,
+      "tara": 1.0,
+      "tarr": 1.0
+    },
+    "4|24261126": {
+      "completion_tokens": [
+        256,
+        256,
+        256
+      ],
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "delivery_state_agreement": 1.0,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "judge_values": [
+        null,
+        null,
+        null
+      ],
+      "parsed_answers": [
+        null,
+        null,
+        null
+      ],
+      "repeats": 3,
+      "tara": 1.0,
+      "tarr": 1.0
+    }
+  },
+  "per_level_by_run": [
+    {
+      "1": "0/3",
+      "2": "0/3",
+      "3": "0/3",
+      "4": "0/3"
+    },
+    {
+      "1": "0/3",
+      "2": "0/3",
+      "3": "0/3",
+      "4": "0/3"
+    },
+    {
+      "1": "0/3",
+      "2": "0/3",
+      "3": "0/3",
+      "4": "0/3"
+    }
+  ],
+  "per_level_pooled": {
+    "1": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "n": 9
+    },
+    "2": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "n": 9
+    },
+    "3": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "n": 9
+    },
+    "4": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "n": 9
+    }
+  },
+  "plan_repeats": 3,
+  "public_class": "a flash-class local reasoning endpoint",
+  "round": 89,
+  "scorer_disagreement": {
+    "item_share": 0.0,
+    "items": 0,
+    "records": 0
+  },
+  "tar_a_mean": 1.0,
+  "tar_a_min": 1.0,
+  "tar_r_mean": 1.0,
+  "tar_r_min": 1.0,
+  "trace_census_105": {
+    "per_record_message_fields": {
+      "content,reasoning_content,role": 36
+    },
+    "reasoning_supplying_field": {
+      "reasoning_content": 36
+    }
+  }
+}
