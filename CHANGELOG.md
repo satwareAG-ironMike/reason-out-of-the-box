@@ -1,34 +1,38 @@
 # Changelog
 
-Al
-### 2026-11-24 (backfill: the 2026-11-20 cascade part 2, issue #192 - seven merged PRs with no entry)
-- `scripts/check_serving_ids.py` gained the home-path rule and the commit-range
-  (`--commits`) and PR-text (`--text`) scan modes (PR #163, squash `1545d59`): the
-  guard now scans the push-range commit messages and the PR title plus body, the
-  two additional sources a squash landing message composes from.
-- New CI job plus `scripts/check_pr_reviewer_verdict.py` (PR #171, squash
-  `05bbc52`): a `[pr-reviewer]` verdict at the exact head SHA is required before
-  merge; the merge gate is the fourth source of the house merge contract.
-- New CI job plus `scripts/check_workflow_syntax.py` (PR #172, squash `6a6f7d5`):
-  an unparsable `.github/workflows` YAML fails the required check, fail-loud on
-  workflow drift.
-- New CI job plus `scripts/check_no_agent_artifacts.py` and `.gitignore` rules
-  (PR #173, squash `f039756`): agent helper artifacts (`*.log`, merge scripts)
-  are refused in tracked files and the check runs as a CI job, not only as a hook
-  step.
-- `docs/counterarguments.md` gained the related-work rows and the Chollet and
-  Kambhampati counterarguments; `docs/next-investigations.md` the matching
-  consequences (PR #174, squash `be520c6`).
-- `docs/version-lock-manifest.md` Section 4c: OLMo 2 / Pythia model-card
-  metadata pinned via the HF Hub API (PR #188, squash `c85fdfe`).
-- `GATES-M1.md`: the owner ruling that accepts G5-G7 as goal-met at the #11
-  close (PR #190, squash `92b38f0`) - the later, stronger decision behind the
-  parked #189 note.
-
- notable changes to this project are documented here.
+All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+
+### 2026-12-06 (doc collection, issue #83): intro pages synced to the record through round 87
+
+- Collected window: the 14 days to 2026-12-06. `origin/main` head is unchanged since the
+  2026-11-28 alignment (`f40fbb8`), so the merged record still ends at nightly round 87
+  (`1e21037`); the 2026-11-30 firings (rounds 89 and 90) and the 2026-11-29 collection PR
+  are open in the PR queue, not in the record. Archive counts re-measured with
+  `scripts/check_archive.py --report`: 141 entries in 19 rounds, 66 `[FT]`, 0 errors.
+- README.md: rounds recorded to 87 with the four newest firings in tree named; the
+  cap-refused 2026-11-26 to 11-29 firings (issue #239) and the per-round reservation
+  mechanics that closed the 2026-W48 and 2026-W49 nightly lanes (issue #257); the confirmatory
+  pin and the determinism gate in place of the closed issue #196 wording; #237 in the
+  open-problem list in place of the closed #126; the M2 row against the closed work packages
+  #4-#6/#8; layout rows for `items/`, `harness/` and `evaluation/frozen/`.
+- AGENTS.md (root): the full-history secret scan is betterleaks; the serving-id guard's
+  PR commit-list scan, the three guard jobs and the verdict-at-head merge gate are named; the
+  daily PR-review cadence is 21:30 against the live timer unit (issue #240); the generators
+  index row names the shipped ARC arm and the contamination audit; `items/` and `harness/`
+  rows added.
+- generators/AGENTS.md: local contracts and verification lines for `arc_grid.py`,
+  `contamination_audit.py` and `digit_matrices_canary.py` (issues #3 and #4, shipped in #232
+  and #233), recording the embedding arm as a deviation that does not fire.
+- CHANGELOG.md: the split header and the fused 2026-11-24 entries repaired (issue #251).
+- Left unchanged: archive/INDEX.md and archive/AGENTS.md - no archive round landed in the
+  window and the 141 entries / 19 rounds they state match the checker. `explore/LEDGER.md`
+  and `research/nightly-2026-11-25-0227/README.md` still call the confirmatory track blocked
+  at issue #196; as dated records they take a forward-only erratum under issue #120 rather
+  than an edit, and the README wording is scoped to what the record carries so the pair no
+  longer reads as a contradiction.
 
 ### 2026-11-28 (doc collection: M2/d* status alignment, issue #83): the README M2 milestone
 row and the d* refutation row are synced with the 2026-11-24 exit-gate row (#234) and round 87
@@ -101,8 +105,33 @@ row and the d* refutation row are synced with the 2026-11-24 exit-gate row (#234
   real-corpus sweep over Dolma/Pile remains the named blocker on #3.
 
 
-### 2026-11-24 (panel re-freeze: issue #126, owner go executed in W48)
-- `research/nightly-2026-11-24-refreeze/`: the round-49 battery re-fired against a live- `runs/p8-pilot-2026-11-24-olmo32b-pythia28b/`: the #8 go/no-go pilot arm, first
+### 2026-11-24 (backfill: the 2026-11-20 cascade part 2, issue #192 - seven merged PRs with no entry)
+- `scripts/check_serving_ids.py` gained the home-path rule and the commit-range
+  (`--commits`) and PR-text (`--text`) scan modes (PR #163, squash `1545d59`): the
+  guard now scans the push-range commit messages and the PR title plus body, the
+  two additional sources a squash landing message composes from.
+- New CI job plus `scripts/check_pr_reviewer_verdict.py` (PR #171, squash
+  `05bbc52`): a `[pr-reviewer]` verdict at the exact head SHA is required before
+  merge; the merge gate is the fourth source of the house merge contract.
+- New CI job plus `scripts/check_workflow_syntax.py` (PR #172, squash `6a6f7d5`):
+  an unparsable `.github/workflows` YAML fails the required check, fail-loud on
+  workflow drift.
+- New CI job plus `scripts/check_no_agent_artifacts.py` and `.gitignore` rules
+  (PR #173, squash `f039756`): agent helper artifacts (`*.log`, merge scripts)
+  are refused in tracked files and the check runs as a CI job, not only as a hook
+  step.
+- `docs/counterarguments.md` gained the related-work rows and the Chollet and
+  Kambhampati counterarguments; `docs/next-investigations.md` the matching
+  consequences (PR #174, squash `be520c6`).
+- `docs/version-lock-manifest.md` Section 4c: OLMo 2 / Pythia model-card
+  metadata pinned via the HF Hub API (PR #188, squash `c85fdfe`).
+- `GATES-M1.md`: the owner ruling that accepts G5-G7 as goal-met at the #11
+  close (PR #190, squash `92b38f0`) - the later, stronger decision behind the
+  parked #189 note.
+
+
+### 2026-11-24 (#8 pilot arm: first confirmatory-track dispatch on digit matrices L3, issue #8)
+- `runs/p8-pilot-2026-11-24-olmo32b-pythia28b/`: the #8 go/no-go pilot arm, first
   confirmatory-track dispatch (12 prompts: 3 digit-matrix level-3 items x arms A/B x
   pythia-2.8b-deduped and OLMo-2-0325-32B-Q4_K_M). Pythia arm A 1/3, arm B (CoT
   approximation, deviation registered in the manifest) 0/3 in-range. The OLMo slot is
@@ -110,6 +139,8 @@ row and the d* refutation row are synced with the 2026-11-24 exit-gate row (#234
   trivial probes - the confirmatory pin is not usable until the iGPU serving is fixed;
   the OLMo half: the original dispatches ran under host contention (co-resident pythia + an oom-kill) and are a serving-contention failure record, superseded by the sidecar olmo-rerun.jsonl after a clean restart (arm A 1/3, arm B 0/3).
 
+### 2026-11-24 (panel re-freeze: issue #126, owner go executed in W48)
+- `research/nightly-2026-11-24-refreeze/`: the round-49 battery re-fired against a live
   flash-class build (36 dispatches + 1 health, `max_tokens` 2048, the round-49 instrument
   byte-identical). The #126 "2048 wall collapsed to zero / cap-bound premise void" finding
   (round 49: 0/11 truncated) is re-verified and FALSE on the current build: mode A truncates

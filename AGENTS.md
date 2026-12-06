@@ -114,14 +114,19 @@ When the user requests a durable behavior change, record it here or in the relev
 - No em dashes in any file (project punctuation standard)
 - Changes of substance get a CHANGELOG.md entry under [Unreleased] until a version is cut
 - CI: GitHub Actions run on every push and PR - archive consistency (`scripts/check_archive.py`),
-  markdown hygiene (em/en dashes, `scripts/check_links.py`), a full-history gitleaks secret
+  markdown hygiene (em/en dashes, `scripts/check_links.py`), a full-history betterleaks secret
   scan, and a serving-id guard (`scripts/check_serving_ids.py`, literal endpoint
   host:port (localhost, 127.x, IPv4) / named device host plus port / GGUF file
   names / quantization-tagged deployment labels / absolute home paths that carry a user name,
-  issues #85, #149 and #207; the guard also scans the push-range commit messages on `main`
-  and the PR title plus body - the squashed commits' own subjects and bodies are the third
-  source a squash landing message composes from, issue #206). The first
-  three are the ruleset-required checks; the serving-id guard job (owner go 2026-11-04) runs on
+  issues #85, #149 and #207; the guard also scans the push-range commit messages on `main`,
+  the PR title plus body, and the PR's own commit list on `pull_request` - a squash landing
+  composes its message from the squashed commits' subjects and bodies, and planted trailers on
+  a PR head are caught before merge, issue #206). The conflict-marker guard, the workflow-YAML
+  syntax check and the agent-helper-artifact check run alongside them, and the
+  `[pr-reviewer]` verdict-at-head merge gate (`scripts/check_pr_reviewer_verdict.py`) is the
+  fourth source of the house merge contract. The archive-consistency, markdown-hygiene and
+  secret-scan jobs are the ruleset-required checks; the serving-id guard job (owner go
+  2026-11-04) runs on
   every push to `main`, and on every PR, but is not in the ruleset's required list. The single
   action is SHA-pinned; the workflow is read-only (`permissions: contents: read`)
 - Local CI parity before pushing: `python3 scripts/check_archive.py --selftest && python3
@@ -137,7 +142,7 @@ When the user requests a durable behavior change, record it here or in the relev
   `core.hooksPath=hooks`): pre-commit = betterleaks scan of staged files + the house
   quality checks; pre-push = full-history betterleaks scan + the full suite with
   selftests. The hooks are the early local gate; CI still enforces the pinned
-  gitleaks full-history scan and the 3 ruleset-required checks
+  betterleaks full-history scan and the 3 ruleset-required checks
 - Nightly consciousness research rounds fire at 02:00 and 04:00 via a systemd user timer on the
   maintainer workstation (issue #65). The runner lives outside this repository (public-only rule: it
   holds the local inference pool), rotates across self-hosted inference endpoints with localhost
@@ -151,7 +156,7 @@ When the user requests a durable behavior change, record it here or in the relev
 - The automated repo-round family (tracker #83) runs via systemd user timers on the maintainer
   workstation; all runners live outside this repository (public-only rule: they hold the local
   inference pool and local state). Cadence: nightly research 02:00+04:00 (#65); daily PR review
-  06:30 (skill-verified validation of open PRs, merge-if-green); weekly maintenance Sun 05:00
+  21:30 (skill-verified validation of open PRs, merge-if-green); weekly maintenance Sun 05:00
   (branch hygiene, deep PR pass); weekly doc collection Sun 08:00 (intro pages synced via the DOX
   closeout rules); weekly issue audit Sun 09:00 (open issues validated against in-repo
   knowledge). The merge gate is unchanged: branch + PR, the 3 ruleset-required checks green,
@@ -163,7 +168,9 @@ When the user requests a durable behavior change, record it here or in the relev
 | Path | Scope | File |
 |------|-------|------|
 | `archive/` | Paper archive: 141 entries, 19 thematic rounds, INDEX catalog and provenance standards | [AGENTS.md](archive/AGENTS.md) |
-| `generators/` | Condition-2 task generators (issue #4): digit matrices, k-hop ladders and the TRAP arithmetic arm (issue #77 T7) shipped; ladders mult_mult/dp_puzzle and ARC-style planned; seed policy, solvability and manifest contracts; permutation-calibrated leak gate, pinned issue #67 negative-control fixtures and the seed-paired shortcut probe (issue #67; a true matched pair is owed, issue #78) | [AGENTS.md](generators/AGENTS.md) |
+| `generators/` | Condition-2 task generators (issue #4): digit matrices, k-hop ladders, the TRAP arithmetic arm (issue #77 T7) and the ARC-style grid generator shipped, plus the contamination-audit pipeline and its digit-matrix canary (issue #3); ladders `mult_mult`/`dp_puzzle` subtypes pending; seed policy, solvability and manifest contracts; permutation-calibrated leak gate, pinned issue #67 negative-control fixtures and the seed-paired shortcut probe (issue #67; a true matched pair is owed, issue #78) | [AGENTS.md](generators/AGENTS.md) |
+| `items/` | Generated task items and per-level manifests for the shipped families, public seeds and seed hashes; contract owned by [generators/AGENTS.md](generators/AGENTS.md) | - |
+| `harness/` | The inference harness (issue #5): `config.json` as the single source of decoding and seed policy, `harness_run.py` with the documented raw-output archive format and the retry rule; governed by root rules | - |
 | `docs/` | Durable project documents (acceptance criteria, counterargument ledger with claim ladder C1-C5, study design, pre-registration package: analysis plan + registration skeleton + version-lock manifest (issue #11), IRB protocol draft (issue #7), agent-execution operating model + standards (issue #39), next investigations + thesis timeline, claim ledgers: Hinton-Lemoine, Marcus wall, insect-sentience threshold, round-level adversarial review records in review-rounds/); governed by root rules | - |
 | `runs/` | Executed-run record: per-round manifests, raw per-prompt responses, calibration records, regeneration and battery scripts, independent verification records, round reports; immutable manifests, public-only artifacts, Executed/Reproduced/Validated labels | [AGENTS.md](runs/AGENTS.md) |
 | `scripts/` | `check_archive.py` archive consistency checker, `check_links.py` markdown link checker and `check_serving_ids.py` endpoint serving-id guard (issue #85; stdlib, each with `--selftest`); run all three before any closeout. The frozen-instrument guards `check_frozen_integrity.py` and `check_frozen_owner_go.py` (issue #194) run whenever a change touches `evaluation/frozen/` | - |

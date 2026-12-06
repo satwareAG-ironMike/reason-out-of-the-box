@@ -55,7 +55,10 @@ are in [docs/counterarguments.md](docs/counterarguments.md).
 | `docs/claims-marcus-wall.md` | Claim ledger: Marcus "Deep Learning Is Hitting a Wall" (2022), judged against evidence through 2026 |
 | `docs/claims-insect-sentience.md` | Claim ledger: insect sentience as a substrate threshold, judged against the round-16 evidence chain |
 | `docs/review-rounds/` | Round-level adversarial review records: 3 archive rounds, 2 nightly rounds |
-| `generators/` | Condition-2 task generators (issue #4): digit matrices, k-hop ladders and the TRAP arithmetic arm (issue #77 T7), solvability and seed policy, permutation-calibrated leak gate with pinned negative-control fixtures |
+| `generators/` | Condition-2 task generators (issue #4): digit matrices, k-hop ladders, the TRAP arithmetic arm (issue #77 T7) and the ARC-style grid generator, the contamination audit and its digit-matrix canary (issue #3), solvability and seed policy, permutation-calibrated leak gate with pinned negative-control fixtures |
+| `items/` | Generated task items and per-level manifests for the shipped families, public seeds and seed hashes |
+| `harness/` | The inference harness (issue #5): `config.json` as the single source of decoding and seed policy, `harness_run.py` with the raw-output archive format and the retry rule |
+| `evaluation/frozen/` | The frozen judge (issue #194): decision rule, model pins, per-family verifiers, novelty backends, registered baselines, scorer and sha256 manifest; owner-merge-only |
 | `runs/` | Executed-run record: manifests, raw per-prompt responses, calibration records, regeneration scripts, independent verification records, round report |
 | `research/` | Nightly round artifacts (issue #65): one directory per firing with script, prompts, raw responses and scores |
 | `explore/` | The open exploratory loop (issue #195): one directory per round with hypothesis, task family, non-reasoning prompts, sampler and budget, scored by the frozen judge; `LEDGER.md` logs one row per round; weekly compute cap and a kill rule on 10 no-gain rounds |
@@ -101,16 +104,22 @@ criteria (its closest "out of the box" framing, OMEGA 2506.18880, uses closed mo
 controls no training data). The 2026-10-16 research finding records the first merged
 experimental record, the ladder family being budget-limited rather than depth-limited.
 
-Since 2026-10-16 the research program (issue #65) has recorded rounds to 81 on `main`: the
-newest nightly firings in tree are `research/nightly-2026-11-21-0440` (`d_hat` on a pool
-endpoint, the round 79 record) and `research/nightly-2026-11-22-0409` (round 81, a zero-prompt
-kill report), and since 2026-11-21 the open exploratory loop (issue #195, `explore/`, scored
-by the frozen judge of issue #194 and logged one row per round in `explore/LEDGER.md`) carries
-the r78, r80 and r81 rows. The weekly compute cap is 80 dispatched prompts a week on the
-nightly lane and 400 on the exploratory lane, kill rule 10 consecutive no-gain rounds or the
-cap spent; the 2026-W47 audit closed that week over budget on both lanes, 157 of the 80 and
-545 of the 400 dispatches, so round 81 ran the kill report and the next dispatch window is
-2026-W48 (issue #195). Across the ladder work the measured wall sits in the deployment's
+Since 2026-10-16 the research program (issue #65) has recorded rounds to 87 on `main`: the
+newest nightly firings in tree are `research/nightly-2026-11-24-0226` (round 84, a trace ban
+throttles the reasoning trace rather than switching it off), `research/nightly-2026-11-24-0401`
+(round 85, at the wall the instruction arms move the delivery surface, not the verdict),
+`research/nightly-2026-11-24-refreeze` (the issue #126 panel re-fire) and
+`research/nightly-2026-11-25-0227` (round 87, the chance floor under the d* grid); the
+2026-11-26 to 2026-11-29 firings were cap-refused and posted no in-tree record (issue #239),
+and the 2026-11-30 firings (rounds 89 and 90) are in the PR queue, not yet in the record.
+Since 2026-11-21 the open exploratory loop (issue #195, `explore/`, scored by the frozen judge
+of issue #194 and logged one row per round in `explore/LEDGER.md`) carries the r78, r80, r81
+and refreeze-126 rows. The weekly compute cap is 80 dispatched prompts a week on the nightly
+lane and 400 on the exploratory lane, kill rule 10 consecutive no-gain rounds or the cap spent;
+the 2026-W47 audit closed that week over budget on both lanes, 157 of the 80 and 545 of the 400
+dispatches, so round 81 ran the kill report. The cap charges each round's full per-round
+request at admission rather than recording what was dispatched, which is what closed the
+2026-W48 and 2026-W49 nightly lanes early (issue #257). Across the ladder work the measured wall sits in the deployment's
 encoding and output
 budget rather than in task complexity (round 61 theory mapping): the curve that bends with
 depth at constant load is the delivery curve, so the depth ceiling d* cannot be placed from
@@ -118,30 +127,40 @@ accuracy (round 50, issue #71). The 2026-11-24 exit-gate verdict that placed d* 
 (#234) is refuted by round 87 (#65, #236): 3 items per level on 8 options gives a constant-answer
 floor of 1/3, the grid's only non-zero cell sits at that content-free floor (1/12 total, below the
 1/8 chance expectation), and the frozen trained_depth walk returns d_hat = 0 (no_mastery_case).
-The 2048 cap-bound panel premise is refuted on the current
-builds (issue #126) and the generator's k = 49 ceiling is an item-size artifact, not a depth
+The 2048 cap-bound panel premise (that the truncation wall had collapsed to zero) is refuted on
+the current builds: the 2026-11-24 refreeze re-fired the battery, the wall is back on the current
+build and the panel re-anchors to 5 dispatches (issue #126, closed). The generator's k = 49
+ceiling is an item-size artifact, not a depth
 ceiling (issue #129). The round-51 load-floor reading carries a forward-only erratum (issue
 #135). The per-firing ledgers and the round-by-round narrative are in
 [CHANGELOG.md](CHANGELOG.md). Two record-integrity rules bind every reading of that archive,
 the trace-exposure rule (issue #105) and the forward-only errata rule over immutable raw
 records (issue #120), both operative in [research/AGENTS.md](research/AGENTS.md).
 
-The remaining gap is experimental, not bibliographic, and the confirmatory track is blocked: it
-has no pinned checkpoint to run on because the local pool serves exploratory-class models only
-(issue #196). The open experimental problems are named on the board: the ladder depth ceiling
-d* (#71), the missing same-prompt self-agreement control (#100), the audited leak class not
-yet widened to relational features (the TRAP corpus arm is shipped, the class widening is
-owed, #77), the refuted cap-bound panel premise (#126) and the entity-pool ceiling as an
-item-size artifact (#129). The thesis program (study design execution on open-data models) is
+The remaining gap is experimental, not bibliographic. The confirmatory track has a pinned
+checkpoint since 2026-11-22 (`runs/promote-2026-11-22-ladders-pythia-28/`, issue #196 closed
+2026-11-24) and its first pilot arm ran on 2026-11-24, the determinism gate passing on both
+checkpoints (`runs/p8-pilot-2026-11-24-olmo32b-pythia28b/determinism-gate.md`); what that record
+still lacks is the real-corpus side of the contamination audit, recorded as a corpus-access
+blocker (`runs/p8-pilot-2026-11-24-olmo32b-pythia28b/canary-gate.md`). The open experimental
+problems are named on the board: the ladder depth ceiling d* (#71), the missing same-prompt
+self-agreement control (#100), the audited leak class not yet widened to relational features
+(the TRAP corpus arm is shipped, the class widening is owed, #77), the harness scoring an
+unparseable answer as a wrong delivery with the pilot records not reproducible from it (#237)
+and the entity-pool ceiling as an item-size artifact (#129). The thesis program (study design execution on open-data models) is
 tracked in the [issue board](https://github.com/satwareAG-ironMike/reason-out-of-the-box/issues)
 under milestones M1 (protocol freeze + pre-registration, 2026-09-30) to M5 (paper + public
-release, 2027-04-30); as of 2026-11-28 the M1 computational-layer package is closed in-repo
+release, 2027-04-30); as of 2026-12-06 the M1 computational-layer package is closed in-repo
 (issue #11: version-lock manifest pinned, analysis-plan Addendum 1, GATES-M1 ledger) while the
 OSF/AsPredicted submission stays owner-gated and the M1 milestone stays open on the IRB path
-(#7), M2 (pilot #8, generator half issue #4 partly shipped) is past its 2026-10-31 due date and
-open: the 2026-11-24 exit-gate row recorded d* = 1 on OLMo 32B (#234), and round 87 (2026-11-25,
+(#7). M2 is past its 2026-10-31 due date and open: its generator half is shipped (issues #4,
+#5, #6 and #8 closed - four task families, the contamination audit and canary, the harness and
+the pilot arm), its exit gate was recorded on 2026-11-24 as d* = 1 on OLMo 32B with the M3
+commitment conditional on Pile corpus access (#234), and round 87 (2026-11-25,
 #236, landed as 1e21037) confronts it - the delivered d* grid meets no_mastery_case, d_hat = 0 at
 n = 3 per level against the rule's n = 40 calibration pool, and the censored pilot archive is a
-delivery failure, so d* = 1 is not certified; and M3 is due 2026-12-31; see [docs/next-investigations.md](docs/next-investigations.md).
+delivery failure, so d* = 1 is not certified (issue #249 keeps the erratum open). M3 is due
+2026-12-31 and carries the corpus-access blocker recorded in the pilot sidecar; see
+[docs/next-investigations.md](docs/next-investigations.md).
 University students can join the thesis program: apply via bewerbung@satware.com or
 message https://github.com/satwareAG-ironMike.
