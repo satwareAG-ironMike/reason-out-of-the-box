@@ -5,6 +5,35 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-06 (doc collection, issue #83): intro pages synced to the record through round 87
+
+- Collected window: the 14 days to 2026-12-06. `origin/main` head is unchanged since the
+  2026-11-28 alignment (`f40fbb8`), so the merged record still ends at nightly round 87
+  (`1e21037`); the 2026-11-30 firings (rounds 89 and 90) and the 2026-11-29 collection PR
+  are open in the PR queue, not in the record. Archive counts re-measured with
+  `scripts/check_archive.py --report`: 141 entries in 19 rounds, 66 `[FT]`, 0 errors.
+- README.md: rounds recorded to 87 with the four newest firings in tree named; the
+  cap-refused 2026-11-26 to 11-29 firings (issue #239) and the per-round reservation
+  mechanics that closed the 2026-W48 and 2026-W49 nightly lanes (issue #257); the confirmatory
+  pin and the determinism gate in place of the closed issue #196 wording; #237 in the
+  open-problem list in place of the closed #126; the M2 row against the closed work packages
+  #4-#6/#8; layout rows for `items/`, `harness/` and `evaluation/frozen/`.
+- AGENTS.md (root): the full-history secret scan is betterleaks; the serving-id guard's
+  PR commit-list scan, the three guard jobs and the verdict-at-head merge gate are named; the
+  daily PR-review cadence is 21:30 against the live timer unit (issue #240); the generators
+  index row names the shipped ARC arm and the contamination audit; `items/` and `harness/`
+  rows added.
+- generators/AGENTS.md: local contracts and verification lines for `arc_grid.py`,
+  `contamination_audit.py` and `digit_matrices_canary.py` (issues #3 and #4, shipped in #232
+  and #233), recording the embedding arm as a deviation that does not fire.
+- CHANGELOG.md: the split header and the fused 2026-11-24 entries repaired (issue #251).
+- Left unchanged: archive/INDEX.md and archive/AGENTS.md - no archive round landed in the
+  window and the 141 entries / 19 rounds they state match the checker. `explore/LEDGER.md`
+  and `research/nightly-2026-11-25-0227/README.md` still call the confirmatory track blocked
+  at issue #196; as dated records they take a forward-only erratum under issue #120 rather
+  than an edit, and the README wording is scoped to what the record carries so the pair no
+  longer reads as a contradiction.
+
 ### 2026-11-28 (doc collection: M2/d* status alignment, issue #83): the README M2 milestone
 row and the d* refutation row are synced with the 2026-11-24 exit-gate row (#234) and round 87
 (#236, #65); the M1 as-of date moves from 2026-11-22 to 2026-11-28.
