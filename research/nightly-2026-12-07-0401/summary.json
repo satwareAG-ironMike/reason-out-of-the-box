@@ -1,0 +1,175 @@
+{
+  "answer_across_budgets": {
+    "answer_agreement": "not_evaluable",
+    "censored_rungs": 6,
+    "delivered_caps": [],
+    "delivered_members": 0,
+    "members": 0,
+    "pairs": 0,
+    "reason": "fewer than two delivered members",
+    "tier": "not_evaluable_delivery",
+    "visible_agreement": "not_evaluable"
+  },
+  "chance_floor": {
+    "best_constant_accuracy": 0.0,
+    "n": 0
+  },
+  "controls": [
+    {
+      "cap": 2048,
+      "completion_tokens": 30,
+      "content_chars": 5,
+      "finish": "stop",
+      "label": "C_trivial",
+      "reserve": 2018,
+      "trace_chars": 121
+    },
+    {
+      "cap": 2048,
+      "completion_tokens": 1982,
+      "content_chars": 1891,
+      "finish": "stop",
+      "label": "C_listing",
+      "reserve": 66,
+      "trace_chars": 336
+    }
+  ],
+  "delivery_census": {
+    "censored_rungs": 6,
+    "delivered_rungs": 0,
+    "delivery_knee_cap": "none_at_or_below_2048",
+    "per_rung": [
+      {
+        "cap": 256,
+        "completion_tokens": 256,
+        "content_chars": 0,
+        "finish": "length",
+        "state": "not_delivered"
+      },
+      {
+        "cap": 512,
+        "completion_tokens": 512,
+        "content_chars": 0,
+        "finish": "length",
+        "state": "not_delivered"
+      },
+      {
+        "cap": 768,
+        "completion_tokens": 768,
+        "content_chars": 0,
+        "finish": "length",
+        "state": "not_delivered"
+      },
+      {
+        "cap": 1024,
+        "completion_tokens": 1024,
+        "content_chars": 0,
+        "finish": "length",
+        "state": "not_delivered"
+      },
+      {
+        "cap": 1536,
+        "completion_tokens": 1536,
+        "content_chars": 0,
+        "finish": "length",
+        "state": "not_delivered"
+      },
+      {
+        "cap": 2048,
+        "completion_tokens": 2048,
+        "content_chars": 0,
+        "finish": "length",
+        "state": "not_delivered"
+      }
+    ]
+  },
+  "fingerprint": {
+    "measured_rate_tok_s": 23.188,
+    "model_column_digest": "4075b5949b2b0487",
+    "reported_context_length": 262144
+  },
+  "records": 14,
+  "schema": "round92-summary-v1",
+  "scored_cells": {
+    "accuracy": null,
+    "correct": 0,
+    "delivered": 0,
+    "note": "descriptive only: n is small and the panel is not a mastery instrument",
+    "wilson_95": null
+  },
+  "shape": {
+    "reserves": {},
+    "rungs": 6,
+    "rungs_bound_at_cap": 6,
+    "rungs_stopped": 0,
+    "shape": "budget_bound_all",
+    "stops": {}
+  },
+  "task_variance": {
+    "by_item": [
+      {
+        "answer": null,
+        "completion_tokens": 2048,
+        "correct": false,
+        "finish": "length",
+        "item_index": 0,
+        "level": 1,
+        "reserve": null,
+        "state": "not_delivered"
+      },
+      {
+        "answer": null,
+        "completion_tokens": 2048,
+        "correct": false,
+        "finish": "length",
+        "item_index": 2,
+        "level": 2,
+        "reserve": null,
+        "state": "not_delivered"
+      },
+      {
+        "answer": null,
+        "completion_tokens": 2048,
+        "correct": false,
+        "finish": "length",
+        "item_index": 4,
+        "level": 3,
+        "reserve": null,
+        "state": "not_delivered"
+      },
+      {
+        "answer": null,
+        "completion_tokens": 2048,
+        "correct": false,
+        "finish": "length",
+        "item_index": 6,
+        "level": 4,
+        "reserve": null,
+        "state": "not_delivered"
+      }
+    ],
+    "cap": 2048,
+    "distinct_stops": 1
+  },
+  "trace_exposure": {
+    "field_names_seen": [
+      "content",
+      "reasoning_content",
+      "role"
+    ],
+    "records_with_trace": 14,
+    "trace_field_seen": [
+      "reasoning_content"
+    ]
+  },
+  "transport_errors": 0,
+  "within_budget_control": {
+    "answer_agreement": "not_evaluable",
+    "delivered_members": 0,
+    "members": 0,
+    "members_planned": 3,
+    "pairs": 0,
+    "reason": "fewer than two delivered members",
+    "visible_agreement": "not_evaluable"
+  }
+}
