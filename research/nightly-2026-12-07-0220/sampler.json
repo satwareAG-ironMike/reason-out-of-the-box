@@ -1,0 +1,13 @@
+{
+ "budgets": {
+  "escalation": 2048,
+  "measure": 512,
+  "panel": 1024,
+  "shipped_arm_A": 256
+ },
+ "model_digest": "c62b81e96826354e",
+ "public_class": "a 27B-class local reasoning endpoint",
+ "stream": false,
+ "temperature": 0.0,
+ "top_k": 1
+}

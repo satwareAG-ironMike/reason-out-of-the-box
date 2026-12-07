@@ -30,6 +30,33 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-07 (nightly round 91, issue #65): identical prompt bytes do not give the same answer at temperature 0
+- `research/nightly-2026-12-07-0220/selfagreement_refire.py` plus its record (`gate.json`
+  gate blob `2afe5db15528ef9a012d94492bc268ff556576ff996e066b78736236f819b7c6`, `measure.json`,
+  `sampler.json`, `prompts.jsonl`, `raw.jsonl` 32 records, `summary.json`, `README.md`): a
+  re-fire of the round-90 8-item digit-matrix panel on identical prompt bytes (the script
+  refuses to dispatch unless all eight built prompts hash to round 90's frozen digests),
+  reusing `evaluation/frozen/verify.py` verbatim and not the harness's second prompt builder
+  (#253), with the identical-prompt self-agreement control issue #100 owes (TARr / TARa style
+  raw-output and parsed-answer agreement per item, prevalence-flagged).
+- Measurement result: pooled identical-prompt answer agreement 0.792 over 8 items; 6 of 8 items
+  token-stable, 2 not - item `2112ad92` produced three different option letters, one correct, on
+  identical bytes at temperature 0 and top_k 1. Arm B (1024 tokens) delivered 24/24 and scored
+  0.5833 (Wilson 95% 0.3883 to 0.7553) with accuracy rising by level (0.1667, 0.5000, 0.6667,
+  1.0000), the opposite ordering to the depth-ceiling expectation at n = 2 items per level.
+- Issue #255's instrument works: three generations accepted as a throughput measurement only when
+  `finish_reason: length` and `completion_tokens == max_tokens` gave 60.094 tok/s and a plan that
+  fitted the dispatch window (32 dispatches in 532.3 s), where round 90's gate carried 0.171 tok/s
+  measured from a 31-token probe that stopped by itself.
+- Issue #252 moves from one deployment to a class: the budget `harness/config.json` arm A ships
+  (256 tokens) delivered 0 of 8 on this build - 256 reasoning tokens, 0 visible content characters -
+  the third consecutive build with that census (rounds 89, 90, 91), while all 24 arm-B records
+  carry a fixed output shape of 532 completion tokens / 529 reasoning tokens / 1 visible character.
+- `model_digest` `c62b81e96826354e` is identical to round 90's while the two firings' measured
+  throughputs differ by about 350x: the digest pins the model column, not the build. Filed with
+  `build_fingerprint` acceptance criteria; the #200 re-freeze rule and the #73 identity contract
+  key on it.
+
 ### 2026-11-28 (doc collection: M2/d* status alignment, issue #83): the README M2 milestone
 row and the d* refutation row are synced with the 2026-11-24 exit-gate row (#234) and round 87
 (#236, #65); the M1 as-of date moves from 2026-11-22 to 2026-11-28.

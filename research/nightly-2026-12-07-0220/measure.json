@@ -1,0 +1,72 @@
+{
+ "budget": 512,
+ "calls": [
+  {
+   "binds_budget": true,
+   "completion_tokens": 512,
+   "content_chars": 0,
+   "finish_reason": "length",
+   "outcome": "ok",
+   "reasoning_tokens": 512,
+   "tok_s": 55.834,
+   "trace_field": "reasoning_content",
+   "wall_s": 9.17
+  },
+  {
+   "binds_budget": true,
+   "completion_tokens": 512,
+   "content_chars": 0,
+   "finish_reason": "length",
+   "outcome": "ok",
+   "reasoning_tokens": 512,
+   "tok_s": 61.465,
+   "trace_field": "reasoning_content",
+   "wall_s": 8.33
+  },
+  {
+   "binds_budget": true,
+   "completion_tokens": 512,
+   "content_chars": 0,
+   "finish_reason": "length",
+   "outcome": "ok",
+   "reasoning_tokens": 512,
+   "tok_s": 60.094,
+   "trace_field": "reasoning_content",
+   "wall_s": 8.52
+  }
+ ],
+ "measure_level": 2,
+ "measure_prompt_sha256": "96302f5859bbd21cc5dc510d68dddce35e4fc710372c9e656bbb0cd966452f50",
+ "min_valid_calls": 2,
+ "model_digest": "c62b81e96826354e",
+ "model_probe": {
+  "completion_tokens": 31,
+  "content": "ready",
+  "error": null,
+  "finish_reason": "stop",
+  "max_tokens": 32,
+  "message_fields": [
+   "content",
+   "reasoning_content",
+   "role"
+  ],
+  "outcome": "ok",
+  "prompt": "Reply with exactly the single word: ready",
+  "prompt_tokens": 60,
+  "reasoning_chars": 116,
+  "reasoning_tokens": 28,
+  "trace_field": "reasoning_content",
+  "wall_s": 1.68
+ },
+ "model_resolves": true,
+ "public_class": "a 27B-class local reasoning endpoint",
+ "rate_basis": "median over budget-bounded generations (finish_reason length, completion_tokens == max_tokens)",
+ "rate_range": [
+  55.834,
+  61.465
+ ],
+ "rate_tok_s": 60.094,
+ "registry_error": null,
+ "registry_size": 1,
+ "valid_calls": 3
+}
