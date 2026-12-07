@@ -1,0 +1,7 @@
+{
+  "max_tokens_limit": 2048,
+  "stream": false,
+  "temperature": 0.0,
+  "top_k": 1,
+  "zero_shot": true
+}

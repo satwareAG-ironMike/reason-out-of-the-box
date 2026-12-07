@@ -1,0 +1,37 @@
+{
+  "attempts": [
+    {
+      "completion_tokens": 512,
+      "finish_reason": "length",
+      "ok": true,
+      "rate_tok_s": 47.94,
+      "valid": true,
+      "wall_s": 10.68
+    },
+    {
+      "completion_tokens": 512,
+      "finish_reason": "length",
+      "ok": true,
+      "rate_tok_s": 21.504,
+      "valid": true,
+      "wall_s": 23.81
+    },
+    {
+      "completion_tokens": 512,
+      "finish_reason": "length",
+      "ok": true,
+      "rate_tok_s": 23.188,
+      "valid": true,
+      "wall_s": 22.08
+    }
+  ],
+  "budget": 512,
+  "median_rate_tok_s": 23.188,
+  "min_valid": 2,
+  "probe": "ladder item",
+  "rate_range": [
+    21.504,
+    47.94
+  ],
+  "valid_calls": 3
+}

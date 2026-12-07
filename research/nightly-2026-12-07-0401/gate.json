@@ -1,0 +1,125 @@
+{
+  "blob": "4bfa2db5ea514efe76a2a6fb42d2cdfebe4af8a9cfac1d6f966c2bcd556b42f6",
+  "claim_scope": "exploratory, one harness, one model column, no confirmatory cell",
+  "confronted_archives": {
+    "fixed_shape_reading": {
+      "cap": 1024,
+      "content_chars": 1,
+      "model_column_digest": "c62b81e96826354e",
+      "path": "research/nightly-2026-12-07-0220 (open PR #263)",
+      "reasoning_tokens": 529,
+      "status": "not landed",
+      "stop": 532
+    },
+    "reserve_law": {
+      "caps": [
+        2048,
+        1536,
+        1024
+      ],
+      "controls": {
+        "enumerate_reserves": [
+          333,
+          335
+        ],
+        "gold_yes_reserve": 843,
+        "listing_reserve": 0
+      },
+      "path": "research/nightly-2026-11-07-0400/raw.jsonl",
+      "reserve": 492,
+      "status": "on main",
+      "stops": [
+        1556,
+        1044,
+        532
+      ]
+    }
+  },
+  "controls": {
+    "cap": 2048,
+    "listing": "List the integers from 1 to 500 in order, one per line, with no commentary.",
+    "trivial": "Reply with exactly the single word: ready"
+  },
+  "dispatch_plan": {
+    "controls": 2,
+    "extra_repeats_at_top": 2,
+    "ladder": 6,
+    "variance": 4
+  },
+  "evidence_label": "Executed",
+  "family": "digit_matrices",
+  "fingerprint_at_freeze": {
+    "model_column_digest": "4075b5949b2b0487",
+    "probe_ok": true,
+    "reported_context_length": 262144
+  },
+  "fingerprint_fields": [
+    "model_column_digest",
+    "measured_rate_tok_s",
+    "reported_context_length",
+    "message_fields",
+    "delivery_census"
+  ],
+  "firing": "2026-12-07 04:01",
+  "items_per_level": 2,
+  "ladder_caps": [
+    256,
+    512,
+    768,
+    1024,
+    1536,
+    2048
+  ],
+  "ladder_item_digest": "2112ad92b818",
+  "ladder_item_index": 5,
+  "levels": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "measure_at_freeze": {
+    "budget": 512,
+    "median_rate_tok_s": 23.188,
+    "min_valid": 2,
+    "rate_range": [
+      21.504,
+      47.94
+    ],
+    "valid_calls": 3
+  },
+  "panel_source": "round-90 item set; the eight prompt digests are vendored in the script and asserted before dispatch (source: open PR #256, re-asserted on open PR #263)",
+  "prompt_budget": 40,
+  "prompt_builder": "evaluation/frozen/verify.py::build_prompt (harness_run.py::grid_prompt not used, #253)",
+  "question": "for one frozen panel item at temperature 0, does the requested output budget change the stop length, and does it change the judged answer",
+  "repeats_at_top": 3,
+  "rows": {
+    "R1_cap_relative_reserve": "at least 4 of the 6 ladder rungs stop over at least 3 distinct caps with one shared reserve within 5 tokens, that reserve inside [200, 900]",
+    "R2_fixed_output_shape": "at least 4 of the 6 ladder rungs stop over at least 3 distinct caps within 8 tokens of one length",
+    "R3_budget_bound_all": "every ladder rung is cut off at its cap (finish_reason length)",
+    "R4_item_determined_stop": "R1, R2 and R3 all fail, the rungs whose cap reached the longest observed stop agree within 8 tokens, and the four task-variance items at 2048 spread by more than 8 tokens",
+    "R5_answer_budget_dependence": "over ladder rungs that delivered a scored answer, judged-answer agreement with its prevalence flag; at least 3 delivered rungs are needed for a tier, censored rungs are counted separately and never scored as disagreement",
+    "R6_within_budget_control": "the 3 dispatches of the ladder item at 2048 give the within-budget answer agreement; a budget effect is attributable only if this is 1.000",
+    "R7_delivery_census": "the smallest cap that delivered a scored answer, beside the per-rung delivered and censored counts; no accuracy sentence is placed without that census",
+    "R8_chance_floor": "the best constant option index over the dispatched golds is reported beside any accuracy figure on this panel",
+    "R9_reserve_controls": "the trivial control and the listing control both run at 2048: a control that leaves a large reserve moves the reserve from task-side to stack-side, a control that binds at its cap bounds the reserve by the task"
+  },
+  "sampler": {
+    "max_tokens_limit": 2048,
+    "stream": false,
+    "temperature": 0.0,
+    "top_k": 1,
+    "zero_shot": true
+  },
+  "schema": "round92-gate-v1",
+  "scorer": "evaluation/frozen/verify.py::score_record with DELIVERY_STATES (#145)",
+  "seed_base": 20261130,
+  "tracker": "#65",
+  "variance_cap": 2048,
+  "variance_items": [
+    0,
+    2,
+    4,
+    6
+  ]
+}

@@ -30,6 +30,24 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-07 (nightly research round 92, issue #65): the output-budget ladder - the delivery knee sits above the protocol ceiling on one column
+- `research/nightly-2026-12-07-0401/`: one frozen panel item dispatched at requested caps
+  256 / 512 / 768 / 1024 / 1536 / 2048, plus a within-budget triplicate, four task-variance
+  items and two controls, 14 records total. Every rung was cut off **at its own cap** with zero
+  visible characters (`budget_bound_all`), while the trivial control at cap 2048 left 2018 tokens
+  unspent and the listing control left 66 and delivered 1891 visible characters: the reserve is
+  task-side, not a stack constant, and the shape conflict between round 53's reserve-492 law
+  (on `main`) and the 2026-12-07 02:20 firing's fixed-output-shape reading (open PR #263) cannot
+  be settled inside `max_tokens <= 2048` on this column.
+- Temperature 0 reproduces the non-answer byte-for-byte: the three dispatches of one item at cap
+  2048 share one `trace_sha256`, and the within-budget control is reported `not_evaluable`
+  because nothing delivered (#100), never as a vacuous stable.
+- Discloses two instrument defects that spent two completions with no artifact before the first
+  registered record (a freeze-field path that produced a false "the model column moved" refusal,
+  and a record builder reading a `gold` field the digit-matrix item does not carry), and covers
+  the assembly path offline in `--selftest` (NC13, NC14) because the live path was the only thing
+  that had ever run it.
+
 ### 2026-11-28 (doc collection: M2/d* status alignment, issue #83): the README M2 milestone
 row and the d* refutation row are synced with the 2026-11-24 exit-gate row (#234) and round 87
 (#236, #65); the M1 as-of date moves from 2026-11-22 to 2026-11-28.
