@@ -111,17 +111,20 @@ throttles the reasoning trace rather than switching it off), `research/nightly-2
 `research/nightly-2026-11-24-refreeze` (the issue #126 panel re-fire) and
 `research/nightly-2026-11-25-0227` (round 87, the chance floor under the d* grid); the
 2026-11-26 to 2026-11-29 firings were cap-refused and posted no in-tree record (issue #239),
-and the 2026-11-30 firings (rounds 89 and 90) are in the PR queue, not yet in the record.
+and the four newest firings (rounds 89 and 90 on 2026-11-30, rounds 91 and 92 on 2026-12-07)
+are open as PRs #254, #256, #263 and #266, so they are in the queue and not in the record.
 Since 2026-11-21 the open exploratory loop (issue #195, `explore/`, scored by the frozen judge
 of issue #194 and logged one row per round in `explore/LEDGER.md`) carries the r78, r80, r81
 and refreeze-126 rows. The weekly compute cap is 80 dispatched prompts a week on the nightly
 lane and 400 on the exploratory lane, kill rule 10 consecutive no-gain rounds or the cap spent;
 the 2026-W47 audit closed that week over budget on both lanes, 157 of the 80 and 545 of the 400
-dispatches, so round 81 ran the kill report. The cap charges each round's full per-round
-request at admission rather than recording what was dispatched, which is what closed the
-2026-W48 and 2026-W49 nightly lanes early (issue #257). Across the ladder work the measured wall sits in the deployment's
-encoding and output
-budget rather than in task complexity (round 61 theory mapping): the curve that bends with
+dispatches, so round 81 ran the kill report. The cap charges each round's full 40-prompt
+request at admission and never takes back what a round does not dispatch: 2026-W48 admitted
+seven firings (rounds 82 to 88) before its lane closed, 2026-W49 admitted two (rounds 89 and
+90) and 2026-W50 admitted two (rounds 91 and 92), each of those two weeks reaching 80 of 80
+reserved prompts on its first firing day, and the weekly batch class resets on 2026-12-14
+(issue #257). Across the ladder work the measured wall sits in the deployment's encoding and
+output budget rather than in task complexity (round 61 theory mapping): the curve that bends with
 depth at constant load is the delivery curve, so the depth ceiling d* cannot be placed from
 accuracy (round 50, issue #71). The 2026-11-24 exit-gate verdict that placed d* = 1 on OLMo 32B
 (#234) is refuted by round 87 (#65, #236): 3 items per level on 8 options gives a constant-answer
@@ -130,8 +133,8 @@ floor of 1/3, the grid's only non-zero cell sits at that content-free floor (1/1
 The 2048 cap-bound panel premise (that the truncation wall had collapsed to zero) is refuted on
 the current builds: the 2026-11-24 refreeze re-fired the battery, the wall is back on the current
 build and the panel re-anchors to 5 dispatches (issue #126, closed). The generator's k = 49
-ceiling is an item-size artifact, not a depth
-ceiling (issue #129). The round-51 load-floor reading carries a forward-only erratum (issue
+ceiling is an item-size artifact, not a depth ceiling (issue #129). The round-51 load-floor
+reading carries a forward-only erratum (issue
 #135). The per-firing ledgers and the round-by-round narrative are in
 [CHANGELOG.md](CHANGELOG.md). Two record-integrity rules bind every reading of that archive,
 the trace-exposure rule (issue #105) and the forward-only errata rule over immutable raw
@@ -146,11 +149,13 @@ blocker (`runs/p8-pilot-2026-11-24-olmo32b-pythia28b/canary-gate.md`). The open 
 problems are named on the board: the ladder depth ceiling d* (#71), the missing same-prompt
 self-agreement control (#100), the audited leak class not yet widened to relational features
 (the TRAP corpus arm is shipped, the class widening is owed, #77), the harness scoring an
-unparseable answer as a wrong delivery with the pilot records not reproducible from it (#237)
-and the entity-pool ceiling as an item-size artifact (#129). The thesis program (study design execution on open-data models) is
+unparseable answer as a wrong delivery with the pilot records not reproducible from it (#237),
+the protocol's 2048-token ceiling sitting below the digit-matrix delivery knee on at least one
+model column (#267) and the entity-pool ceiling as an item-size artifact (#129). The thesis
+program (study design execution on open-data models) is
 tracked in the [issue board](https://github.com/satwareAG-ironMike/reason-out-of-the-box/issues)
 under milestones M1 (protocol freeze + pre-registration, 2026-09-30) to M5 (paper + public
-release, 2027-04-30); as of 2026-12-06 the M1 computational-layer package is closed in-repo
+release, 2027-04-30); as of 2026-12-13 the M1 computational-layer package is closed in-repo
 (issue #11: version-lock manifest pinned, analysis-plan Addendum 1, GATES-M1 ledger) while the
 OSF/AsPredicted submission stays owner-gated and the M1 milestone stays open on the IRB path
 (#7). M2 is past its 2026-10-31 due date and open: its generator half is shipped (issues #4,
