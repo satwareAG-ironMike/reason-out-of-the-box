@@ -4,8 +4,10 @@
 
 Task generators for study-design Condition 2 (novel, contamination-audited tasks,
 issue #4): digit matrices (Webb-style Raven analogues), compositional ladders
-(Faith-and-Fate style), ARC-style grid transforms. Generators are stdlib-only
-Python with a `--selftest` negative control, matching `scripts/` house style.
+(Faith-and-Fate style), ARC-style grid transforms, and the TRAP arithmetic arm.
+The subtree also carries the contamination-audit instruments that gate those
+families (issue #3). Generators are stdlib-only Python with a `--selftest`
+negative control, matching `scripts/` house style.
 
 ## Ownership
 
@@ -44,6 +46,31 @@ land one PR at a time (Baby Steps).
   hop_chain item (the #77 leak class, the pinned issue #67 fixture shape) and asserts
   the family rejects it - the planted-defect negative control required of every
   generator selftest.
+- ARC-style grid generator `arc_grid.py` (issue #4, study-design Condition 2 ARC family): the
+  self-contained, seed-hashed stand-in for the ARC-GEN reference infrastructure (2511.00162)
+  the study names. Each item is one transform from a fixed grammar (horizontal mirror, vertical
+  mirror, 90-degree rotation, bit flip, complement, shift-left, shift-up, identity) composed
+  1..K times over a random input grid; the depth knob is the number of composed transforms.
+  The stack is invertible and deterministic, so the gold is unique by construction and the
+  selftest re-derives it from the emitted item. `--generate --level L --count N --seed-base S
+  --out f` writes records carrying `seed` and `seed_hash`, which is what makes the family's
+  audit row ("by construction unpublished; verify no leak via generator-seed hash") checkable.
+- Contamination audit `contamination_audit.py` (issue #3, the M2 blocker): items in, per-item
+  hit report out (instance count, corpus, offset, matched rule type). Three arms run and an
+  item is hit if any fires: `exact_prompt` (a contiguous window of the served prompt text
+  appears verbatim in the corpus), `rule_signature` (the declared rule triple appears as a
+  stated or prose description - the paraphrased-variant case), and `ngram_k` (a bounded
+  word-level k-gram, `--k` default 8, catching near-verbatim restatements). The embedding arm
+  of the study-design red-team item 1 is a registered deviation: it needs a local embedding
+  model over the corpus slice, does not fire in the shipped pipeline, and is not part of what
+  bounds the leak claim. `--corpus` (repeatable) and `--items` drive a sweep, `--plant-seeds`
+  is the recall calibration, `--out` writes the report. Corpus slices are public training data
+  and items are seed-derived (public-only rule).
+- Canary primitive `digit_matrices_canary.py` (issue #3 first deliverable): the
+  recall-calibration half of the audit for the digit-matrix family - `exact_prompt` and
+  `rule_signature` matchers, a planted-canary selftest, and a per-item hit report over any
+  corpus slice. The #8 pilot's canary-recovery gate runs on it; the recall values that gate
+  recorded are in `runs/p8-pilot-2026-11-24-olmo32b-pythia28b/canary-gate.md`, not here.
 - Leak gate `audit_ladder_leaks.py`: permutation-calibrated, not an absolute floor.
   The null is the exact hit-count distribution of the best rule in the audited
   hypothesis class under label permutation (binomial weights over the bitmask
@@ -151,6 +178,12 @@ land one PR at a time (Baby Steps).
 - `python3 generators/digit_matrices.py --selftest`
 - `python3 generators/ladders.py --selftest`
 - `python3 generators/trap.py --selftest` (plants the #77 leaky hop_chain item and asserts the family rejects it)
+- `python3 generators/arc_grid.py --selftest` (determinism, unique gold by re-derivation, format,
+  negative control)
+- `python3 generators/contamination_audit.py --selftest` (planted item hit via `exact_prompt` plus
+  `rule_signature`, clean corpus no-hit)
+- `python3 generators/digit_matrices_canary.py --selftest` (planted canary recall 2/2, negative
+  control 0/2)
 - `python3 generators/audit_ladder_leaks.py --selftest` (10 controls, planted leak
   plus label-shuffle null)
 - `python3 generators/audit_ladder_leaks.py --audit-fixtures` (exit 0 required: the
