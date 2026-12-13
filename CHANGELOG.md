@@ -5,6 +5,30 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-13 (doc collection, issue #83): intro pages synced with the queue and the cap state
+
+- Collected window: the 14 days to 2026-12-13 on `origin/main`. Nothing merged in the window:
+  `origin/main` head is still `f40fbb8` (2026-11-28), so the merged record still ends at
+  nightly round 87 (`1e21037`). Rounds 89 to 92 (the 2026-11-30 and 2026-12-07 firings) are
+  open as PRs #254, #256, #263 and #266, and the two earlier collection PRs #247 and #261 are
+  still unmerged. Archive counts re-measured from a clean worktree of `origin/main` with
+  `scripts/check_archive.py --report`: 141 entries in 19 rounds, 66 `[FT]`, 0 errors.
+- README.md: rounds 91 and 92 named as queue entries next to 89 and 90; the cap line carries
+  the admitted firings per ISO week the runner records (2026-W48 seven, 2026-W49 two,
+  2026-W50 two, the latter two weeks reaching 80 of 80 reserved prompts on their first firing
+  day) plus the 2026-12-14 batch-class reset (issue #257); #267 added to the open experimental
+  problems; the M1 as-of date moved to 2026-12-13; three half-wrapped lines rewrapped.
+- CHANGELOG.md: the 2026-11-24 round-84 section header was fused onto the previous entry's
+  last line and is split back out (issue #251).
+- Left unchanged, with reason: root AGENTS.md, archive/INDEX.md and archive/AGENTS.md. The
+  root AGENTS drift of the previous window (retired secret-scan name, PR-review cadence,
+  generators index row, `items/` and `harness/` rows) is carried by the open PR #261, and this
+  round stacks on that head instead of re-cutting the same five commits. No archive round
+  landed in the window, and the 141 entries / 19 rounds those two archive pages state match the
+  checker. `explore/LEDGER.md` and `research/nightly-2026-11-25-0227/README.md` still call the
+  confirmatory track blocked at the closed issue #196: both are dated records, so they take a
+  forward-only erratum under issue #120, now tracked as issue #262.
+
 ### 2026-12-06 (doc collection, issue #83): intro pages synced to the record through round 87
 
 - Collected window: the 14 days to 2026-12-06. `origin/main` head is unchanged since the
