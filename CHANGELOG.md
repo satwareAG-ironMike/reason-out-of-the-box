@@ -207,7 +207,9 @@ row and the d* refutation row are synced with the 2026-11-24 exit-gate row (#234
 - Weekly compute cap (issue #195): the true 2026-W48 nightly-lane ledger is 56 of 80
   including this round's 22 and round 84's open PR #219 (34). The cap audit's static
   open-PR registry does not yet carry #219, so its recorded W48 total is 22; the
-  registry gap is noted in the round README and owed to the next maintenance round.### 2026-11-24 (nightly round 84: the process-suppression probe - a ban throttles the reasoning trace, it does not switch it off, issue #65)
+  registry gap is noted in the round README and owed to the next maintenance round.
+
+### 2026-11-24 (nightly round 84: the process-suppression probe - a ban throttles the reasoning trace, it does not switch it off, issue #65)
 - `research/nightly-2026-11-24-0226/`: `suppression_trace_probe_r84.py` (stdlib, `--selftest`
   with negative controls, `--freeze-gate`/`--measure`/`--dispatch`/`--summarize`/`--check-readme`)
   and its record (`gate.json`, `measure.json`, `raw.jsonl` 32 records, `summary.json`,
