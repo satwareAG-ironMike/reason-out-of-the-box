@@ -524,8 +524,10 @@ def selftest() -> int:
     addr_b = ".".join(("203", "0", "113", "9"))        # RFC 5737 documentation address
     proto = "http" + "://"
     planted_host = proto + "docs" + ".example" + ".invalid/x"
+    slash = "/"
+    dummy_path = "srv" + slash + "models" + slash + "m" + "." + "gguf"
     s = sanitize("see " + planted_host + " and " + addr_a + ":8080 and "
-                 + "local" + "host:8080 and /home/x/models/m" + "." + "gguf and "
+                 + "local" + "host:8080 and " + dummy_path + " and "
                  + "Q4" + "_K" + "_XL and " + addr_b)
     ok("REDACTED" in s and addr_a not in s and "local" + "host" not in s
        and ".invalid" not in s and "models/" not in s and "Q4" + "_K" + "_XL" not in s,
