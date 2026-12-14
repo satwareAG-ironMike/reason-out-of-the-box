@@ -1,0 +1,55 @@
+{
+  "census": {
+    "records": 0,
+    "row": "census_matrices_2048",
+    "state": "not_run"
+  },
+  "dispatched": 2,
+  "evidence_label": "Executed",
+  "exploratory_only": true,
+  "firing": "2026-12-14T04:00",
+  "recomputed_from": "raw.jsonl",
+  "round": 94,
+  "rows": {
+    "answer_dependence_on_budget": {
+      "reason": "no delivered record above the knee, or no rung below the knee ran: the budget-dependence question needs one delivered rung at each side",
+      "value": "not_evaluable"
+    },
+    "answer_stability_across_repeats": {
+      "reason": "",
+      "value": "stable"
+    },
+    "delivery_shape_ladders": {
+      "knee_tokens": 182,
+      "value": "natural_stop_all"
+    },
+    "dispatch_spend": {
+      "cap": 40,
+      "value": 2
+    },
+    "knee_ladders_2048": {
+      "records": 2,
+      "shape": "natural_stop_all",
+      "value": 182
+    },
+    "trace_only_answer_ladders": {
+      "note": "visible channel empty, judged value present in the trace (#252)",
+      "of": 2,
+      "value": 0
+    },
+    "wallclock_censored": {
+      "value": 0
+    }
+  },
+  "trace_exposure": {
+    "fields_seen": [
+      "content",
+      "reasoning_content",
+      "role"
+    ],
+    "rule": "per-record msg field names plus reasoning-supplying field (issue #105)",
+    "supplying_fields": [
+      "reasoning_content"
+    ]
+  }
+}

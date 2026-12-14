@@ -5,6 +5,24 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Research (nightly round 94, 2026-12-14 04:00, tracker #65)
+
+- Added `research/nightly-2026-12-14-0400/`: the per-family delivery-knee census the
+  2026-12-07 round 92 filed as the suggested direction of issue #267, run on the ladder
+  family. On the current column a level-6 hop-chain item at cap 2048 stops naturally at
+  181 and 182 completion tokens (178 and 179 of them reasoning) with the answer in the
+  visible channel, so the knee is 9 % of the protocol ceiling and the shape, accuracy and
+  self-agreement questions are askable on this family; the 2048 ceiling is not what
+  censors it. Two dispatches of identical prompt bytes at temperature 0 delivered the same
+  answer with a different trace and a different completion length, reported as `stable`
+  answer agreement at n = 2, which is an observation and not the #100 control. The
+  budget-dependence and digit-matrix reference rungs were not dispatched: the pre-dispatch
+  measurement returned 2.84 tokens/s and priced the registered plan at 1354 s, so the plan
+  was reduced to 2 rungs and the reduction is recorded in `measure.json`. Cites six
+  verified arXiv records on budget-censored reasoning, of which 2612.02436 (2026-12-01)
+  independently reports the token-cap and run-to-run-noise pattern; the archive entries for
+  those ids are owed (issue #265 class). Refs #65, #267, #100, #252, #255, #105, #137, #211.
+
 ### 2026-12-13 (doc collection, issue #83): intro pages synced with the queue and the cap state
 
 - Collected window: the 14 days to 2026-12-13 on `origin/main`. Nothing merged in the window:

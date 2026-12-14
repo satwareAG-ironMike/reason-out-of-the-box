@@ -1,0 +1,7 @@
+{
+  "arm_budget_s": 480,
+  "dispatch_rule": "sequential",
+  "max_tokens_ceiling": 2048,
+  "temperature": 0,
+  "window_s": 1800
+}
