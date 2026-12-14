@@ -1,0 +1,54 @@
+{
+  "blob": "3ac6569203ebc536f6da4ba140a37e974d294fcb0c5209fc5df003405f6e4e42",
+  "census": {
+    "records": 0,
+    "row": "census_matrices_2048",
+    "state": "not_run"
+  },
+  "evidence_label": "Executed",
+  "exploratory_only": true,
+  "gate_rows_defined": [
+    "model_resolution",
+    "knee_ladders_2048",
+    "delivery_shape_ladders",
+    "answer_stability_across_repeats",
+    "answer_dependence_on_budget",
+    "trace_only_answer_ladders",
+    "census_matrices_2048",
+    "wallclock_censored",
+    "dispatch_spend"
+  ],
+  "model_class": "exploratory_only_model_class (not a confirmatory pin)",
+  "rows": {
+    "answer_dependence_on_budget": {
+      "reason": "no delivered record above the knee, or no rung below the knee ran: the budget-dependence question needs one delivered rung at each side",
+      "value": "not_evaluable"
+    },
+    "answer_stability_across_repeats": {
+      "reason": "",
+      "value": "stable"
+    },
+    "delivery_shape_ladders": {
+      "knee_tokens": 182,
+      "value": "natural_stop_all"
+    },
+    "dispatch_spend": {
+      "cap": 40,
+      "value": 2
+    },
+    "knee_ladders_2048": {
+      "records": 2,
+      "shape": "natural_stop_all",
+      "value": 182
+    },
+    "trace_only_answer_ladders": {
+      "note": "visible channel empty, judged value present in the trace (#252)",
+      "of": 2,
+      "value": 0
+    },
+    "wallclock_censored": {
+      "value": 0
+    }
+  },
+  "version": "r94-knee-census-1"
+}

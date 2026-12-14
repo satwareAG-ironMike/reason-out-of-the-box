@@ -1,0 +1,40 @@
+{
+  "adopted_from_earlier_probe": true,
+  "calls": [
+    {
+      "arm": "measure",
+      "cap": 128,
+      "completion_tokens": 30,
+      "content_chars": 5,
+      "elapsed_s": 10.58,
+      "error": null,
+      "finish": "stop"
+    },
+    {
+      "arm": "measure",
+      "cap": 512,
+      "completion_tokens": 156,
+      "content_chars": 110,
+      "elapsed_s": 31.9,
+      "error": null,
+      "finish": "stop"
+    },
+    {
+      "arm": "measure",
+      "cap": 1024,
+      "completion_tokens": 45,
+      "content_chars": 3,
+      "elapsed_s": 69.7,
+      "error": null,
+      "finish": "stop"
+    }
+  ],
+  "estimated_worst_case_seconds": 1354.0,
+  "max_rungs": 3,
+  "median_tokens_per_s": 2.836,
+  "note": "short-output probes: they report queue wait and probe length as much as host throughput (issue #255), so the plan was reduced to the primary arm plus two conditionally admitted rungs",
+  "plan_selected": "reduced_plan",
+  "row": "pre_dispatch_rate",
+  "window_s": 900,
+  "worst_case_registered_tokens": 3840
+}
