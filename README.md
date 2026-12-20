@@ -111,8 +111,10 @@ throttles the reasoning trace rather than switching it off), `research/nightly-2
 `research/nightly-2026-11-24-refreeze` (the issue #126 panel re-fire) and
 `research/nightly-2026-11-25-0227` (round 87, the chance floor under the d* grid); the
 2026-11-26 to 2026-11-29 firings were cap-refused and posted no in-tree record (issue #239),
-and the four newest firings (rounds 89 and 90 on 2026-11-30, rounds 91 and 92 on 2026-12-07)
-are open as PRs #254, #256, #263 and #266, so they are in the queue and not in the record.
+and the five newest firings (rounds 89 and 90 on 2026-11-30, rounds 91 and 92 on 2026-12-07
+and round 94 on 2026-12-14) are open as PRs #254, #256, #263, #266 and #273, so they are in
+the queue and not in the record; round 94 is the only firing issue #65 records between the
+2026-12-14 batch-class reset and this round.
 Since 2026-11-21 the open exploratory loop (issue #195, `explore/`, scored by the frozen judge
 of issue #194 and logged one row per round in `explore/LEDGER.md`) carries the r78, r80, r81
 and refreeze-126 rows. The weekly compute cap is 80 dispatched prompts a week on the nightly
@@ -122,7 +124,7 @@ dispatches, so round 81 ran the kill report. The cap charges each round's full 4
 request at admission and never takes back what a round does not dispatch: 2026-W48 admitted
 seven firings (rounds 82 to 88) before its lane closed, 2026-W49 admitted two (rounds 89 and
 90) and 2026-W50 admitted two (rounds 91 and 92), each of those two weeks reaching 80 of 80
-reserved prompts on its first firing day, and the weekly batch class resets on 2026-12-14
+reserved prompts on its first firing day, and the weekly batch class reset on 2026-12-14
 (issue #257). Across the ladder work the measured wall sits in the deployment's encoding and
 output budget rather than in task complexity (round 61 theory mapping): the curve that bends with
 depth at constant load is the delivery curve, so the depth ceiling d* cannot be placed from
@@ -155,7 +157,7 @@ model column (#267) and the entity-pool ceiling as an item-size artifact (#129).
 program (study design execution on open-data models) is
 tracked in the [issue board](https://github.com/satwareAG-ironMike/reason-out-of-the-box/issues)
 under milestones M1 (protocol freeze + pre-registration, 2026-09-30) to M5 (paper + public
-release, 2027-04-30); as of 2026-12-13 the M1 computational-layer package is closed in-repo
+release, 2027-04-30); as of 2026-12-20 the M1 computational-layer package is closed in-repo
 (issue #11: version-lock manifest pinned, analysis-plan Addendum 1, GATES-M1 ledger) while the
 OSF/AsPredicted submission stays owner-gated and the M1 milestone stays open on the IRB path
 (#7). M2 is past its 2026-10-31 due date and open: its generator half is shipped (issues #4,

@@ -139,9 +139,10 @@ When the user requests a durable behavior change, record it here or in the relev
   copy in a dirty side-branch checkout is not the authority (2026-11-24 sweep: a stale local
   `check_pr_reviewer_verdict.py` passed a comment the real gate rejects).
 - Local git hooks (`hooks/`, installed via `bash hooks/install.sh` which sets
-  `core.hooksPath=hooks`): pre-commit = betterleaks scan of staged files + the house
-  quality checks; pre-push = full-history betterleaks scan + the full suite with
-  selftests. The hooks are the early local gate; CI still enforces the pinned
+  `core.hooksPath=hooks`): pre-commit = a checkout-integrity probe that refuses a
+  re-armed bare shared checkout (issue #205), then a betterleaks scan of staged files
+  + the house quality checks; pre-push = full-history betterleaks scan + the full suite
+  with selftests. The hooks are the early local gate; CI still enforces the pinned
   betterleaks full-history scan and the 3 ruleset-required checks
 - Nightly consciousness research rounds fire at 02:00 and 04:00 via a systemd user timer on the
   maintainer workstation (issue #65). The runner lives outside this repository (public-only rule: it
