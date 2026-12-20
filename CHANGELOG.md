@@ -5,6 +5,27 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-20 (doc collection, issue #83): the queue gains round 94 and the pre-commit probe description lands
+
+- Collected window: the 14 days to 2026-12-20 on `origin/main`. One commit in the window:
+  `fb03a15` (2026-12-13), the squash landing of PR #272 that carried the 2026-12-06 and
+  2026-12-13 collection rounds, so the merged record still ends at nightly round 87
+  (`1e21037`). Archive counts re-measured from a clean worktree of `origin/main` with
+  `scripts/check_archive.py --report`: 141 entries in 19 rounds, 66 `[FT]`, 0 errors.
+- README.md: the queue line names round 94 (the 2026-12-14 firing, issue #65) as PR #273
+  next to rounds 89 to 92, and records round 94 as the only firing issue #65 carries
+  between the 2026-12-14 batch-class reset and this round; the reset line reads in the
+  past tense; the M1 as-of date moved to 2026-12-20 (board re-verified: M1 open on the
+  IRB path #7, M2 open with zero open issues, M3 open on #9 with its 2026-12-31 due date).
+- AGENTS.md (root): the pre-commit description names the checkout-integrity probe
+  (issue #205) that `hooks/pre-commit` has run since `ca05f1b` (2026-11-24); this was
+  the one fix of the 2026-11-29 collection PR #247 that the landed 2026-12-06
+  re-derivation did not carry, so the still-open #247 is now fully superseded by `main`.
+- Left unchanged, with reason: archive/INDEX.md and archive/AGENTS.md - no archive round
+  landed in the window and the 141 entries / 19 rounds those pages state match the checker.
+  The gate defects #274 and #275 stay on the board as the review lane filed them: they
+  concern enforcement of the merge gate, not the merge contract these pages state.
+
 ### 2026-12-13 (doc collection, issue #83): intro pages synced with the queue and the cap state
 
 - Collected window: the 14 days to 2026-12-13 on `origin/main`. Nothing merged in the window:
