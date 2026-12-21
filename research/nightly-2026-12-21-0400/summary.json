@@ -1,0 +1,277 @@
+{
+  "blob": "0f7977f1570f67f5560cac10b191d189e2e67aadda37f544c44cd7459d659ee6",
+  "cross_firing_anchor": {
+    "archived": {
+      "completion_tokens": 1123,
+      "declared": "trackst",
+      "finish_reason": "stop",
+      "gold": "trackst"
+    },
+    "arm_shaped_rate": {
+      "cap": 2048,
+      "cell": "CAL_A48_j8",
+      "completion_tokens": 367,
+      "elapsed_s": 10.95,
+      "finish_reason": "stop",
+      "note": "one long completion on a real item; this is the shape a dispatch plan should be priced against (issue #255)",
+      "rate_tok_s": 33.516
+    },
+    "calibration_anchor": {
+      "archived_completion_tokens": 1123,
+      "archived_declared": "trackst",
+      "correct": true,
+      "declared": "trackst",
+      "gold": "trackst",
+      "matches_archived": true,
+      "prompt_sha256": "cec71db935bf42f9b0707da23f6973c622dd8b780fc9abc68f1f33edd5716260"
+    },
+    "cell": "A48_j8",
+    "declared_matches_archived": true,
+    "prompt_sha256": "cec71db935bf42f9b0707da23f6973c622dd8b780fc9abc68f1f33edd5716260",
+    "row": "cross_firing_anchor",
+    "this_firing": {
+      "completion_tokens": 364,
+      "declared": "trackst",
+      "finish_reason": "stop"
+    }
+  },
+  "dead_end_controls": [
+    {
+      "cell": "A49_deadend",
+      "declared": "NONE",
+      "gold": "NONE",
+      "refused_correctly": true,
+      "state": "delivered_correct"
+    },
+    {
+      "cell": "C64_deadend",
+      "declared": "NONE",
+      "gold": "NONE",
+      "refused_correctly": true,
+      "state": "delivered_correct"
+    }
+  ],
+  "depth_spread": [
+    {
+      "completion_tokens": 364,
+      "finish_reason": "stop",
+      "j": 8,
+      "label": "A48_j8",
+      "level": 48,
+      "n_facts": 96,
+      "state": "delivered_correct"
+    },
+    {
+      "completion_tokens": 1557,
+      "finish_reason": "stop",
+      "j": 48,
+      "label": "A48_j48",
+      "level": 48,
+      "n_facts": 96,
+      "state": "delivered_correct"
+    },
+    {
+      "completion_tokens": 1556,
+      "finish_reason": "stop",
+      "j": 49,
+      "label": "A49_j49",
+      "level": 49,
+      "n_facts": 98,
+      "state": "delivered_wrong"
+    },
+    {
+      "completion_tokens": 1557,
+      "finish_reason": "stop",
+      "j": 50,
+      "label": "B50_j50",
+      "level": 50,
+      "n_facts": 100,
+      "state": "delivered_correct"
+    },
+    {
+      "completion_tokens": 1557,
+      "finish_reason": "stop",
+      "j": 64,
+      "label": "C64_j64",
+      "level": 64,
+      "n_facts": 128,
+      "state": "delivered_wrong"
+    },
+    {
+      "completion_tokens": 1539,
+      "finish_reason": "stop",
+      "j": 8,
+      "label": "C64_j8",
+      "level": 64,
+      "n_facts": 128,
+      "state": "delivered_correct"
+    },
+    {
+      "completion_tokens": 1556,
+      "finish_reason": "stop",
+      "j": 32,
+      "label": "C64_j32",
+      "level": 64,
+      "n_facts": 128,
+      "state": "delivered_wrong"
+    },
+    {
+      "completion_tokens": 1558,
+      "finish_reason": "stop",
+      "j": 32,
+      "label": "A49_j32",
+      "level": 49,
+      "n_facts": 98,
+      "state": "delivered_correct"
+    },
+    {
+      "completion_tokens": 532,
+      "finish_reason": "stop",
+      "j": 64,
+      "label": "C64_j64_rung1024",
+      "level": 64,
+      "n_facts": 128,
+      "state": "delivered_wrong"
+    }
+  ],
+  "dispatch_wallclock_s": 579.06,
+  "gate_version": "r96-p1-wall-panel-1",
+  "p1_cells": {
+    "A48_j48": {
+      "cap": 2048,
+      "completion_tokens": 1557,
+      "declared": "spog",
+      "finish_reason": "stop",
+      "gold": "spog",
+      "j": 48,
+      "level": 48,
+      "n_facts": 96,
+      "state": "delivered_correct",
+      "unused_rung": 491
+    },
+    "A49_j49": {
+      "cap": 2048,
+      "completion_tokens": 1556,
+      "declared": "NONE",
+      "finish_reason": "stop",
+      "gold": "studnd",
+      "j": 49,
+      "level": 49,
+      "n_facts": 98,
+      "state": "delivered_wrong",
+      "unused_rung": 492
+    },
+    "B50_j50": {
+      "cap": 2048,
+      "completion_tokens": 1557,
+      "declared": "prish",
+      "finish_reason": "stop",
+      "gold": "prish",
+      "j": 50,
+      "level": 50,
+      "n_facts": 100,
+      "state": "delivered_correct",
+      "unused_rung": 491
+    },
+    "C64_j64": {
+      "cap": 2048,
+      "completion_tokens": 1557,
+      "declared": "thrash",
+      "finish_reason": "stop",
+      "gold": "brelt",
+      "j": 64,
+      "level": 64,
+      "n_facts": 128,
+      "state": "delivered_wrong",
+      "unused_rung": 491
+    }
+  },
+  "p1_verdict": {
+    "cells_correct": [
+      "A48_j48",
+      "B50_j50"
+    ],
+    "correct": 2,
+    "n": 4,
+    "non_deliveries": [],
+    "note": "n = 4 cells, one record each; the interval is descriptive, not a confirmatory claim (exploratory floor n = 40, pins.json)",
+    "row": "p1_verdict",
+    "verdict": "undecided",
+    "wilson95": [
+      0.15,
+      0.85
+    ]
+  },
+  "records": 12,
+  "round": 96,
+  "rung_contrast": {
+    "rung_1024": {
+      "declared": "NONE",
+      "finish_reason": "stop",
+      "state": "delivered_wrong",
+      "tokens": 532
+    },
+    "rung_2048": {
+      "declared": "thrash",
+      "finish_reason": "stop",
+      "state": "delivered_wrong",
+      "tokens": 1557
+    },
+    "same_item_same_depth": true
+  },
+  "self_agreement": [
+    {
+      "agree": false,
+      "correct_a": false,
+      "correct_b": false,
+      "declared_a": "thrash",
+      "declared_b": "NONE",
+      "finish_a": "stop",
+      "finish_b": "stop",
+      "identical_prompt_bytes": true,
+      "pair": "C64_j64/C64_j64_dup",
+      "tokens_a": 1557,
+      "tokens_b": 1556,
+      "trace_chars_a": 4387,
+      "trace_chars_b": 3832
+    }
+  ],
+  "states": {
+    "delivered_correct": 7,
+    "delivered_wrong": 5
+  },
+  "token_plateaus": {
+    "distinct_counts": 8,
+    "finish_reasons": {
+      "stop": 12
+    },
+    "max_multiplicity": 3,
+    "n_records": 12,
+    "plateaus": {
+      "1556": [
+        "0d61f97016e61b4da797c84f4139ca72ac0e94001739c429a7d91140a304ec59",
+        "205a74d52d6cd23e415dbe2fb34b30b90494e78bd11796dcf0ef27102478acab",
+        "c1ef6c20bfd84e2fd30a6eaefa22caf1dfb4663280b0824cac72e89f298eea7e"
+      ],
+      "1557": [
+        "baabc3462652878fdbdca1994faa18240e917b5f0fea69fd786d34e56526c4c9",
+        "c15a68eb63cc474457ebe6f8ee806f6e0182d38967bfdbe67726417c272e5362",
+        "c1ef6c20bfd84e2fd30a6eaefa22caf1dfb4663280b0824cac72e89f298eea7e"
+      ]
+    },
+    "unused_rung_max": 1872
+  },
+  "trace_exposure": {
+    "answer_only_in_trace": 0,
+    "msg_field_union": [
+      "content",
+      "reasoning_content",
+      "role"
+    ],
+    "supplying_fields": [
+      "reasoning_content"
+    ],
+    "trace_present": 12
+  },
+  "wallclock_censored": 0
+}

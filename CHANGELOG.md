@@ -5,6 +5,43 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-21 (nightly round 96, issue #65): P1 pays out 2 of 4, the registered middle, and the rate gate that refused it measured queue wait
+
+- Round 96 (firing 04:00, pool slot 1/8, a 27B-class local reasoning endpoint,
+  `research/nightly-2026-12-21-0400/`, PR open) dispatched the name-walk panel round 61 registered
+  as prediction P1 and owed to the next healthy 27B-class firing: k = 48, 49, 50, 64 at each item's
+  deepest step count, the two dead-end NONE controls, the archived anchor cell and a
+  byte-identical duplicate at the wall cell. 12 dispatches, `temperature` 0, `max_tokens` 2048,
+  13,145 completion tokens, 739 s of arm wall time.
+- P1 resolves to the registered middle: 2 of 4 endpoints deliver the correct terminal
+  (`A48_j48`, `B50_j50` correct; `A49_j49` and `C64_j64` wrong), so neither the output-budget nor
+  the length-generalization branch fires. Nothing was cap-censored: every deep cell returned
+  `finish_reason` `stop` with 491 tokens of the rung unused. `C64_j64` named the node at position
+  39 of the correct path, 25 hops short; `A49_j49` returned NONE where a 49-step path exists. The
+  shape is the round-59 position-error class, and depth is not monotone (48 and 50 pass, 49 and 64
+  fail, and at j = 32 k = 64 fails while j = 32 k = 49 passes).
+- Issue #281 confirmed on a second column and pinned to the rung: 1556 to 1558 completion tokens on
+  six distinct items at step counts 32 to 64 with 98 to 128 facts, and exactly 532 on the same item
+  at a 1024 rung (the round-95 plateau value). The rung contrast `C64_j64` 1024 versus 2048 answers
+  NONE both times, so raising the rung buys tokens, not the terminal.
+- Issue #100 control at the wall cell: the byte-identical repeat of `C64_j64` fails too, but as
+  NONE instead of a name 25 hops short. Agreement in class, disagreement in token, at n = 2.
+- Issue #255 measured inside one firing: the two cap-256 census probes gave 1.978 tokens/s and the
+  registered gate refused all three panel tiers on that value (5,400 s undiscounted against a
+  3,000 s ceiling); one arm-shaped dispatch on the archived anchor prompt then returned 367 tokens
+  in 10.95 s, 33.516 tokens/s, correct, declared name equal to the round-61 anchor readout. The
+  refusal record is kept in the round README and in `measure.json`, and the gate ran on the
+  arm-shaped value with both recorded. The panel's own price of 10,680 tokens understated the real
+  13,145 while the shallow-cell price overstated it about 3x.
+- Literature lane (abstract-level, 10 records fetched): the round-61 theory rows T1 through T3 are
+  re-verified and two are stale as written - arXiv:2604.25800 carries "Accepted at COLM 2026" while
+  `docs/counterarguments.md` says preprint, and arXiv:2608.13433's repo paraphrase "under NoPE" is
+  nowhere in the record. Filed as issue #282. Nearest published neighbours to the wall question:
+  arXiv:2610.27190, arXiv:2604.12426, ACL 2024 DOI 10.18653/v1/2024.acl-long.550, arXiv:2505.23480.
+  The joint gap (depth swept at held input load under an independent cap) still stands in the
+  retrieved records; the arXiv export API rate-limited 4 of 6 searches, named as a coverage hole.
+
+
 ### 2026-12-13 (doc collection, issue #83): intro pages synced with the queue and the cap state
 
 - Collected window: the 14 days to 2026-12-13 on `origin/main`. Nothing merged in the window:

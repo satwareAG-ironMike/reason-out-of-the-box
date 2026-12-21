@@ -1,0 +1,51 @@
+{
+  "anchor_readout": {
+    "archived_completion_tokens": 1123,
+    "archived_declared": "trackst",
+    "correct": true,
+    "declared": "trackst",
+    "gold": "trackst",
+    "matches_archived": true,
+    "prompt_sha256": "cec71db935bf42f9b0707da23f6973c622dd8b780fc9abc68f1f33edd5716260"
+  },
+  "arm_shaped_probe": {
+    "cap": 2048,
+    "cell": "CAL_A48_j8",
+    "completion_tokens": 367,
+    "elapsed_s": 10.95,
+    "finish_reason": "stop",
+    "note": "one long completion on a real item; this is the shape a dispatch plan should be priced against (issue #255)",
+    "rate_tok_s": 33.516
+  },
+  "census_probes": [
+    {
+      "cap": 256,
+      "census_correct": true,
+      "completion_tokens": 60,
+      "elapsed_s": 18.57,
+      "finish_reason": "stop",
+      "probe": 0,
+      "reasoning_supplying_field": "reasoning_content",
+      "trace_chars": 227
+    },
+    {
+      "cap": 256,
+      "census_correct": true,
+      "completion_tokens": 56,
+      "elapsed_s": 77.34,
+      "finish_reason": "stop",
+      "probe": 1,
+      "reasoning_supplying_field": "reasoning_content",
+      "trace_chars": 204
+    }
+  ],
+  "gate_version": "r96-p1-wall-panel-1",
+  "measured_rate_tok_s": 1.978,
+  "model_resolution": {
+    "registry_size": 1,
+    "row": "model_resolution",
+    "serves_configured_column": true
+  },
+  "rate_note": "cap-256 census probes; round 95 measured this shape 25 percent optimistic about realized arm throughput (issue #255), so the plan gate discounts it by RATE_DISCOUNT",
+  "ts": "2026-12-21T04:33:52+0100"
+}
