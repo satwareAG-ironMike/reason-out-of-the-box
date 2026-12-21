@@ -1,0 +1,235 @@
+{
+  "blob": "563c32db75cbf3e45ac886d1cf456e3c77afa617be001eb23db55091178152c8",
+  "evidence_label": "Executed",
+  "exploratory_only": true,
+  "gate_rows_defined": [
+    "model_resolution",
+    "pre_dispatch_rate",
+    "dispatch_spend",
+    "knee_by_cell",
+    "depth_axis_held_size",
+    "size_axis_held_depth",
+    "knee_factorisation",
+    "delivery_shape_ladders",
+    "censored_arms",
+    "accuracy_by_level_held_size",
+    "trace_only_answer_ladders",
+    "trace_exposure",
+    "wallclock_censored"
+  ],
+  "model_class": "exploratory_only_model_class (not a confirmatory pin)",
+  "rows": {
+    "accuracy_by_level_held_size": {
+      "value": {
+        "k4_24facts": {
+          "accuracy": 1.0,
+          "below_frozen_exploratory_n": true,
+          "chance_floor": 0.5,
+          "correct": 3,
+          "interval_source": "evaluation/frozen/score.py wilson (issue #268)",
+          "records": 3,
+          "state": "measured",
+          "wilson95": [
+            0.4385,
+            1.0
+          ]
+        },
+        "k6_24facts": {
+          "accuracy": 1.0,
+          "below_frozen_exploratory_n": true,
+          "chance_floor": 0.5,
+          "correct": 3,
+          "interval_source": "evaluation/frozen/score.py wilson (issue #268)",
+          "records": 3,
+          "state": "measured",
+          "wilson95": [
+            0.4385,
+            1.0
+          ]
+        },
+        "k8_24facts": {
+          "accuracy": 1.0,
+          "below_frozen_exploratory_n": true,
+          "chance_floor": 0.5,
+          "correct": 3,
+          "interval_source": "evaluation/frozen/score.py wilson (issue #268)",
+          "records": 3,
+          "state": "measured",
+          "wilson95": [
+            0.4385,
+            1.0
+          ]
+        }
+      }
+    },
+    "censored_arms": {
+      "value": 0
+    },
+    "delivery_shape_ladders": {
+      "knee_tokens": 532,
+      "value": "natural_stop_all"
+    },
+    "depth_axis_held_size": {
+      "binds": false,
+      "permutation_p": 0.7226,
+      "records": 9,
+      "rho": 0.158,
+      "slope_tokens_per_unit": 18.5,
+      "state": "evaluated",
+      "thresholds": {
+        "alpha": 0.05,
+        "min_rho": 0.5,
+        "min_slope": 8.0
+      }
+    },
+    "dispatch_spend": {
+      "cap": 40,
+      "value": 21
+    },
+    "knee_by_cell": {
+      "value": {
+        "A": {
+          "censored": 0,
+          "delivered_tokens": 3,
+          "level": 4,
+          "max_tokens": 213,
+          "median_tokens": 180,
+          "n_facts": 8,
+          "records": 3,
+          "shape": "natural_stop_all"
+        },
+        "B": {
+          "censored": 0,
+          "delivered_tokens": 3,
+          "level": 4,
+          "max_tokens": 389,
+          "median_tokens": 381,
+          "n_facts": 24,
+          "records": 3,
+          "shape": "natural_stop_all"
+        },
+        "C": {
+          "censored": 0,
+          "delivered_tokens": 3,
+          "level": 6,
+          "max_tokens": 271,
+          "median_tokens": 262,
+          "n_facts": 12,
+          "records": 3,
+          "shape": "natural_stop_all"
+        },
+        "D": {
+          "censored": 0,
+          "delivered_tokens": 3,
+          "level": 6,
+          "max_tokens": 386,
+          "median_tokens": 308,
+          "n_facts": 24,
+          "records": 3,
+          "shape": "natural_stop_all"
+        },
+        "E": {
+          "censored": 0,
+          "delivered_tokens": 3,
+          "level": 8,
+          "max_tokens": 532,
+          "median_tokens": 364,
+          "n_facts": 24,
+          "records": 3,
+          "shape": "natural_stop_all"
+        },
+        "F": {
+          "censored": 0,
+          "delivered_tokens": 3,
+          "level": 8,
+          "max_tokens": 264,
+          "median_tokens": 205,
+          "n_facts": 16,
+          "records": 3,
+          "shape": "natural_stop_all"
+        },
+        "G": {
+          "censored": 0,
+          "delivered_tokens": 3,
+          "level": 8,
+          "max_tokens": 532,
+          "median_tokens": 532,
+          "n_facts": 48,
+          "records": 3,
+          "shape": "natural_stop_all"
+        }
+      }
+    },
+    "knee_factorisation": {
+      "reason": "depth slope 18.5 (rho 0.158, p 0.7226); size slope 8.595 (rho 0.908, p 0.007)",
+      "value": "size_bound"
+    },
+    "model_resolution": {
+      "registry_size": 1,
+      "value": "resolved"
+    },
+    "plan": {
+      "admitted": [
+        "A",
+        "C",
+        "F",
+        "B",
+        "D",
+        "E",
+        "G"
+      ],
+      "not_run_cells": []
+    },
+    "pre_dispatch_rate": {
+      "row": "pre_dispatch_rate",
+      "value": 18.038
+    },
+    "size_axis_held_depth": {
+      "k4_held_depth": {
+        "binds": false,
+        "permutation_p": 0.0885,
+        "records": 6,
+        "rho": 0.878,
+        "slope_tokens_per_unit": 10.229,
+        "state": "evaluated",
+        "thresholds": {
+          "alpha": 0.05,
+          "min_rho": 0.5,
+          "min_slope": 8.0
+        }
+      },
+      "k8_held_depth": {
+        "binds": true,
+        "permutation_p": 0.007,
+        "records": 9,
+        "rho": 0.908,
+        "slope_tokens_per_unit": 8.595,
+        "state": "evaluated",
+        "thresholds": {
+          "alpha": 0.05,
+          "min_rho": 0.5,
+          "min_slope": 8.0
+        }
+      }
+    },
+    "trace_exposure": {
+      "msg_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "reasoning_supplying_field": [
+        "reasoning_content"
+      ]
+    },
+    "trace_only_answer_ladders": {
+      "note": "visible channel empty, judged value present in the trace (issue #252)",
+      "of": 21,
+      "value": 0
+    },
+    "wallclock_censored": {
+      "value": 0
+    }
+  },
+  "version": "r95-knee-size-depth-1"
+}

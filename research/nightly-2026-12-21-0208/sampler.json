@@ -1,0 +1,13 @@
+{
+  "arm_budget_s": 300,
+  "build_digest": "5e059453f0e55762db57a41b918fb965fb8929b7c9700216e863c2c1fca68428",
+  "dispatch_rule": "sequential",
+  "grid_pool": 60,
+  "items_per_cell": 3,
+  "max_tokens_ceiling": 2048,
+  "rung_cap": 1024,
+  "seed_base": 20261221,
+  "selection_rule": "frozen grid, seed order, first items with len(facts) == level * n_chains_target",
+  "temperature": 0,
+  "window_s": 1500
+}

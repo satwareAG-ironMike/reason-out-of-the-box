@@ -5,6 +5,38 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-21 (nightly round 95, issue #65): the ladder knee is item-size-bound, not depth-bound
+
+- Firing 2026-12-21 02:08 (round 95, pool slot 5/8, a 27B-class local reasoning endpoint).
+  `research/nightly-2026-12-21-0208/`: `knee_size_depth_ladders.py` (`--selftest` 80 checks with
+  planted-slip controls, `--select-only`, `--recompute`, `--check-readme` (#137)), `gate.json`
+  (blob `563c32db75cbf3e45ac886d1cf456e3c77afa617be001eb23db55091178152c8`), `measure.json`,
+  `sampler.json`, `prompts.jsonl`, `raw.jsonl` (21 records), `summary.json`. Evidence label
+  `Executed`, exploratory, `exploratory_only_model_class` under `evaluation/frozen/pins.json`.
+- Question taken from round 94's own named gap: its 182-token level-6 knee sat on a 12-fact item
+  and the instrument recorded no fact count, while `generators/ladders.py` samples
+  `n_chains = rng.randint(2, level + 2)`, so a census across ladder levels slides the fact count
+  with the hop count. Seven cells hold one term while the other moves: B/D/E at 24 facts
+  (k = 4, 6, 8), F/E/G at k = 8 (16, 24, 48 facts), A/B at k = 4 (8, 24 facts). Items from the
+  frozen judge's grid under the fresh-seed policy (`seed_base` 20261221), selected in seed order by
+  fact count before any dispatch.
+- `knee_factorisation` = `size_bound`: at held k = 8 the cost moves with the facts (slope 8.595
+  tokens/fact, rho 0.908, permutation p 0.007); at held 24 facts it does not move with the hops
+  (slope 18.5, rho 0.158, p 0.7226; cell medians 381, 308, 364 for k = 4, 6, 8). Over all 21
+  records rho 0.856 against facts (p 0.0005) versus 0.392 against level (p 0.0745).
+- All 21 arms delivered with `finish_reason` `stop` at or below 532 tokens, 26 % of the 2048
+  ceiling, 0 censored: the family is askable in-nightly at a 1024 rung, which is the routing
+  question #267 raised. Round 94's 182 sits inside this round's 12-fact band (154 to 271).
+- New instrument observation, filed: four records stop at exactly 532 completion tokens on different
+  items with different trace lengths, closing on the same self-terminating sentence, inside an
+  unused 492-token reserve. The delivery census (#145) reads `stop` as a natural stop, so a
+  self-imposed reasoning budget is recorded as a task-shaped stop and clips the measured size slope.
+- Accuracy is recorded and refused as a depth reading: 21/21 `delivered_correct`, but n = 3 per cell
+  against the frozen exploratory n = 40, two cells with degenerate gold balance (E no/no/no, F
+  yes/yes/yes, the attained constant-answer floor of issue #90), and the un-audited
+  component-membership leak (issue #77). Intervals loaded from `evaluation/frozen/score.py` per the
+  issue #268 rule rather than re-implemented.
+
 ### 2026-12-13 (doc collection, issue #83): intro pages synced with the queue and the cap state
 
 - Collected window: the 14 days to 2026-12-13 on `origin/main`. Nothing merged in the window:
