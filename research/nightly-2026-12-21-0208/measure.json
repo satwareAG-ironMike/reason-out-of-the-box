@@ -1,0 +1,318 @@
+{
+  "calls": [
+    {
+      "arm": "measure",
+      "cap": 512,
+      "completion_tokens": 512,
+      "content_chars": 464,
+      "elapsed_s": 60.57,
+      "error": null,
+      "finish": "length",
+      "prompt_sha256": "2050088fddcd80a2"
+    },
+    {
+      "arm": "measure",
+      "cap": 1024,
+      "completion_tokens": 1024,
+      "content_chars": 494,
+      "elapsed_s": 56.77,
+      "error": null,
+      "finish": "length",
+      "prompt_sha256": "3d713b7ff5230ae8"
+    }
+  ],
+  "cells": {
+    "A": {
+      "items": [
+        {
+          "chain_len": null,
+          "gold": "no",
+          "grid_index": 0,
+          "n_facts": 8,
+          "prompt_chars": 371,
+          "prompt_sha256": "5d315a637b11026d8e75e893f6fe30425a6fc12a0dbc3875e30683a6b16ad208",
+          "seed_hash": "175ee050be6046c5",
+          "template": "hop_chain_yes_no_v1"
+        },
+        {
+          "chain_len": 4,
+          "gold": "yes",
+          "grid_index": 1,
+          "n_facts": 8,
+          "prompt_chars": 380,
+          "prompt_sha256": "1d8e94c7c77c1eadb96486bbcfc4284d1542d63f6314f32488f916b07510159f",
+          "seed_hash": "8ea5931b3a9a4c69",
+          "template": "hop_chain_yes_no_v1"
+        },
+        {
+          "chain_len": null,
+          "gold": "no",
+          "grid_index": 5,
+          "n_facts": 8,
+          "prompt_chars": 371,
+          "prompt_sha256": "a4a26cbe50f47ebc0c07aaf31480ebddb1ec9df3d101647df5d1edaba10e0bc6",
+          "seed_hash": "2155e38c54fbe662",
+          "template": "hop_chain_yes_no_v1"
+        }
+      ],
+      "level": 4,
+      "n_chains": 2,
+      "n_facts": 8,
+      "shortfall": false
+    },
+    "B": {
+      "items": [
+        {
+          "chain_len": null,
+          "gold": "no",
+          "grid_index": 4,
+          "n_facts": 24,
+          "prompt_chars": 721,
+          "prompt_sha256": "5cdfaf3bb0aa981d22acb940df85e97857ee2fd7ae4453e878e6b7e60bba6366",
+          "seed_hash": "86c3cc8b146e4ab8",
+          "template": "hop_chain_yes_no_v1"
+        },
+        {
+          "chain_len": 4,
+          "gold": "yes",
+          "grid_index": 12,
+          "n_facts": 24,
+          "prompt_chars": 710,
+          "prompt_sha256": "cde66eacfaea4cc5c2150c31c5802a7134b743b1d9dcd2c01c891fc50b64187e",
+          "seed_hash": "b473b717b9df4bc2",
+          "template": "hop_chain_yes_no_v1"
+        },
+        {
+          "chain_len": null,
+          "gold": "no",
+          "grid_index": 14,
+          "n_facts": 24,
+          "prompt_chars": 726,
+          "prompt_sha256": "efa39cd1b3a61f2741a6b2cbe51baf12b7caa26d372a559326ec8549d9cbf61d",
+          "seed_hash": "524d4a6919880a64",
+          "template": "hop_chain_yes_no_v1"
+        }
+      ],
+      "level": 4,
+      "n_chains": 6,
+      "n_facts": 24,
+      "shortfall": false
+    },
+    "C": {
+      "items": [
+        {
+          "chain_len": null,
+          "gold": "no",
+          "grid_index": 4,
+          "n_facts": 12,
+          "prompt_chars": 465,
+          "prompt_sha256": "9a0840a1cdbf40084c0dff103a941dd60787b544160ee0b98646539487fd3e7a",
+          "seed_hash": "cacd4a25dd11f561",
+          "template": "hop_chain_yes_no_v1"
+        },
+        {
+          "chain_len": 6,
+          "gold": "yes",
+          "grid_index": 16,
+          "n_facts": 12,
+          "prompt_chars": 457,
+          "prompt_sha256": "3fecbd029bbaae130024f09dd4514c01cfc82272fa4a6a0d0588d56ca32c01cf",
+          "seed_hash": "15096fcd87e312f8",
+          "template": "hop_chain_yes_no_v1"
+        },
+        {
+          "chain_len": null,
+          "gold": "no",
+          "grid_index": 27,
+          "n_facts": 12,
+          "prompt_chars": 456,
+          "prompt_sha256": "357b8fbe3d11de1cabd4178352b4d164f025acde516074a967c688dc22ec9f9b",
+          "seed_hash": "553e8205cf2e2c0c",
+          "template": "hop_chain_yes_no_v1"
+        }
+      ],
+      "level": 6,
+      "n_chains": 2,
+      "n_facts": 12,
+      "shortfall": false
+    },
+    "D": {
+      "items": [
+        {
+          "chain_len": null,
+          "gold": "no",
+          "grid_index": 35,
+          "n_facts": 24,
+          "prompt_chars": 710,
+          "prompt_sha256": "ee87066478cc5e9a6320bd5b745f06dccb9520ecee948577695c8af2f00962d1",
+          "seed_hash": "64e7ebd5961d660c",
+          "template": "hop_chain_yes_no_v1"
+        },
+        {
+          "chain_len": null,
+          "gold": "no",
+          "grid_index": 37,
+          "n_facts": 24,
+          "prompt_chars": 714,
+          "prompt_sha256": "22bdf1b4618e8816f1fd9b92e2daec5be8da1454de8b4fb6ed3fa789c9a9a634",
+          "seed_hash": "96e488820e4560d6",
+          "template": "hop_chain_yes_no_v1"
+        },
+        {
+          "chain_len": 6,
+          "gold": "yes",
+          "grid_index": 41,
+          "n_facts": 24,
+          "prompt_chars": 725,
+          "prompt_sha256": "9a9e4ebf7d78294ea8cd304ae874ca76a24375aed578e95bf21bea59cd74029c",
+          "seed_hash": "63649fbf722b51ad",
+          "template": "hop_chain_yes_no_v1"
+        }
+      ],
+      "level": 6,
+      "n_chains": 4,
+      "n_facts": 24,
+      "shortfall": false
+    },
+    "E": {
+      "items": [
+        {
+          "chain_len": null,
+          "gold": "no",
+          "grid_index": 10,
+          "n_facts": 24,
+          "prompt_chars": 731,
+          "prompt_sha256": "1ae6e538488cb3839a3935dda07dab60febc2c94179420a7fcd3f4aa0fc75497",
+          "seed_hash": "e9b357fcec75819e",
+          "template": "hop_chain_yes_no_v1"
+        },
+        {
+          "chain_len": null,
+          "gold": "no",
+          "grid_index": 14,
+          "n_facts": 24,
+          "prompt_chars": 707,
+          "prompt_sha256": "ee77ee72554efd0bf93a04d6510ba5ea477f706001d194865373da2072e7f1a4",
+          "seed_hash": "01c175ecb7c715c0",
+          "template": "hop_chain_yes_no_v1"
+        },
+        {
+          "chain_len": null,
+          "gold": "no",
+          "grid_index": 25,
+          "n_facts": 24,
+          "prompt_chars": 748,
+          "prompt_sha256": "22f1d5744a82a2a27517b3bc0ad27d5759eb9421355baa3af34fc64928887835",
+          "seed_hash": "d38c8e5a7896ad05",
+          "template": "hop_chain_yes_no_v1"
+        }
+      ],
+      "level": 8,
+      "n_chains": 3,
+      "n_facts": 24,
+      "shortfall": false
+    },
+    "F": {
+      "items": [
+        {
+          "chain_len": 8,
+          "gold": "yes",
+          "grid_index": 8,
+          "n_facts": 16,
+          "prompt_chars": 540,
+          "prompt_sha256": "0d99bd1c9b2f31b783e2c03e9277fbe4d1f0c4136bdb9d68f8962872c034c57d",
+          "seed_hash": "d694ce4a24c02d3e",
+          "template": "hop_chain_yes_no_v1"
+        },
+        {
+          "chain_len": 8,
+          "gold": "yes",
+          "grid_index": 24,
+          "n_facts": 16,
+          "prompt_chars": 547,
+          "prompt_sha256": "c68e9ef922dc8a3146903efd2e3cf6c01025d93aec2ab54e2454b36a0e677491",
+          "seed_hash": "dbf16edec8b35872",
+          "template": "hop_chain_yes_no_v1"
+        },
+        {
+          "chain_len": 8,
+          "gold": "yes",
+          "grid_index": 26,
+          "n_facts": 16,
+          "prompt_chars": 556,
+          "prompt_sha256": "467cb8e7d0f10cc1621bcbfd18df8a79f5fe19e1bbe94cf9bf58928a1e67f802",
+          "seed_hash": "34514bd847928193",
+          "template": "hop_chain_yes_no_v1"
+        }
+      ],
+      "level": 8,
+      "n_chains": 2,
+      "n_facts": 16,
+      "shortfall": false
+    },
+    "G": {
+      "items": [
+        {
+          "chain_len": null,
+          "gold": "no",
+          "grid_index": 15,
+          "n_facts": 48,
+          "prompt_chars": 1262,
+          "prompt_sha256": "b9ef20ffb6f5c544b7848514c4d40f411ced8c9f1f883b64d79b661d73770393",
+          "seed_hash": "7d19420580daa6b2",
+          "template": "hop_chain_yes_no_v1"
+        },
+        {
+          "chain_len": null,
+          "gold": "no",
+          "grid_index": 21,
+          "n_facts": 48,
+          "prompt_chars": 1252,
+          "prompt_sha256": "f6b240fa0a0589c532ff68babbb7c77d719e87fe10cf5d6b50ed2bb962d18cb2",
+          "seed_hash": "aa325d515f3ae739",
+          "template": "hop_chain_yes_no_v1"
+        },
+        {
+          "chain_len": 8,
+          "gold": "yes",
+          "grid_index": 28,
+          "n_facts": 48,
+          "prompt_chars": 1268,
+          "prompt_sha256": "837e3a601a18a698ab2e1b31fabde8b21e8e79061c45ea43edbe2c190386ba25",
+          "seed_hash": "7bfb4eba935bb5f8",
+          "template": "hop_chain_yes_no_v1"
+        }
+      ],
+      "level": 8,
+      "n_chains": 6,
+      "n_facts": 48,
+      "shortfall": false
+    }
+  },
+  "median_tokens_per_s": 18.038,
+  "model_resolution": {
+    "registry_size": 1,
+    "row": "model_resolution",
+    "serves_configured_column": true
+  },
+  "note": "the plan is priced on the measured median, not on a probe length (issue #255)",
+  "plan": {
+    "admitted_cells": [
+      "A",
+      "C",
+      "F",
+      "B",
+      "D",
+      "E",
+      "G"
+    ],
+    "budget_tokens_available": 22727.9,
+    "dropped_cells": [],
+    "plan_selected": "registered_plan",
+    "priced_seconds": 473.7,
+    "priced_tokens": 8544
+  },
+  "reserve_s": 240,
+  "row": "pre_dispatch_rate",
+  "window_s": 1500
+}
