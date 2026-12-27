@@ -139,10 +139,11 @@ When the user requests a durable behavior change, record it here or in the relev
   copy in a dirty side-branch checkout is not the authority (2026-11-24 sweep: a stale local
   `check_pr_reviewer_verdict.py` passed a comment the real gate rejects).
 - Local git hooks (`hooks/`, installed via `bash hooks/install.sh` which sets
-  `core.hooksPath=hooks`): pre-commit = betterleaks scan of staged files + the house
-  quality checks; pre-push = full-history betterleaks scan + the full suite with
-  selftests. The hooks are the early local gate; CI still enforces the pinned
-  betterleaks full-history scan and the 3 ruleset-required checks
+  `core.hooksPath=hooks`): pre-commit = a checkout-integrity probe that refuses a re-armed bare
+  shared checkout (issue #205), then a betterleaks scan of staged files + the house quality
+  checks; pre-push = full-history betterleaks scan + the full suite with selftests. The hooks
+  are the early local gate; CI still enforces the pinned betterleaks full-history scan and the
+  3 ruleset-required checks
 - Nightly consciousness research rounds fire at 02:00 and 04:00 via a systemd user timer on the
   maintainer workstation (issue #65). The runner lives outside this repository (public-only rule: it
   holds the local inference pool), rotates across self-hosted inference endpoints with localhost
@@ -171,7 +172,7 @@ When the user requests a durable behavior change, record it here or in the relev
 | `generators/` | Condition-2 task generators (issue #4): digit matrices, k-hop ladders, the TRAP arithmetic arm (issue #77 T7) and the ARC-style grid generator shipped, plus the contamination-audit pipeline and its digit-matrix canary (issue #3); ladders `mult_mult`/`dp_puzzle` subtypes pending; seed policy, solvability and manifest contracts; permutation-calibrated leak gate, pinned issue #67 negative-control fixtures and the seed-paired shortcut probe (issue #67; a true matched pair is owed, issue #78) | [AGENTS.md](generators/AGENTS.md) |
 | `items/` | Generated task items and per-level manifests for the shipped families, public seeds and seed hashes; contract owned by [generators/AGENTS.md](generators/AGENTS.md) | - |
 | `harness/` | The inference harness (issue #5): `config.json` as the single source of decoding and seed policy, `harness_run.py` with the documented raw-output archive format and the retry rule; governed by root rules | - |
-| `docs/` | Durable project documents (acceptance criteria, counterargument ledger with claim ladder C1-C5, study design, pre-registration package: analysis plan + registration skeleton + version-lock manifest (issue #11), IRB protocol draft (issue #7), agent-execution operating model + standards (issue #39), next investigations + thesis timeline, claim ledgers: Hinton-Lemoine, Marcus wall, insect-sentience threshold, round-level adversarial review records in review-rounds/); governed by root rules | - |
+| `docs/` | Durable project documents (acceptance criteria, counterargument ledger with claim ladder C1-C5, study design plus the activation-patching protocol (`docs/activation-patching-protocol.md`, issue #6), pre-registration package: analysis plan + registration skeleton + version-lock manifest + pre-submission checklist (`docs/pre-submission-checklist.md`, issue #11), IRB protocol draft (issue #7), agent-execution operating model + standards (issue #39), next investigations + thesis timeline, claim ledgers: Hinton-Lemoine, Marcus wall, insect-sentience threshold, round-level adversarial review records in review-rounds/); governed by root rules | - |
 | `runs/` | Executed-run record: per-round manifests, raw per-prompt responses, calibration records, regeneration and battery scripts, independent verification records, round reports; immutable manifests, public-only artifacts, Executed/Reproduced/Validated labels | [AGENTS.md](runs/AGENTS.md) |
 | `scripts/` | `check_archive.py` archive consistency checker, `check_links.py` markdown link checker and `check_serving_ids.py` endpoint serving-id guard (issue #85; stdlib, each with `--selftest`); run all three before any closeout. The frozen-instrument guards `check_frozen_integrity.py` and `check_frozen_owner_go.py` (issue #194) run whenever a change touches `evaluation/frozen/` | - |
 | `evaluation/frozen/` | The frozen judge (issue #194): the decision rule, model pins, per-family verifiers, novelty backends, registered baselines, scorer and sha256 manifest that decide the README claim. Owner-merge-only lane; agents prepare and score, never merge or amend a threshold | [AGENTS.md](evaluation/frozen/AGENTS.md) |
