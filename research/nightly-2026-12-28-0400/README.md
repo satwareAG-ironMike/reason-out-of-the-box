@@ -160,7 +160,9 @@ environment and writes none of them anywhere.
 ## Outtake
 
 Issue #288 (the 4-point arm-size floor), issue #289 (the owed census, the refusal label, and the
-superseded-probe blind spot in the spend row), a live rate datum and the two-probe pricing rule on
+superseded-probe blind spot in the spend row), issue #291 (this firing was recorded by the runner as
+`exit 124, timeout 90m` with "no repo changes from this round" while the session survived and
+produced this branch, this PR and two issues), a live rate datum and the two-probe pricing rule on
 issue #255, and the cost-response result on issue #287. No archive entry, no generator change, no
 `evaluation/frozen/` touch, no ruleset or `.github` change, no merge.
 

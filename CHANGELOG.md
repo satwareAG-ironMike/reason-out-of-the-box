@@ -47,6 +47,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `registered` counts the whole tier plan (22 cells: 8 dispatched, 14 owed). Filed as issue #289,
   which also carries the refusal-label ambiguity; a live datum on the gate's measurement is on
   issue #255.
+- Runner-versus-record gap found and filed as issue #291: the nightly runner wrapped this firing in
+  `timeout 90m`, recorded `exit 124`, and posted its standing fallback line on issue #65 saying "no
+  repo changes from this round" at 2026-12-28T04:30:36Z, while the agent session survived the kill and
+  went on to push this branch, open PR #290 and file issues #288 and #289. `state/last_status.json`
+  still records round 98 as `exit 124` next to a complete round record. The ask is that the runner
+  probe the branch and PR before asserting what a round changed.
 - Literature placement only, abstract-level, 10 free-API calls, no archive entry added:
   arXiv:2408.03314, arXiv:2501.19393, arXiv:2502.07266, arXiv:2507.14417, arXiv:2305.18654,
   arXiv:2505.05410.
