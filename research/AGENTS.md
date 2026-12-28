@@ -53,6 +53,26 @@ maintainer owns deletion or relocation. Durable conclusions do not stay here: th
   actions (PROMOTE runs, confirmatory runs on the OLMo 2 / Pythia pins), which are not part of the
   loop. A local self-hosted endpoint is the only serving path the cap assumes; no metered or
   hosted provider key is ever used under this cap.
+- Registered arm-size floor (issue #288): every row this program decides by the standing bars
+  (Spearman rho at or above 0.5, permutation p below 0.05, a stated minimum of delivered cells)
+  MUST state the arm size its test can actually bind at. The registered permutation test is
+  two-sided, so the smallest attainable p at n points is 2/n!: 1/12 at n = 4, above the 0.05 bar,
+  1/60 at n = 5. An arm of 4 points therefore reads `binds: no` whatever the data do. Print
+  `min_attainable_p` and `can_bind_at_this_n` beside rho and p, enumerate the null exactly (n!
+  foldings, duplicate rankings folded) rather than sampling at small n, and label a row below the
+  floor `descriptive` instead of `binds: no`.
+- Owed census contract (issue #289): a round's spend row lists as owed every cell of the registered
+  plan it did not put a record on, including the cells of a tier the pre-dispatch gate refused, and
+  `registered` counts the whole plan rather than the admitted grid. A refusal status must name its
+  own cause: `refused_by_rate_floor` and `refused_by_dispatch_budget` are different facts and one
+  label for both sends the next lane to fix the wrong lever. A completion the firing consumed and
+  then superseded (a re-probe, a discarded calibration run) is spend and must be counted in the
+  round README even when no published artifact can see it.
+- A runner wall-clock kill is not the round's verdict (issue #291): the runner records `exit 124`
+  for its own `timeout` wrapper and publishes a fallback line claiming no repo changes, while the
+  agent session can survive the kill and produce the branch, PR and issues afterwards. A round
+  record states its own dispatch wall and its own spend; nothing in the record may rest on the
+  runner's exit code as a statement about what the round changed.
 - Evidence label per `docs/agent-execution.md`: a nightly run is `Executed` unless an
   independent second implementation reproduces it (`Reproduced`) or the pre-registered
   decision table covers it (`Validated`). Small n per level is exploratory and must say so.

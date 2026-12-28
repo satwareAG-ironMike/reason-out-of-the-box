@@ -5,6 +5,65 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-28 (nightly round 98, issue #65): the cost does move with the ask at the 8-to-64 contrast, and the flatness is an interior plateau
+
+- `research/nightly-2026-12-28-0400/`: instrument `cost_response_ask_r98.py` (`--selftest` 108
+  checks, 19 labelled negative controls each seen failing; `--measure`, `--plan`, `--run`,
+  `--recompute`, `--check-readme`), `gate.json` with the plan blob published as a re-derivable
+  `plan_seed` plus its own `assembled_sha256`, `measure.json`, `sampler.json`, `prompts.jsonl`,
+  `prompts_text.jsonl`, `raw.jsonl` (8 records), `summary.json`, `README.md`. Four level-64
+  load-floor items (the archived one plus seeds 148261481, 148261516, 148261569), asks 8 and 64,
+  `temperature` 0, 10 completions of the 40-prompt reservation (8 panel cells, the published
+  arm-shaped probe, and the refused first probe that predates `measure.json`).
+- Paid issue #287's registered cost-response row, in the opposite direction from the proposal's
+  expectation at the coarse contrast: pooled over 8 delivered cells the cost rises with the ask
+  (rho 0.8781 completion, 0.93 reasoning, OLS slope 21.2 tokens per hop, exact-enumeration null
+  p 0.0286). The flatness round 97 measured is confined to the interior: four distinct items all
+  pinned at 1553 `reasoning_tokens` and 1556 to 1558 completion tokens at ask 64, with 1556 shared
+  by two distinct prompt digests (issue #281 plateau). Deep wall pays out 1 of 4 items with 490 to
+  492 tokens of the 2048 rung unused and `finish_reason` `stop`; `A_j64` is a format failure
+  (`no_answer`), not a depth failure (issue #252).
+- Registered measurement-design gap found and filed as issue #288: the registered permutation test
+  is two-sided, so the smallest attainable p at n points is 2/n! (1/12 at n = 4, 1/60 at n = 5), and
+  a 4-point arm reads `binds: no` whatever the data does. The instrument prints `can_bind_at_this_n`
+  and `min_attainable_p` on every cost and progress row and enumerates the null exactly at n at or
+  below 8; it also separates tracking from collapse, because a full-sweep Spearman cancels a
+  monotone prefix against a post-turnover `none` (this firing's pooled progress rho -0.4781,
+  p 0.1429).
+- Disclosed instrument change, made before any panel cell dispatched and while no registered row
+  existed: the first arm-shaped rate probe on this slot read 2.913 tokens/s (145.21 s for 423
+  tokens) and refused every tier; the instrument was changed to take at most one re-probe when the
+  first falls below the 6 tokens/s floor and to price against the mean of the two. The published
+  `measure.json` records the 21.046 tokens/s probe; the refused reading is recorded in the round
+  README and on issue #255. Tier2 (12 cells, 26,560 cumulative priced tokens, 1,682.7 s against the
+  1,500 s budget at the 15.784 tokens/s effective rate) and tier3 (2 duplicate cells) carry the gate
+  status `refused_by_rate_floor`, which is the same label a true rate-floor refusal gets; the
+  operative cause here was the budget, and tier2 needs an effective 17.71 tokens/s (measured 23.61
+  under the 0.75 discount) to be admitted. Both tiers are registered owed.
+- Spend-row gap found while writing this round's record: `dispatch_spend.owed_not_dispatched` was
+  computed only from the admitted grid, so a firing that dispatches tier1 and has tier2 and tier3
+  refused published an empty owed list next to a reduced grid. The instrument now lists every cell
+  of a refused tier (`owed_cells`, `--selftest` `refused_tier_cells_are_owed`, NC19) and
+  `registered` counts the whole tier plan (22 cells: 8 dispatched, 14 owed). Filed as issue #289,
+  which also carries the refusal-label ambiguity; a live datum on the gate's measurement is on
+  issue #255.
+- Runner-versus-record gap found and filed as issue #291: the nightly runner wrapped this firing in
+  `timeout 90m`, recorded `exit 124`, and posted its standing fallback line on issue #65 saying "no
+  repo changes from this round" at 2026-12-28T04:30:36Z, while the agent session survived the kill and
+  went on to push this branch, open PR #290 and file issues #288 and #289. `state/last_status.json`
+  still records round 98 as `exit 124` next to a complete round record. The ask is that the runner
+  probe the branch and PR before asserting what a round changed.
+- Literature placement only, abstract-level, 10 free-API calls, no archive entry added:
+  arXiv:2408.03314, arXiv:2501.19393, arXiv:2502.07266, arXiv:2507.14417, arXiv:2305.18654,
+  arXiv:2505.05410.
+- Left unchanged, with reason: root `AGENTS.md` and the other child `AGENTS.md` files (no project
+  contract moved), `archive/` (no paper archived), `evaluation/frozen/` (untouched), `generators/`
+  (untouched), `.github` and rulesets (never touched by a round). Changed:
+  [research/AGENTS.md](research/AGENTS.md) carries three new lane rules - the registered arm-size
+  floor for any rho/p row (issue #288), the owed census and the split refusal label in a round's
+  spend row (issue #289), and that a runner `exit 124` is not a statement about what a round
+  changed (issue #291).
+
 ### 2026-12-13 (doc collection, issue #83): intro pages synced with the queue and the cap state
 
 - Collected window: the 14 days to 2026-12-13 on `origin/main`. Nothing merged in the window:

@@ -1,0 +1,348 @@
+{
+  "assembled_sha256": "32cdc5b915d05a6a5643b905bddd41f28f2f79409124b7f52e7ef488ae96f2dd",
+  "blob": "1cc3e330d53f84250f99f922f156f668346512dc6dd4a343c9583c2011dc3725",
+  "cells": [
+    {
+      "cap": 2048,
+      "completion_tokens": 355,
+      "declared": "crilt",
+      "delta": 0,
+      "dup": false,
+      "elapsed_s": 35.8,
+      "finish_reason": "stop",
+      "gold": "crilt",
+      "item_key": "A",
+      "j": 8,
+      "label": "A_j8",
+      "position_class": "gold",
+      "prompt_sha256": "0246fedd916f5074dceba89a5b98f3c4d355af1c38270c4a87d1c5858e5adf5b",
+      "reached": 8,
+      "reasoning_tokens": 351,
+      "retries": 0,
+      "state": "delivered_correct"
+    },
+    {
+      "cap": 2048,
+      "completion_tokens": 1558,
+      "declared": null,
+      "delta": -64,
+      "dup": false,
+      "elapsed_s": 31.16,
+      "finish_reason": "stop",
+      "gold": "brelt",
+      "item_key": "A",
+      "j": 64,
+      "label": "A_j64",
+      "position_class": "no_answer",
+      "prompt_sha256": "c1ef6c20bfd84e2fd30a6eaefa22caf1dfb4663280b0824cac72e89f298eea7e",
+      "reached": 0,
+      "reasoning_tokens": 1553,
+      "retries": 0,
+      "state": "delivered_wrong"
+    },
+    {
+      "cap": 2048,
+      "completion_tokens": 327,
+      "declared": "flackm",
+      "delta": 0,
+      "dup": false,
+      "elapsed_s": 44.78,
+      "finish_reason": "stop",
+      "gold": "flackm",
+      "item_key": "B",
+      "j": 8,
+      "label": "B_j8",
+      "position_class": "gold",
+      "prompt_sha256": "281661fb3ce3125733492677586b278762cd828606d495bba00b708cc8c45c2d",
+      "reached": 8,
+      "reasoning_tokens": 322,
+      "retries": 0,
+      "state": "delivered_correct"
+    },
+    {
+      "cap": 2048,
+      "completion_tokens": 1557,
+      "declared": "crudrk",
+      "delta": 0,
+      "dup": false,
+      "elapsed_s": 59.51,
+      "finish_reason": "stop",
+      "gold": "crudrk",
+      "item_key": "B",
+      "j": 64,
+      "label": "B_j64",
+      "position_class": "gold",
+      "prompt_sha256": "3d3a48eed2680b124c39b3ca58ffbe916a6d4d4fe7191ea977d81f808dc3f88b",
+      "reached": 64,
+      "reasoning_tokens": 1553,
+      "retries": 0,
+      "state": "delivered_correct"
+    },
+    {
+      "cap": 2048,
+      "completion_tokens": 310,
+      "declared": "zark",
+      "delta": 0,
+      "dup": false,
+      "elapsed_s": 30.92,
+      "finish_reason": "stop",
+      "gold": "zark",
+      "item_key": "C",
+      "j": 8,
+      "label": "C_j8",
+      "position_class": "gold",
+      "prompt_sha256": "cb42c12607e3bf1acc73c1c8a7c09509d1c7aad415258494a59acd299f24d793",
+      "reached": 8,
+      "reasoning_tokens": 306,
+      "retries": 0,
+      "state": "delivered_correct"
+    },
+    {
+      "cap": 2048,
+      "completion_tokens": 1556,
+      "declared": "NONE",
+      "delta": -64,
+      "dup": false,
+      "elapsed_s": 40.48,
+      "finish_reason": "stop",
+      "gold": "stronm",
+      "item_key": "C",
+      "j": 64,
+      "label": "C_j64",
+      "position_class": "none",
+      "prompt_sha256": "14e9d59ba8d48de8477938a29c5d64fa379b32e193b8612ad5c87108b51e7238",
+      "reached": 0,
+      "reasoning_tokens": 1553,
+      "retries": 0,
+      "state": "delivered_wrong"
+    },
+    {
+      "cap": 2048,
+      "completion_tokens": 487,
+      "declared": "pludt",
+      "delta": 0,
+      "dup": false,
+      "elapsed_s": 36.64,
+      "finish_reason": "stop",
+      "gold": "pludt",
+      "item_key": "D",
+      "j": 8,
+      "label": "D_j8",
+      "position_class": "gold",
+      "prompt_sha256": "ed4dbba3c06cbd37ed089bee17ba8e13d7392e9c677a2f8ec6f628e208b4e4c1",
+      "reached": 8,
+      "reasoning_tokens": 482,
+      "retries": 0,
+      "state": "delivered_correct"
+    },
+    {
+      "cap": 2048,
+      "completion_tokens": 1556,
+      "declared": "NONE",
+      "delta": -64,
+      "dup": false,
+      "elapsed_s": 52.47,
+      "finish_reason": "stop",
+      "gold": "studt",
+      "item_key": "D",
+      "j": 64,
+      "label": "D_j64",
+      "position_class": "none",
+      "prompt_sha256": "07da52f82dfb0eb17b14202f6de9f0d87e0e983507d00e5f73cdc23d9fce076f",
+      "reached": 0,
+      "reasoning_tokens": 1553,
+      "retries": 0,
+      "state": "delivered_wrong"
+    }
+  ],
+  "dispatch_spend": {
+    "arm_wall_s": 366.0,
+    "cap": 40,
+    "completion_tokens": 7706,
+    "dispatched": 8,
+    "measure_probe": 1,
+    "note": "registered counts every cell of the registered tier plan, including the cells of tiers the rate gate refused; the measure probe is an arm-shaped generation on panel bytes and is counted in the spend",
+    "owed_not_dispatched": [
+      "A_j16",
+      "A_j24",
+      "A_j32",
+      "B_j16",
+      "B_j24",
+      "B_j32",
+      "C_j16",
+      "C_j24",
+      "C_j32",
+      "D_j16",
+      "D_j24",
+      "D_j32",
+      "A_j64_dup",
+      "C_j64_dup"
+    ],
+    "reasoning_tokens": 7673,
+    "registered": 22,
+    "retries": 0,
+    "total_completions_consumed": 9
+  },
+  "gate_version": "r98-cost-response-ask-1",
+  "key_values": {
+    "cost_response_completion_pooled": {
+      "binds": "yes",
+      "p": 0.0286,
+      "range": 1248,
+      "rho": 0.8781,
+      "slope": 21.1964,
+      "status": "measured"
+    },
+    "cost_response_reasoning_pooled": {
+      "binds": "yes",
+      "p": 0.0286,
+      "range": 1247,
+      "rho": 0.93,
+      "slope": 21.2098,
+      "status": "measured"
+    },
+    "progress_pooled": {
+      "full_sweep": {
+        "binds": "no",
+        "can_bind_at_this_n": true,
+        "min_attainable_p": 5e-05,
+        "n": 8,
+        "n_delivered": 8,
+        "note": "rho >= 0.5 and p < 0.05; {\"method\": \"exact\", \"null_size\": \"8! enumerations, duplicate rankings folded\"}",
+        "p": 0.1429,
+        "rho": -0.4781
+      },
+      "max_position_reached": 64,
+      "n_cells": 8,
+      "prefix_mastered_j": 64,
+      "reached_equals_ask_cells": 5,
+      "tracked_segment": {
+        "binds": "no",
+        "can_bind_at_this_n": true,
+        "min_attainable_p": 5e-05,
+        "n": 8,
+        "n_delivered": 8,
+        "note": "rho >= 0.5 and p < 0.05; {\"method\": \"exact\", \"null_size\": \"8! enumerations, duplicate rankings folded\"}",
+        "p": 0.1429,
+        "rho": -0.4781,
+        "segment_cutoff_ask": 64
+      }
+    },
+    "self_agreement_dups": {
+      "A_j64_vs_A_j64_dup": {
+        "note": "a member of the pair did not dispatch",
+        "verdict": "not_evaluable"
+      },
+      "C_j64_vs_C_j64_dup": {
+        "note": "a member of the pair did not dispatch",
+        "verdict": "not_evaluable"
+      }
+    }
+  },
+  "round_dir": "nightly-2026-12-28-0400",
+  "rows": {
+    "budget_design_precondition": {
+      "consequence": "a budget-controlled arm is expressible on this column",
+      "items_with_both_cost_axes_flat": 0,
+      "row": "budget_design_precondition",
+      "state": "mixed"
+    },
+    "collapse_replication": {
+      "archived_shape": {
+        "max_position_reached": 35,
+        "plateau_completion_range": [
+          1556,
+          1558
+        ],
+        "prefix_mastered_j": 32
+      },
+      "items_with_shape": [
+        "A",
+        "C",
+        "D"
+      ],
+      "n_items_swept": 4,
+      "note": "the archived shape is gold at asks 8, 16 and 32 and not delivered_correct at ask 64",
+      "per_item": {
+        "A": {
+          "ask64_class": "no_answer",
+          "ask64_reached": 0,
+          "ask64_state": "delivered_wrong",
+          "gold_asks": [
+            8
+          ],
+          "row": "collapse_shape",
+          "shape": "tracks_then_collapses",
+          "swept_asks": [
+            8
+          ],
+          "tracked_cutoff_ask": 32
+        },
+        "B": {
+          "ask64_class": "gold",
+          "ask64_reached": 64,
+          "ask64_state": "delivered_correct",
+          "gold_asks": [
+            8
+          ],
+          "row": "collapse_shape",
+          "shape": "no_collapse",
+          "swept_asks": [
+            8
+          ],
+          "tracked_cutoff_ask": 32
+        },
+        "C": {
+          "ask64_class": "none",
+          "ask64_reached": 0,
+          "ask64_state": "delivered_wrong",
+          "gold_asks": [
+            8
+          ],
+          "row": "collapse_shape",
+          "shape": "tracks_then_collapses",
+          "swept_asks": [
+            8
+          ],
+          "tracked_cutoff_ask": 32
+        },
+        "D": {
+          "ask64_class": "none",
+          "ask64_reached": 0,
+          "ask64_state": "delivered_wrong",
+          "gold_asks": [
+            8
+          ],
+          "row": "collapse_shape",
+          "shape": "tracks_then_collapses",
+          "swept_asks": [
+            8
+          ],
+          "tracked_cutoff_ask": 32
+        }
+      },
+      "verdict": "reproduces"
+    },
+    "cost_verdict": {
+      "binds_yes_series": 0,
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "not_evaluable_series": 8,
+      "row": "cost_verdict",
+      "series_total": 8,
+      "verdict": "binds_on_none_with_un-evaluable_cells"
+    },
+    "progress_verdict": {
+      "cutoff_ask": 32,
+      "items": 4,
+      "items_with_prefix_mastered_at_or_above_cutoff": 1,
+      "items_with_segment_binds_yes": 0,
+      "note": "the segment row can only bind when the group has enough points (see can_bind_at_this_n); the prefix census is the per-item readout",
+      "verdict": "mixed"
+    }
+  }
+}
