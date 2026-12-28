@@ -7,13 +7,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### 2026-12-28 (nightly round 98, issue #65): the cost does move with the ask at the 8-to-64 contrast, and the flatness is an interior plateau
 
-- `research/nightly-2026-12-28-0400/`: instrument `cost_response_ask_r98.py` (`--selftest` 102
-  checks, 18 labelled negative controls each seen failing; `--measure`, `--plan`, `--run`,
+- `research/nightly-2026-12-28-0400/`: instrument `cost_response_ask_r98.py` (`--selftest` 108
+  checks, 19 labelled negative controls each seen failing; `--measure`, `--plan`, `--run`,
   `--recompute`, `--check-readme`), `gate.json` with the plan blob published as a re-derivable
   `plan_seed` plus its own `assembled_sha256`, `measure.json`, `sampler.json`, `prompts.jsonl`,
   `prompts_text.jsonl`, `raw.jsonl` (8 records), `summary.json`, `README.md`. Four level-64
   load-floor items (the archived one plus seeds 148261481, 148261516, 148261569), asks 8 and 64,
-  `temperature` 0, 9 completions of the 40-prompt reservation.
+  `temperature` 0, 10 completions of the 40-prompt reservation (8 panel cells, the published
+  arm-shaped probe, and the refused first probe that predates `measure.json`).
 - Paid issue #287's registered cost-response row, in the opposite direction from the proposal's
   expectation at the coarse contrast: pooled over 8 delivered cells the cost rises with the ask
   (rho 0.8781 completion, 0.93 reasoning, OLS slope 21.2 tokens per hop, exact-enumeration null
@@ -34,8 +35,17 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   tokens) and refused every tier; the instrument was changed to take at most one re-probe when the
   first falls below the 6 tokens/s floor and to price against the mean of the two. The published
   `measure.json` records the 21.046 tokens/s probe; the refused reading is recorded in the round
-  README and on issue #255. Tier2 (12 cells, 26,560 priced tokens, 1,683 s against the 1500 s
-  budget) and tier3 (2 duplicate cells) are refused and registered owed.
+  README and on issue #255. Tier2 (12 cells, 26,560 cumulative priced tokens, 1,682.7 s against the
+  1,500 s budget at the 15.784 tokens/s effective rate) and tier3 (2 duplicate cells) carry the gate
+  status `refused_by_rate_floor`, which is the same label a true rate-floor refusal gets; the
+  operative cause here was the budget, and tier2 needs an effective 17.71 tokens/s (measured 23.61
+  under the 0.75 discount) to be admitted. Both tiers are registered owed.
+- Spend-row gap found while writing this round's record: `dispatch_spend.owed_not_dispatched` was
+  computed only from the admitted grid, so a firing that dispatches tier1 and has tier2 and tier3
+  refused published an empty owed list next to a reduced grid. The instrument now lists every cell
+  of a refused tier (`owed_cells`, `--selftest` `refused_tier_cells_are_owed`, NC19) and
+  `registered` counts the whole tier plan (22 cells: 8 dispatched, 14 owed). Filed as an outtake on
+  issue #255.
 - Literature placement only, abstract-level, 10 free-API calls, no archive entry added:
   arXiv:2408.03314, arXiv:2501.19393, arXiv:2502.07266, arXiv:2507.14417, arXiv:2305.18654,
   arXiv:2505.05410.

@@ -1,5 +1,5 @@
 {
-  "assembled_sha256": "df1acc400e3009c71ddc31facf2945c3f91508c322cab313b9382a364d9d96d7",
+  "assembled_sha256": "32cdc5b915d05a6a5643b905bddd41f28f2f79409124b7f52e7ef488ae96f2dd",
   "blob": "1cc3e330d53f84250f99f922f156f668346512dc6dd4a343c9583c2011dc3725",
   "cert": {
     "anchor": {
@@ -1143,9 +1143,25 @@
       "completion_tokens": 7706,
       "dispatched": 8,
       "measure_probe": 1,
-      "owed_not_dispatched": [],
+      "note": "registered counts every cell of the registered tier plan, including the cells of tiers the rate gate refused; the measure probe is an arm-shaped generation on panel bytes and is counted in the spend",
+      "owed_not_dispatched": [
+        "A_j16",
+        "A_j24",
+        "A_j32",
+        "B_j16",
+        "B_j24",
+        "B_j32",
+        "C_j16",
+        "C_j24",
+        "C_j32",
+        "D_j16",
+        "D_j24",
+        "D_j32",
+        "A_j64_dup",
+        "C_j64_dup"
+      ],
       "reasoning_tokens": 7673,
-      "registered": 8,
+      "registered": 22,
       "retries": 0,
       "total_completions_consumed": 9
     },

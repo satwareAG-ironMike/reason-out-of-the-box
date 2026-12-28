@@ -1056,6 +1056,22 @@ def run() -> int:
     return assemble(records, cert, meas, selection, blob, t_start, seed)
 
 
+def owed_cells(selection: dict, dispatched_labels: set) -> list:
+    """Every cell the registered tier plan names that this firing did not put a record on: the
+    cells of a refused tier, plus an admitted cell that never got one (cap or budget stop).
+    A refusal must be visible in the spend row, not only in the selection status, or a reader of
+    `gate.json` alone would see an empty owed list next to a reduced grid."""
+    refused = [c for t in selection.get("tier_plan", [])
+               if selection.get("status", {}).get(t["tier"]) != "dispatched" for c in t["cells"]]
+    missing = [c for c in selection.get("cells", []) if c not in dispatched_labels]
+    seen, out = set(), []
+    for c in refused + missing:
+        if c not in seen:
+            seen.add(c)
+            out.append(c)
+    return out
+
+
 def assemble(records: list, cert: dict, meas: dict, selection: dict, blob: str,
              t_start: float | None, seed: dict, carry_wall_s: float | None = None) -> int:
     """`carry_wall_s` carries the recorded dispatch wall through a recompute so a rebuild from the
@@ -1100,7 +1116,8 @@ def assemble(records: list, cert: dict, meas: dict, selection: dict, blob: str,
         except Exception as exc:
             interval = None
             print(f"frozen Wilson interval unavailable: {type(exc).__name__}")
-    owed = [c for c in selection.get("cells", []) if c not in by_label]
+    owed = owed_cells(selection, set(by_label))
+    registered_total = sum(len(t["cells"]) for t in selection.get("tier_plan", []))
     gate = {
         "gate_version": GATE_VERSION,
         "rows": {
@@ -1119,7 +1136,7 @@ def assemble(records: list, cert: dict, meas: dict, selection: dict, blob: str,
                                   "shape": "arm-shaped generation on panel bytes at cap 2048 "
                                            "(issue #255)", "discount": RATE_DISCOUNT,
                                   "effective_tok_s": selection.get("effective_rate")},
-            "dispatch_spend": {"registered": len(selection.get("cells", [])),
+            "dispatch_spend": {"registered": registered_total,
                                "dispatched": len(records),
                                "measure_probe": int(meas.get("n_probes") or 0),
                                "total_completions_consumed": len(records)
@@ -1132,7 +1149,11 @@ def assemble(records: list, cert: dict, meas: dict, selection: dict, blob: str,
                                "arm_wall_s": carry_wall_s if carry_wall_s is not None
                                else round(time.time() - t_start, 2),
                                "retries": sum(int(r.get("retries", 0)) for r in records),
-                               "owed_not_dispatched": owed},
+                               "owed_not_dispatched": owed,
+                               "note": "registered counts every cell of the registered tier plan, "
+                                       "including the cells of tiers the rate gate refused; the "
+                                       "measure probe is an arm-shaped generation on panel bytes "
+                                       "and is counted in the spend"},
             "grid_selected": {"grid": list(grid), "name": selection.get("grid_name"),
                               "rule": GRID_RULE, "status": selection.get("status"),
                               "tier_plan": selection.get("tier_plan"),
@@ -1336,7 +1357,7 @@ SCHEMA_IDS = {
     "items_with_prefix_mastered_at_or_above_cutoff", "cutoff_ask", "swept_asks",
     "tracked_cutoff_ask", "permutation_floor", "progress_shape", "exact_permutation_max_n",
     "n_probes", "arm_shaped_probes", "rate_rule", "mean_rate", "d_hat", "plan_seed",
-    "reasoning_content", "carry_wall_s",
+    "reasoning_content", "carry_wall_s", "owed_cells", "refused_tier_cells_are_owed",
 }
 
 
@@ -1613,6 +1634,18 @@ def selftest() -> int:
                                                    for c in TIERS[t]()])
            if r["item_key"] != "A48"), "every_panel_cell_has_a_terminal")
 
+    # 8b. the owed census: a refused tier's cells are owed, and the spend row says so
+    ok(owed_cells(sel_fast, set(sel_fast["cells"])) == [], "admitted_panel_owes_nothing")
+    owed_mid = owed_cells(sel_mid, set(sel_mid["cells"]))
+    ok(len(owed_mid) == 14 and "A_j16" in owed_mid and "A_j32" in owed_mid
+       and "C_j64_dup" in owed_mid, "refused_tier_cells_are_owed")
+    ok(sum(len(t["cells"]) for t in sel_mid["tier_plan"]) == len(sel_mid["cells"]) + 14,
+       "registered_counts_the_whole_tier_plan")
+    owed_partial = owed_cells(sel_mid, set(sel_mid["cells"]) - {"A_j8"})
+    ok(len(owed_partial) == 15 and "A_j8" in owed_partial, "unrecorded_admitted_cell_is_owed")
+    owed_slow = owed_cells(sel_slow, set())
+    ok(len(owed_slow) == 22 and "A_j8" in owed_slow, "refused_panel_owes_everything")
+
     # 9. gate plumbing: the two-hash shape (issue #137, round 97's correction)
     meas_probe = {"measured_rate_tok_s": 40.0, "arm_shaped_probe": {"rate_tok_s": 40.0},
                   "model_resolution": {"serves_configured_column": True, "registry_size": 1}}
@@ -1774,6 +1807,11 @@ def selftest() -> int:
         row = cost_row(weak, "completion_tokens")
         return row["binds"] == "no" and row["slope"] is not None
 
+    def slip_owed_census_only_looks_at_the_admitted_cells():
+        # the spend row shape this instrument replaced: an empty owed list next to a reduced grid
+        naive = [c for c in sel_mid["cells"] if c not in set(sel_mid["cells"])]
+        return naive == [] and len(owed_cells(sel_mid, set(sel_mid["cells"]))) == 14
+
     nc("NC01_flat_cost_is_a_verdict_not_a_gap", slip_flat_read_as_not_evaluable)
     nc("NC02_four_point_arm_cannot_clear_the_two_sided_bar", slip_two_sided_floor_ignored)
     nc("NC03_reverted_rho_bar_changes_the_verdict", slip_rho_bar_is_live)
@@ -1792,6 +1830,7 @@ def selftest() -> int:
     nc("NC16_readme_citing_an_undefined_row_is_caught", slip_readme_unknown_row_caught)
     nc("NC17_readme_citing_a_foreign_blob_is_caught", slip_readme_foreign_blob_caught)
     nc("NC18_slope_is_reported_but_does_not_bind", slip_slopes_reported_without_binding)
+    nc("NC19_owed_census_hides_a_refused_tier", slip_owed_census_only_looks_at_the_admitted_cells)
 
     failed = [name for name, passed in checks if not passed]
     n_nc = sum(1 for name, _ in checks if name.startswith("NC"))

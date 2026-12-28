@@ -9,21 +9,27 @@ cell's cost moved with the manipulated axis, while issue #71 option 3 and the ar
 does.
 
 Evidence label `Executed`, exploratory, one harness, one column, one build, no confirmatory cell,
-`exploratory_only_model_class` under `evaluation/frozen/pins.json`, no `d_hat`. 9 completions
-consumed of the 40-prompt reservation (1 arm-shaped rate probe plus 8 registered cells), 8,056
-completion tokens, 366.0 s arm wall, 0 retries. The 5-ask sweep tier was refused by the rate gate
-and is registered owed; the refusal and its surviving record are in this directory.
+`exploratory_only_model_class` under `evaluation/frozen/pins.json`, no `d_hat`. 10 completions
+consumed of the 40-prompt reservation (2 arm-shaped rate probes - the first refused the panel and
+is item 2 of the measurement record - plus the 8 registered cells), 8,479 completion tokens, 366.0 s
+panel arm wall (16.63 s and 145.21 s for the two probes), 0 retries. `gate.json`'s `dispatch_spend`
+row records 9 because the published `measure.json` holds one probe; the refused probe predates that
+artifact and is counted here. The 5-ask sweep tier was refused by the rate gate and its 14 cells are
+registered owed in `owed_not_dispatched`; the refusal and its surviving record are in this
+directory.
 
 ## Instrument
 
-`cost_response_ask_r98.py` (stdlib only): `--selftest` 102 checks with 18 labelled negative
+`cost_response_ask_r98.py` (stdlib only): `--selftest` 108 checks with 19 labelled negative
 controls, each seen failing; `--measure`, `--plan`, `--run`, `--recompute`, `--check-readme`
 (issue #137). Frozen plan blob `1cc3e330d53f84250f99f922f156f668346512dc6dd4a343c9583c2011dc3725`,
 the compact sorted-key sha256 of `gate.json`'s published `plan_seed` and the blob every `raw.jsonl`
-record carries; assembled gate hash `df1acc400e3009c71ddc31facf2945c3f91508c322cab313b9382a364d9d96d7`
+record carries; assembled gate hash `32cdc5b915d05a6a5643b905bddd41f28f2f79409124b7f52e7ef488ae96f2dd`
 over the emitted rows. The instrument adds `plan_seed` to `gate.json` so the plan blob is
 re-derivable from the published artifact, not only from the inputs (`--recompute` re-derives it and
-refuses when the records disagree).
+refuses when the records disagree). `owed_cells` puts every cell of a refused tier into
+`owed_not_dispatched`, so a reader of `gate.json` alone sees the 14 owed cells and not an empty list
+next to a reduced grid (`--selftest` `refused_tier_cells_are_owed`, NC19).
 
 Items: the repo generator's own ladders items, seed policy `seed_base + 2_000_000 * level + i` with
 `seed_base` 20261005, a seed-ordered scan of 6000 at level 64 keeping facts == 128 (the issue #129
@@ -48,13 +54,18 @@ dispatched. Prompts are the round-55/61/96/97 name-walk template, `temperature` 
    here and on #255 instead. Both readings are on the same pinned column within 40 minutes of each
    other, so the swing is load, not model.
 3. Discount 0.75 (issue #255) gives an effective 15.784 tokens/s. Tier1 (4 items at asks 8 and 64,
-   7,840 priced tokens, 496.7 s) admitted. Tier2 (asks 16, 24 and 32 added: 26,560 priced tokens,
-   1,683 s) and tier3 (two identical-bytes duplicates at ask 64: 29,680 tokens) refused against the
-   1500 s dispatch budget. Realized: 7,706 completion tokens in 366.0 s = 21.05 tokens/s, so the
-   pricing was accurate to under 1 percent on rate.
-4. Owed and not dispatched: 12 sweep cells (`A_j16`, `A_j24`, `A_j32`, `B_j16`, `B_j24`, `B_j32`,
-   `C_j16`, `C_j24`, `C_j32`, `D_j16`, `D_j24`, `D_j32`) and 2 duplicate cells. The registered
-   question about the interior asks is therefore unanswered by this firing.
+   7,840 priced tokens, 496.7 s) admitted. Tier2 (asks 16, 24 and 32 added: 26,560 cumulative priced
+   tokens, 1,682.7 s at the effective rate) and tier3 (two identical-bytes duplicates at ask 64:
+   29,680 cumulative tokens) carry the gate status `refused_by_rate_floor`: the tier label covers
+   both refusal causes, and the operative one here is the cumulative priced time against the 1500 s
+   dispatch budget (1,682.7 > 1500), not the 6 tokens/s floor, since 15.784 is above it. Tier2 needs
+   an effective rate of at least 26,560 / 1500 = 17.71 tokens/s, i.e. a measured arm-shaped rate of
+   at least 23.61 with the 0.75 discount. Realized: 7,706 completion tokens in 366.0 s = 21.05
+   tokens/s, so the pricing was accurate to under 1 percent on rate.
+4. Owed and not dispatched, listed in `owed_not_dispatched`: the 12 sweep cells (`A_j16`, `A_j24`,
+   `A_j32`, `B_j16`, `B_j24`, `B_j32`, `C_j16`, `C_j24`, `C_j32`, `D_j16`, `D_j24`, `D_j32`) and the
+   2 duplicate cells (`A_j64_dup`, `C_j64_dup`). The registered question about the interior asks is
+   therefore unanswered by this firing.
 
 ## Panel (8 cells, 4 items, level 64, 128 facts, path length 64, `temperature` 0, cap 2048)
 
