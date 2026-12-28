@@ -56,10 +56,13 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Literature placement only, abstract-level, 10 free-API calls, no archive entry added:
   arXiv:2408.03314, arXiv:2501.19393, arXiv:2502.07266, arXiv:2507.14417, arXiv:2305.18654,
   arXiv:2505.05410.
-- Left unchanged, with reason: root and child `AGENTS.md` files (the round's contracts are
-  unchanged; the `plan_seed` shape and the 4-point floor are carried by the round README and the
-  new issue), `archive/` (no paper archived), `evaluation/frozen/` (untouched), `generators/`
-  (untouched), `.github` and rulesets (never touched by a round).
+- Left unchanged, with reason: root `AGENTS.md` and the other child `AGENTS.md` files (no project
+  contract moved), `archive/` (no paper archived), `evaluation/frozen/` (untouched), `generators/`
+  (untouched), `.github` and rulesets (never touched by a round). Changed:
+  [research/AGENTS.md](research/AGENTS.md) carries three new lane rules - the registered arm-size
+  floor for any rho/p row (issue #288), the owed census and the split refusal label in a round's
+  spend row (issue #289), and that a runner `exit 124` is not a statement about what a round
+  changed (issue #291).
 
 ### 2026-12-13 (doc collection, issue #83): intro pages synced with the queue and the cap state
 
