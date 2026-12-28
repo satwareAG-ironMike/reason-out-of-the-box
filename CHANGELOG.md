@@ -23,10 +23,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   by two distinct prompt digests (issue #281 plateau). Deep wall pays out 1 of 4 items with 490 to
   492 tokens of the 2048 rung unused and `finish_reason` `stop`; `A_j64` is a format failure
   (`no_answer`), not a depth failure (issue #252).
-- Registered measurement-design gap found and filed: the registered permutation test is two-sided,
-  so the smallest attainable p at n points is 2/n! (1/12 at n = 4, 1/60 at n = 5), and a 4-point
-  arm reads `binds: no` whatever the data does. The instrument prints `can_bind_at_this_n` and
-  `min_attainable_p` on every cost and progress row and enumerates the null exactly at n at or
+- Registered measurement-design gap found and filed as issue #288: the registered permutation test
+  is two-sided, so the smallest attainable p at n points is 2/n! (1/12 at n = 4, 1/60 at n = 5), and
+  a 4-point arm reads `binds: no` whatever the data does. The instrument prints `can_bind_at_this_n`
+  and `min_attainable_p` on every cost and progress row and enumerates the null exactly at n at or
   below 8; it also separates tracking from collapse, because a full-sweep Spearman cancels a
   monotone prefix against a post-turnover `none` (this firing's pooled progress rho -0.4781,
   p 0.1429).
@@ -44,7 +44,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   computed only from the admitted grid, so a firing that dispatches tier1 and has tier2 and tier3
   refused published an empty owed list next to a reduced grid. The instrument now lists every cell
   of a refused tier (`owed_cells`, `--selftest` `refused_tier_cells_are_owed`, NC19) and
-  `registered` counts the whole tier plan (22 cells: 8 dispatched, 14 owed). Filed as an outtake on
+  `registered` counts the whole tier plan (22 cells: 8 dispatched, 14 owed). Filed as issue #289,
+  which also carries the refusal-label ambiguity; a live datum on the gate's measurement is on
   issue #255.
 - Literature placement only, abstract-level, 10 free-API calls, no archive entry added:
   arXiv:2408.03314, arXiv:2501.19393, arXiv:2502.07266, arXiv:2507.14417, arXiv:2305.18654,

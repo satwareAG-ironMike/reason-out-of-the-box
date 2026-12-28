@@ -118,14 +118,20 @@ build for the fourth firing running.
    The permutation test the registered bars specify is two-sided, so the smallest attainable p at n
    points is 2/n!: 1/12 at n = 4, which is above the 0.05 bar. The instrument now prints
    `can_bind_at_this_n` and `min_attainable_p` on every cost and progress row and enumerates the
-   null exactly at n at or below 8. Filed as its own issue; the bar only becomes reachable at 5
-   points.
+   null exactly at n at or below 8. Filed as issue #288; the bar only becomes reachable at 5 points.
 7. `cost_vs_progress` over the cells at ask 16 and above is descriptive (n = 4, rho 0.2722, p 1.0):
    the 4 deep cells cost the same and walked different distances, which is the point #287 makes.
 8. `trace_exposure`: every record supplies the trace in `reasoning_content`, and the gold node name
    appears in the trace of all three failing deep cells. That column is census and not evidence:
    the gold name is printed inside the fact block the model restates while it walks, so a substring
    hit cannot show an unsurfaced terminal.
+9. **The round's own spend row hid this firing's owed cells, and that is a separate gap.** As first
+   committed the `dispatch_spend` row computed the owed list from the admitted grid, so it published
+   `owed_not_dispatched: []` and `registered: 8` beside a `refused_by_rate_floor` status on tiers 2
+   and 3, while 14 registered cells went undispatched. The same pass found that
+   `refused_by_rate_floor` is the label for a budget refusal as well as a rate-floor refusal, and
+   that a superseded probe is invisible to the spend row (10 completions consumed, 9 recorded). Both
+   are filed as issue #289 and the artifact is corrected in the second commit of this branch.
 
 ## Reproduce
 
@@ -150,6 +156,13 @@ environment and writes none of them anywhere.
   terminal in the other, and this firing found the archived anchor costing 350 tokens where the
   02:23 firing costed 320 and the 2026-12-21 firing 364 on the same item. Cost is a sample property
   on this column, not only a build property.
+
+## Outtake
+
+Issue #288 (the 4-point arm-size floor), issue #289 (the owed census, the refusal label, and the
+superseded-probe blind spot in the spend row), a live rate datum and the two-probe pricing rule on
+issue #255, and the cost-response result on issue #287. No archive entry, no generator change, no
+`evaluation/frozen/` touch, no ruleset or `.github` change, no merge.
 
 ## Literature placement (abstract-level, free scholarly APIs only, 10 calls)
 
