@@ -1,0 +1,9 @@
+{
+  "blob": "ca47689cb3c6707c3656fb892315d1e640eec6297da2195aa2c584c9479c2802",
+  "max_tokens": 2048,
+  "rung_mid": 1024,
+  "seed_base": 20261005,
+  "seed_policy": "seed_base + 2_000_000 * level + i, per item, load-floor C = 2",
+  "stream": false,
+  "temperature": 0
+}

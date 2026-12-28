@@ -1,0 +1,353 @@
+{
+  "assembled_sha256": "1695633a66ac82c1ade348f6a0a59f51c619b774016a045d1ffe2c0261e6ec85",
+  "band_note": {
+    "depth_bound_progress": "ratio >= 0.75: the deeper rung reaches the same position, so the wall is not the token budget",
+    "mixed_progress": "0.5 < ratio < 0.75",
+    "not_evaluable": "a member of the pair did not dispatch or the denominator is zero",
+    "token_bound_progress": "ratio <= 0.5: reached depth scales with the tokens the rung permits, the output-budget reading"
+  },
+  "blob": "ca47689cb3c6707c3656fb892315d1e640eec6297da2195aa2c584c9479c2802",
+  "cert": {
+    "anchor": {
+      "expected16": "068bc6a1fb0620fb",
+      "match": true,
+      "n_facts": 96,
+      "row": "archived_anchor_certified",
+      "seed": 116261051,
+      "yesno_digest16": "068bc6a1fb0620fb"
+    },
+    "round96": {
+      "all_match": true,
+      "cells": [
+        {
+          "gold_match": true,
+          "label": "A48_j8",
+          "match": true,
+          "n_facts_match": true,
+          "prompt_sha256": "cec71db935bf42f9b0707da23f6973c622dd8b780fc9abc68f1f33edd5716260"
+        },
+        {
+          "gold_match": true,
+          "label": "C64_j8",
+          "match": true,
+          "n_facts_match": true,
+          "prompt_sha256": "0246fedd916f5074dceba89a5b98f3c4d355af1c38270c4a87d1c5858e5adf5b"
+        },
+        {
+          "gold_match": true,
+          "label": "C64_j32",
+          "match": true,
+          "n_facts_match": true,
+          "prompt_sha256": "205a74d52d6cd23e415dbe2fb34b30b90494e78bd11796dcf0ef27102478acab"
+        },
+        {
+          "gold_match": true,
+          "label": "C64_j64",
+          "match": true,
+          "n_facts_match": true,
+          "prompt_sha256": "c1ef6c20bfd84e2fd30a6eaefa22caf1dfb4663280b0824cac72e89f298eea7e"
+        },
+        {
+          "gold_match": true,
+          "label": "C64_j64_rung1024",
+          "match": true,
+          "n_facts_match": true,
+          "prompt_sha256": "c1ef6c20bfd84e2fd30a6eaefa22caf1dfb4663280b0824cac72e89f298eea7e"
+        }
+      ],
+      "chain_length": 64,
+      "level": 64,
+      "row": "round96_prompt_identity",
+      "seed": 148261120
+    }
+  },
+  "gate_version": "r97-wall-progress-1",
+  "measure": {
+    "arm_shaped_probe": {
+      "archived_declared_r61": "trackst",
+      "cap": 2048,
+      "completion_tokens": 320,
+      "declared": "trackst",
+      "elapsed_s": 7.73,
+      "error": null,
+      "finish_reason": "stop",
+      "gold": "trackst",
+      "label": "A48_j8",
+      "rate_tok_s": 41.397,
+      "replicates_archived_declared": true
+    },
+    "measured_rate_tok_s": 41.397
+  },
+  "registered_rules": {
+    "bands": {
+      "depth_bound_at_least": 0.75,
+      "token_bound_at_most": 0.5
+    },
+    "curve": {
+      "min_cells": 4,
+      "p_max": 0.05,
+      "perm_n": 2000,
+      "perm_seed": 20261228,
+      "rho_min": 0.5
+    },
+    "grid": "the progress grid is the 8-point sweep at a discounted arm-shaped rate of at least 12 tokens/s and the 4-point sweep between 6 and 12 tokens/s; below 6 the panel is registered owed and nothing dispatches",
+    "position_convention": "reached is the gold-path position of the declared name when the name is on the queried path, else 0"
+  },
+  "rows": {
+    "anchor_replication": {
+      "archived_declared_r61": "trackst",
+      "cap": 2048,
+      "completion_tokens": 320,
+      "declared": "trackst",
+      "elapsed_s": 7.73,
+      "error": null,
+      "finish_reason": "stop",
+      "gold": "trackst",
+      "label": "A48_j8",
+      "rate_tok_s": 41.397,
+      "replicates_archived_declared": true
+    },
+    "archived_anchor_certified": {
+      "expected16": "068bc6a1fb0620fb",
+      "match": true,
+      "n_facts": 96,
+      "row": "archived_anchor_certified",
+      "seed": 116261051,
+      "yesno_digest16": "068bc6a1fb0620fb"
+    },
+    "budget_binding_ratio": null,
+    "budget_binding_verdict": "not_evaluable",
+    "budget_pair": {
+      "at_1024": {
+        "class": "none",
+        "completion_tokens": 532,
+        "declared": "NONE",
+        "finish_reason": "stop",
+        "reached": 0
+      },
+      "at_2048": {
+        "class": "none",
+        "completion_tokens": 1556,
+        "declared": "NONE",
+        "finish_reason": "stop",
+        "reached": 0
+      }
+    },
+    "dispatch_spend": {
+      "arm_wall_s": 367.45,
+      "cap": 40,
+      "completion_tokens": 13321,
+      "dispatched": 10,
+      "measure_probe": 1,
+      "owed_not_dispatched": [],
+      "registered": 10,
+      "retries": 0,
+      "total_completions_consumed": 11
+    },
+    "grid_selected": {
+      "grid": [
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64
+      ],
+      "name": "full8",
+      "rule": "the progress grid is the 8-point sweep at a discounted arm-shaped rate of at least 12 tokens/s and the 4-point sweep between 6 and 12 tokens/s; below 6 the panel is registered owed and nothing dispatches",
+      "status": {
+        "tier1_progress": "dispatched",
+        "tier2_agreement": "dispatched",
+        "tier3_rung": "dispatched"
+      }
+    },
+    "max_position_reached": 35,
+    "model_resolution": {
+      "registry_size": 1,
+      "serves_configured_column": true
+    },
+    "pre_dispatch_rate": {
+      "discount": 0.75,
+      "effective_tok_s": 31.048,
+      "shape": "arm-shaped generation on panel bytes at cap 2048 (issue #255)",
+      "value_tok_s": 41.397
+    },
+    "prefix_mastered_j": 32,
+    "progress_curve_binds": "no",
+    "progress_curve_p": 0.217,
+    "progress_curve_rho": -0.515,
+    "round96_prompt_identity": {
+      "all_match": true,
+      "cells": [
+        {
+          "gold_match": true,
+          "label": "A48_j8",
+          "match": true,
+          "n_facts_match": true,
+          "prompt_sha256": "cec71db935bf42f9b0707da23f6973c622dd8b780fc9abc68f1f33edd5716260"
+        },
+        {
+          "gold_match": true,
+          "label": "C64_j8",
+          "match": true,
+          "n_facts_match": true,
+          "prompt_sha256": "0246fedd916f5074dceba89a5b98f3c4d355af1c38270c4a87d1c5858e5adf5b"
+        },
+        {
+          "gold_match": true,
+          "label": "C64_j32",
+          "match": true,
+          "n_facts_match": true,
+          "prompt_sha256": "205a74d52d6cd23e415dbe2fb34b30b90494e78bd11796dcf0ef27102478acab"
+        },
+        {
+          "gold_match": true,
+          "label": "C64_j64",
+          "match": true,
+          "n_facts_match": true,
+          "prompt_sha256": "c1ef6c20bfd84e2fd30a6eaefa22caf1dfb4663280b0824cac72e89f298eea7e"
+        },
+        {
+          "gold_match": true,
+          "label": "C64_j64_rung1024",
+          "match": true,
+          "n_facts_match": true,
+          "prompt_sha256": "c1ef6c20bfd84e2fd30a6eaefa22caf1dfb4663280b0824cac72e89f298eea7e"
+        }
+      ],
+      "chain_length": 64,
+      "level": 64,
+      "row": "round96_prompt_identity",
+      "seed": 148261120
+    },
+    "self_agreement_j64": {
+      "dup_class": "gold",
+      "dup_reached": 64,
+      "dup_state": "delivered_correct",
+      "primary_class": "none",
+      "primary_reached": 0,
+      "primary_state": "delivered_wrong",
+      "verdict": "differs_state"
+    },
+    "termination_census": {
+      "distinct_counts": 6,
+      "finish_reasons": {
+        "stop": 11
+      },
+      "n_records": 11,
+      "plateaus": {
+        "1556": [
+          "058d77533cf6a155e68b22594124df3c514afc6587711fcb16bef71c6a5efc25",
+          "c1ef6c20bfd84e2fd30a6eaefa22caf1dfb4663280b0824cac72e89f298eea7e"
+        ],
+        "1557": [
+          "205a74d52d6cd23e415dbe2fb34b30b90494e78bd11796dcf0ef27102478acab",
+          "3c1df0be9c48b5a5d53024c3c10d84bdfea35c94c134488c91c598f7136fd5a0",
+          "968f2e252f6d76913b13c7993f22a1314dac73091685426377877e059d5bf8e0",
+          "ffb9cc5d705d893f8bb2b13d1c84b6f65590ee0f2ecedbd81f4b12c9322fac9d"
+        ],
+        "1558": [
+          "c1ef6c20bfd84e2fd30a6eaefa22caf1dfb4663280b0824cac72e89f298eea7e",
+          "f6b26cc39595b58b02675ec41b9a53a5b1c734964ed101043a72394e4c684b1f"
+        ]
+      },
+      "unused_rung": {
+        "A48_j8": 1728,
+        "C64_j16": 491,
+        "C64_j24": 490,
+        "C64_j32": 491,
+        "C64_j40": 491,
+        "C64_j48": 491,
+        "C64_j56": 492,
+        "C64_j64": 492,
+        "C64_j64_dup": 490,
+        "C64_j64_rung1024": 492,
+        "C64_j8": 1715
+      }
+    },
+    "trace_exposure": {
+      "answer_only_in_trace": 0,
+      "distinct_msg_field_sets": [
+        [
+          "content",
+          "reasoning_content",
+          "role"
+        ]
+      ],
+      "gold_name_present_in_trace_labels": [
+        "C64_j40",
+        "C64_j48",
+        "C64_j56",
+        "C64_j64"
+      ],
+      "note": "the visible channel is the readout; the trace column is census",
+      "supply_field": {
+        "C64_j16": "reasoning_content",
+        "C64_j24": "reasoning_content",
+        "C64_j32": "reasoning_content",
+        "C64_j40": "reasoning_content",
+        "C64_j48": "reasoning_content",
+        "C64_j56": "reasoning_content",
+        "C64_j64": "reasoning_content",
+        "C64_j64_dup": "reasoning_content",
+        "C64_j64_rung1024": "reasoning_content",
+        "C64_j8": "reasoning_content"
+      }
+    },
+    "turnover_shape": {
+      "by_position_class": {
+        "gold": 4,
+        "none": 2,
+        "on_path_under": 2
+      },
+      "cells": 8,
+      "delivered_correct": 4,
+      "note": "exploratory: the frozen floor for a confirmatory cell is n = 40 (pins.json); these intervals are descriptive",
+      "wilson95_descriptive": [
+        0.2152,
+        0.7848
+      ]
+    }
+  },
+  "selection": {
+    "budget_s": 1500,
+    "cells": [
+      "C64_j8",
+      "C64_j16",
+      "C64_j24",
+      "C64_j32",
+      "C64_j40",
+      "C64_j48",
+      "C64_j56",
+      "C64_j64",
+      "C64_j64_dup",
+      "C64_j64_rung1024"
+    ],
+    "discount": 0.75,
+    "effective_rate": 31.048,
+    "full_grid_rate_floor": 12.0,
+    "grid": [
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64
+    ],
+    "grid_name": "full8",
+    "measured_rate": 41.397,
+    "min_rate": 6.0,
+    "priced_time_s": 469.6,
+    "priced_tokens": 14580,
+    "rule": "the progress grid is the 8-point sweep at a discounted arm-shaped rate of at least 12 tokens/s and the 4-point sweep between 6 and 12 tokens/s; below 6 the panel is registered owed and nothing dispatches",
+    "status": {
+      "tier1_progress": "dispatched",
+      "tier2_agreement": "dispatched",
+      "tier3_rung": "dispatched"
+    }
+  }
+}

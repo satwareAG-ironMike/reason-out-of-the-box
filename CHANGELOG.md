@@ -5,6 +5,42 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-28 (nightly round 97, issue #65): the traversal tracks the ask to 32 hops at a reasoning cost that does not move with depth
+
+- New artifact: `research/nightly-2026-12-28-0223/` (`wall_progress_r97.py`, `--selftest` 103
+  checks with 29 labelled negative controls each seen failing, `--check-readme`, frozen
+  `gate.json` plan blob `ca47689cb3c6707c3656fb892315d1e640eec6297da2195aa2c584c9479c2802` and
+  assembled hash `1695633a66ac82c1ade348f6a0a59f51c619b774016a045d1ffe2c0261e6ec85`, `measure.json`,
+  `sampler.json`, `prompts.jsonl`, `prompts_text.jsonl`, `raw.jsonl` 10 records, `summary.json`).
+  10 registered dispatches plus 1 arm-shaped rate probe of the 40-prompt reservation, 13,641
+  completion tokens, 367 s arm wall time, 0 retries, 0 cells owed, 2026-W53 lane 40 of 80 reserved.
+  Evidence label `Executed`, exploratory, `exploratory_only_model_class` under
+  `evaluation/frozen/pins.json`, no confirmatory cell.
+- New measurement axis for the ladder family: the gold-path position of the declared name
+  (`reached`, `position_class`), scored against an independent walk on the archived level-64
+  load-floor item, so a name 5 hops short, a `NONE` and a correct terminal are three measurements
+  instead of one bit. The instrument refuses to dispatch unless the archived prompt digests, gold
+  names and fact counts reproduce (`round96_prompt_identity`).
+- Findings on one column, one build, `temperature` 0: `prefix_mastered_j` 32 with `reached` equal
+  to the ask at 8, 16, 24 and 32 hops, then position 35 at the 40-hop ask, position 1 at the
+  48-hop ask and `NONE` at 56 and 64; `reasoning_tokens` is the identical 1553 at asks of 16, 24,
+  32, 40, 48, 56 and 64 hops, so depth is not bought with tokens on this build, which contradicts
+  the `completion_tokens = -36 + 80k` premise `docs/next-investigations.md` and issue #71 carry for
+  a budget-controlled arm. All 11 records ended at `finish_reason` `stop` with 490 to 492 tokens of
+  the rung unused on 9 of 10.
+- The identical-bytes rung pair (ask 64): 529 reasoning tokens and `NONE` at 1024, 1553 reasoning
+  tokens and `NONE` at 2048, so the registered `budget_binding_verdict` resolves `not_evaluable`
+  with no denominator and the record reads "the token budget is not the scarce resource here".
+  The identical-bytes duplicate at the same cell gave `NONE` in one sample and the correct 64-hop
+  terminal in the other (`self_agreement_j64` `differs_state`, issue #100's third consecutive
+  disagreeing wall control), and the archived `C64_j32` cell flipped from `delivered_wrong` on the
+  2026-12-21 column to `delivered_correct` here at byte-identical prompts.
+- Instrument note: `gate.json` now pins two hashes, the frozen plan blob every `raw.jsonl` record
+  carries and the assembled gate hash recomputed from every row, so the issue #137 guard can check
+  both the plan and the emitted rows; `--recompute` re-derives the plan blob from the seed inputs
+  instead of copying it from the file.
+
+
 ### 2026-12-13 (doc collection, issue #83): intro pages synced with the queue and the cap state
 
 - Collected window: the 14 days to 2026-12-13 on `origin/main`. Nothing merged in the window:
