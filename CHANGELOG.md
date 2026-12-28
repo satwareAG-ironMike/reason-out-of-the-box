@@ -40,6 +40,44 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   both the plan and the emitted rows; `--recompute` re-derives the plan blob from the seed inputs
   instead of copying it from the file.
 
+### 2026-12-27 (doc collection, issue #83): queue through round 96, cap through 2026-W52
+
+- Collected window: the 14 days to 2026-12-27 on `origin/main`. One commit in the window:
+  `fb03a15` (2026-12-13), the squash landing of PR #272, so `main` has not moved since the last
+  collection and the merged record still ends at nightly round 87 (`1e21037`). Archive counts
+  re-measured from a clean worktree of `origin/main` with `scripts/check_archive.py --report`:
+  141 entries in 19 rounds, 66 `[FT]`, 0 errors.
+- README.md: the queue names rounds 94, 95 and 96 (the 2026-12-14 and 2026-12-21 firings) as
+  open PRs #273, #280 and #283 next to rounds 89 to 92, and records the 2026-12-14 02:04 firing
+  as charged 40 prompts of that week by the round-94 record while carrying no round record of its
+  own (issue #239); the cap line carries the 2026-W51 and 2026-W52 admissions, both closed at 80
+  of 80 reserved prompts on their first firing day, and the 2026-W53 window opening 2026-12-28
+  (issue #257); the layout table gains `docs/activation-patching-protocol.md` and
+  `docs/pre-submission-checklist.md`, and the `docs/next-investigations.md` row names the
+  2026-11-24 issue #126 panel re-freeze (issue #279 criteria 1 to 3); the M1 as-of date moved to
+  2026-12-27 (board re-verified: M1 open on the IRB path #7, M2 open with 0 open issues, M3 open
+  on #9 due 2026-12-31, M4 open on #13 and #14, M5 open on #12).
+- AGENTS.md (root): the local-hooks bullet names the pre-commit checkout-integrity probe (issue
+  #205) that `hooks/pre-commit` has run since `ca05f1b` (2026-11-24) - the one fix of PR #247
+  that neither `main` nor the 2026-12-06 re-derivation carries; the `docs/` index row names the
+  two documents `main` referenced only from CHANGELOG.md.
+- archive/INDEX.md with its round-3 entry: 2604.25800 moves from "arXiv preprint" to COLM 2026
+  on the strength of the record's own comment field ("Accepted at COLM 2026", v2 2026-08-09, read
+  2026-12-27); both cells keep the archive-time status so the change is forward-only. COLM counts
+  as peer-reviewed here, so the weight of the sharpest theory barrier in the archive changes.
+  The T1-T3 venue and paraphrase defects in `docs/counterarguments.md` and
+  `docs/next-investigations.md` stay with issue #282.
+- Queue state measured at this round: 9 open PRs, no landing since 2026-12-13. The previous
+  collection PR #276 is still unmerged at head `e7b449f` and carries the round-94 queue line, the
+  past-tense reset line, the 2026-12-20 M1 as-of date and this round's checkout-integrity clause;
+  this branch re-derives all four from current `main` and adds rounds 95 and 96, the 2026-W52
+  cap state and the issue #279 rows. The 2026-12-27 maintenance record states that the
+  checkout-integrity clause is absent from `origin/docs/collect-2026-12-20`; at that head
+  `git grep -n checkout-integrity -- AGENTS.md` returns matches at lines 142-143, so the claim
+  holds for `main` only.
+- Left unchanged, with reason: archive/AGENTS.md - the 141 entries / 19 rounds its Purpose states
+  match the checker and no archive round landed in the window; `explore/LEDGER.md` and the dated
+  round records - dated records take a forward-only erratum under issue #120, tracked as #262.
 
 ### 2026-12-13 (doc collection, issue #83): intro pages synced with the queue and the cap state
 

@@ -45,12 +45,14 @@ are in [docs/counterarguments.md](docs/counterarguments.md).
 | `docs/acceptance-criteria.md` | The three criteria (peer-reviewed, no reasoning-example training, disclosed training data) and a transparency audit |
 | `docs/counterarguments.md` | Claim ladder C1-C5 with evidence status, and the ten recurring counterarguments steelmanned against the archive |
 | `docs/study-design.md` | Pre-registrable protocol for the experiment that would settle the question |
+| `docs/activation-patching-protocol.md` | Activation-patching protocol (issue #6, study-design Condition 3): Nanda-style progress measures on the OLMo 2 7B/13B checkpoints separating a shared iteration circuit from rule-specific memorized pathways |
 | `docs/analysis-plan.md` | Pre-registration candidate: operationalized decision table (T1-T9), confirmatory/exploratory split, amendment path |
 | `docs/preregistration.md` | Pre-registration package (issue #11): OSF computational-layer content, AsPredicted mapping, deviation policy, owner-gated submission record |
 | `docs/version-lock-manifest.md` | Version-lock manifest (issue #11): freeze semantics, artifact hashes, model Hub IDs, capture procedure |
+| `docs/pre-submission-checklist.md` | Ready-to-submit checklist (issue #11, owner-facing, status 2026-11-20): what the computational-layer package already carries, what blocks a full freeze, the owner decisions, and the steps at the freeze moment |
 | `docs/irb-protocol.md` | IRB protocol draft (issue #7): design, sample size/precision target, recruitment, consent, data handling, privacy, IRB path decision 2026-09-14 |
 | `docs/agent-execution.md` | Program operating model (issue #39): full agent execution, 2026 scientific standards (confrontation, verifier independence, Executed/Reproduced/Validated), resource policy, M1-M5 mapping |
-| `docs/next-investigations.md` | 2026-09-03, 2026-09-10, 2026-09-11 and 2026-09-14 scans plus the 2026-10-14 substrate-threshold pointer and the 2026-10-16 ladder-depth finding: investigation fields, feasibility audit (closed), frozen model list, round-11 candidates, thesis timeline (M1-M5), fly connectome research, insect-sentience ledger pointer, ladder family budget-limited not depth-limited, the 2026-11-04 ladder-ceiling class-tied reclassification (rounds 42/44/46), the late-2026 weight-space-programming scan and the 2026-11-20 related-work / T7 triangulation scan |
+| `docs/next-investigations.md` | 2026-09-03, 2026-09-10, 2026-09-11 and 2026-09-14 scans plus the 2026-10-14 substrate-threshold pointer and the 2026-10-16 ladder-depth finding: investigation fields, feasibility audit (closed), frozen model list, round-11 candidates, thesis timeline (M1-M5), fly connectome research, insect-sentience ledger pointer, ladder family budget-limited not depth-limited, the 2026-11-04 ladder-ceiling class-tied reclassification (rounds 42/44/46), the late-2026 weight-space-programming scan, the 2026-11-20 related-work / T7 triangulation scan and the 2026-11-24 issue #126 panel re-freeze |
 | `docs/claims-hinton-lemoine.md` | Claim ledger: Hinton "AI thinks" and Lemoine/LaMDA, judged against 2026 evidence |
 | `docs/claims-marcus-wall.md` | Claim ledger: Marcus "Deep Learning Is Hitting a Wall" (2022), judged against evidence through 2026 |
 | `docs/claims-insect-sentience.md` | Claim ledger: insect sentience as a substrate threshold, judged against the round-16 evidence chain |
@@ -111,8 +113,11 @@ throttles the reasoning trace rather than switching it off), `research/nightly-2
 `research/nightly-2026-11-24-refreeze` (the issue #126 panel re-fire) and
 `research/nightly-2026-11-25-0227` (round 87, the chance floor under the d* grid); the
 2026-11-26 to 2026-11-29 firings were cap-refused and posted no in-tree record (issue #239),
-and the four newest firings (rounds 89 and 90 on 2026-11-30, rounds 91 and 92 on 2026-12-07)
-are open as PRs #254, #256, #263 and #266, so they are in the queue and not in the record.
+and the seven newest firings (rounds 89 and 90 on 2026-11-30, rounds 91 and 92 on 2026-12-07,
+round 94 on 2026-12-14 and rounds 95 and 96 on 2026-12-21) are open as PRs #254, #256, #263,
+#266, #273, #280 and #283, so they are in the queue and not in the record; the 2026-12-14
+02:04 firing is charged 40 prompts of that week's reservation by the round-94 record and
+carries no round record of its own, in tree or on #65 (issue #239).
 Since 2026-11-21 the open exploratory loop (issue #195, `explore/`, scored by the frozen judge
 of issue #194 and logged one row per round in `explore/LEDGER.md`) carries the r78, r80, r81
 and refreeze-126 rows. The weekly compute cap is 80 dispatched prompts a week on the nightly
@@ -121,9 +126,12 @@ the 2026-W47 audit closed that week over budget on both lanes, 157 of the 80 and
 dispatches, so round 81 ran the kill report. The cap charges each round's full 40-prompt
 request at admission and never takes back what a round does not dispatch: 2026-W48 admitted
 seven firings (rounds 82 to 88) before its lane closed, 2026-W49 admitted two (rounds 89 and
-90) and 2026-W50 admitted two (rounds 91 and 92), each of those two weeks reaching 80 of 80
-reserved prompts on its first firing day, and the weekly batch class resets on 2026-12-14
-(issue #257). Across the ladder work the measured wall sits in the deployment's encoding and
+90) and 2026-W50 admitted two (rounds 91 and 92), 2026-W51 admitted the 2026-12-14 pair and
+2026-W52 admitted two (rounds 95 and 96); each of those weeks reached 80 of 80 reserved
+prompts on its first firing day and refused every later firing of that week, and the weekly
+batch class reset on 2026-12-14 and again on 2026-12-21, so as of 2026-12-27 2026-W52 is
+spent and the next dispatch window opens with 2026-W53 on 2026-12-28 (issue #257). Across the
+ladder work the measured wall sits in the deployment's encoding and
 output budget rather than in task complexity (round 61 theory mapping): the curve that bends with
 depth at constant load is the delivery curve, so the depth ceiling d* cannot be placed from
 accuracy (round 50, issue #71). The 2026-11-24 exit-gate verdict that placed d* = 1 on OLMo 32B
@@ -155,7 +163,7 @@ model column (#267) and the entity-pool ceiling as an item-size artifact (#129).
 program (study design execution on open-data models) is
 tracked in the [issue board](https://github.com/satwareAG-ironMike/reason-out-of-the-box/issues)
 under milestones M1 (protocol freeze + pre-registration, 2026-09-30) to M5 (paper + public
-release, 2027-04-30); as of 2026-12-13 the M1 computational-layer package is closed in-repo
+release, 2027-04-30); as of 2026-12-27 the M1 computational-layer package is closed in-repo
 (issue #11: version-lock manifest pinned, analysis-plan Addendum 1, GATES-M1 ledger) while the
 OSF/AsPredicted submission stays owner-gated and the M1 milestone stays open on the IRB path
 (#7). M2 is past its 2026-10-31 due date and open: its generator half is shipped (issues #4,

@@ -86,7 +86,7 @@ forward pass cannot reason sequentially, and why trained-depth limits persist ev
 |-------|-------|---------|------|
 | [FT] Merrill & Sabharwal 2024, Expressive Power with CoT | ICLR 2024 | - formal | One forward pass = TC0; CoT buys sequential depth |
 | Feng et al. 2024, CoT Solves Serial Problems | NeurIPS 2024 | - formal | Precise step-count characterizations |
-| [FT] 2026, Barriers to Universal Reasoning | arXiv (preprint) | - formal | Verified: with standard PEs + finite alphabet, CoT length-generalizes only within TC0; signpost tokens are the proposed remedy |
+| [FT] 2026, Barriers to Universal Reasoning | COLM 2026 | - formal | Verified: with standard PEs + finite alphabet, CoT length-generalizes only within TC0; signpost tokens are the proposed remedy; venue refreshed 2026-12-27 from the arXiv record comment field (accepted at COLM 2026, v2 2026-08-09), preprint at the 2026-09-02 archive time |
 | [FT] Turpin et al. 2023, Don't Say What They Think | NeurIPS 2023 | - evidence killer | CoT often post-hoc rationalization |
 | Lanham et al. 2023, Measuring Faithfulness | arXiv (Anthropic) | - calibration | Faithfulness task-dependent, declines with scale sometimes |
 | Arcuschin et al. 2025, In the Wild Not Always Faithful | arXiv | - | Unfaithfulness on natural prompts, incl. reasoning models |
