@@ -1,0 +1,16 @@
+{
+  "blob": "1cc3e330d53f84250f99f922f156f668346512dc6dd4a343c9583c2011dc3725",
+  "item_seeds": {
+    "A": 148261120,
+    "B": 148261481,
+    "C": 148261516,
+    "D": 148261569
+  },
+  "level": 64,
+  "max_tokens": 2048,
+  "scan": 6000,
+  "seed_base": 20261005,
+  "seed_policy": "seed_base + 2_000_000 * level + i, seed-ordered scan, load floor C = 2",
+  "stream": false,
+  "temperature": 0
+}

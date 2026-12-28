@@ -1,0 +1,43 @@
+{
+  "arm_shaped_probe": {
+    "archived_declared_r61": "trackst",
+    "cap": 2048,
+    "completion_tokens": 350,
+    "declared": "trackst",
+    "delivered": true,
+    "elapsed_s": 16.63,
+    "error": null,
+    "finish_reason": "stop",
+    "gold": "trackst",
+    "label": "A48_j8_probe1",
+    "rate_tok_s": 21.046,
+    "reasoning_tokens": 346,
+    "replicates_archived_declared": true
+  },
+  "arm_shaped_probes": [
+    {
+      "archived_declared_r61": "trackst",
+      "cap": 2048,
+      "completion_tokens": 350,
+      "declared": "trackst",
+      "delivered": true,
+      "elapsed_s": 16.63,
+      "error": null,
+      "finish_reason": "stop",
+      "gold": "trackst",
+      "label": "A48_j8_probe1",
+      "rate_tok_s": 21.046,
+      "reasoning_tokens": 346,
+      "replicates_archived_declared": true
+    }
+  ],
+  "measured_rate_tok_s": 21.046,
+  "model_resolution": {
+    "registry_size": 1,
+    "serves_configured_column": true
+  },
+  "n_probes": 1,
+  "note": "issue #255: a panel is priced against an arm-shaped generation on panel bytes, not a short probe; the discount is registered",
+  "rate_rule": "the first probe prices the panel; a first probe below the floor triggers one re-probe and pricing uses the mean of the two",
+  "row_model_resolution": "model_resolution"
+}

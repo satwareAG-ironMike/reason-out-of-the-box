@@ -1,0 +1,1504 @@
+{
+  "assembled_sha256": "df1acc400e3009c71ddc31facf2945c3f91508c322cab313b9382a364d9d96d7",
+  "blob": "1cc3e330d53f84250f99f922f156f668346512dc6dd4a343c9583c2011dc3725",
+  "cert": {
+    "anchor": {
+      "expected16": "068bc6a1fb0620fb",
+      "match": true,
+      "n_facts": 96,
+      "seed": 116261051,
+      "yesno_digest16": "068bc6a1fb0620fb"
+    },
+    "archived_prompt_identity": {
+      "all_match": true,
+      "cells": [
+        {
+          "gold_match": true,
+          "label": "A48_j8",
+          "n_facts_match": true,
+          "prompt_match": true
+        },
+        {
+          "gold_match": true,
+          "label": "A_j8",
+          "n_facts_match": true,
+          "prompt_match": true
+        },
+        {
+          "gold_match": true,
+          "label": "A_j32",
+          "n_facts_match": true,
+          "prompt_match": true
+        },
+        {
+          "gold_match": true,
+          "label": "A_j64",
+          "n_facts_match": true,
+          "prompt_match": true
+        }
+      ]
+    },
+    "item_a_archived_golds_match": true,
+    "items": {
+      "A": {
+        "golds": {
+          "16": "crep",
+          "24": "clixg",
+          "32": "knalt",
+          "64": "brelt",
+          "8": "crilt"
+        },
+        "n_facts": 128,
+        "path_len": 64,
+        "seed": 148261120,
+        "seed_frozen_match": true,
+        "src": "smixg"
+      },
+      "B": {
+        "golds": {
+          "16": "zudt",
+          "24": "drong",
+          "32": "brund",
+          "64": "crudrk",
+          "8": "flackm"
+        },
+        "n_facts": 128,
+        "path_len": 64,
+        "seed": 148261481,
+        "seed_frozen_match": true,
+        "src": "vong"
+      },
+      "C": {
+        "golds": {
+          "16": "stond",
+          "24": "blek",
+          "32": "whork",
+          "64": "stronm",
+          "8": "zark"
+        },
+        "n_facts": 128,
+        "path_len": 64,
+        "seed": 148261516,
+        "seed_frozen_match": true,
+        "src": "knap"
+      },
+      "D": {
+        "golds": {
+          "16": "blixst",
+          "24": "drind",
+          "32": "blixx",
+          "64": "studt",
+          "8": "pludt"
+        },
+        "n_facts": 128,
+        "path_len": 64,
+        "seed": 148261569,
+        "seed_frozen_match": true,
+        "src": "bran"
+      }
+    },
+    "row": "archived_certification",
+    "seeds_all_match": true
+  },
+  "gate_version": "r98-cost-response-ask-1",
+  "measure": {
+    "arm_shaped_probe": {
+      "archived_declared_r61": "trackst",
+      "cap": 2048,
+      "completion_tokens": 350,
+      "declared": "trackst",
+      "delivered": true,
+      "elapsed_s": 16.63,
+      "error": null,
+      "finish_reason": "stop",
+      "gold": "trackst",
+      "label": "A48_j8_probe1",
+      "rate_tok_s": 21.046,
+      "reasoning_tokens": 346,
+      "replicates_archived_declared": true
+    },
+    "measured_rate_tok_s": 21.046
+  },
+  "plan_seed": {
+    "archived_r97_shape": {
+      "max_position_reached": 35,
+      "plateau_completion_range": [
+        1556,
+        1558
+      ],
+      "prefix_mastered_j": 32
+    },
+    "arm_budget_s": 600,
+    "asks": [
+      8,
+      16,
+      24,
+      32,
+      64
+    ],
+    "bars": {
+      "exact_p_at_rho1_n4": 0.0417,
+      "min_delivered_cells": 4,
+      "p_max": 0.05,
+      "perm_n": 2000,
+      "perm_seed": 20261228,
+      "rho_min": 0.5,
+      "slope_bar": 8.0
+    },
+    "budget_s": 1500,
+    "call_cap": 40,
+    "cells": [
+      {
+        "cap": 2048,
+        "gold": "crilt",
+        "item_key": "A",
+        "j": 8,
+        "label": "A_j8",
+        "level": 64,
+        "n_facts": 128,
+        "path_len": 64,
+        "prompt_sha256": "0246fedd916f5074dceba89a5b98f3c4d355af1c38270c4a87d1c5858e5adf5b",
+        "seed": 148261120,
+        "src": "smixg"
+      },
+      {
+        "cap": 2048,
+        "gold": "brelt",
+        "item_key": "A",
+        "j": 64,
+        "label": "A_j64",
+        "level": 64,
+        "n_facts": 128,
+        "path_len": 64,
+        "prompt_sha256": "c1ef6c20bfd84e2fd30a6eaefa22caf1dfb4663280b0824cac72e89f298eea7e",
+        "seed": 148261120,
+        "src": "smixg"
+      },
+      {
+        "cap": 2048,
+        "gold": "flackm",
+        "item_key": "B",
+        "j": 8,
+        "label": "B_j8",
+        "level": 64,
+        "n_facts": 128,
+        "path_len": 64,
+        "prompt_sha256": "281661fb3ce3125733492677586b278762cd828606d495bba00b708cc8c45c2d",
+        "seed": 148261481,
+        "src": "vong"
+      },
+      {
+        "cap": 2048,
+        "gold": "crudrk",
+        "item_key": "B",
+        "j": 64,
+        "label": "B_j64",
+        "level": 64,
+        "n_facts": 128,
+        "path_len": 64,
+        "prompt_sha256": "3d3a48eed2680b124c39b3ca58ffbe916a6d4d4fe7191ea977d81f808dc3f88b",
+        "seed": 148261481,
+        "src": "vong"
+      },
+      {
+        "cap": 2048,
+        "gold": "zark",
+        "item_key": "C",
+        "j": 8,
+        "label": "C_j8",
+        "level": 64,
+        "n_facts": 128,
+        "path_len": 64,
+        "prompt_sha256": "cb42c12607e3bf1acc73c1c8a7c09509d1c7aad415258494a59acd299f24d793",
+        "seed": 148261516,
+        "src": "knap"
+      },
+      {
+        "cap": 2048,
+        "gold": "stronm",
+        "item_key": "C",
+        "j": 64,
+        "label": "C_j64",
+        "level": 64,
+        "n_facts": 128,
+        "path_len": 64,
+        "prompt_sha256": "14e9d59ba8d48de8477938a29c5d64fa379b32e193b8612ad5c87108b51e7238",
+        "seed": 148261516,
+        "src": "knap"
+      },
+      {
+        "cap": 2048,
+        "gold": "pludt",
+        "item_key": "D",
+        "j": 8,
+        "label": "D_j8",
+        "level": 64,
+        "n_facts": 128,
+        "path_len": 64,
+        "prompt_sha256": "ed4dbba3c06cbd37ed089bee17ba8e13d7392e9c677a2f8ec6f628e208b4e4c1",
+        "seed": 148261569,
+        "src": "bran"
+      },
+      {
+        "cap": 2048,
+        "gold": "studt",
+        "item_key": "D",
+        "j": 64,
+        "label": "D_j64",
+        "level": 64,
+        "n_facts": 128,
+        "path_len": 64,
+        "prompt_sha256": "07da52f82dfb0eb17b14202f6de9f0d87e0e983507d00e5f73cdc23d9fce076f",
+        "seed": 148261569,
+        "src": "bran"
+      }
+    ],
+    "cert": {
+      "anchor": {
+        "expected16": "068bc6a1fb0620fb",
+        "match": true,
+        "n_facts": 96,
+        "seed": 116261051,
+        "yesno_digest16": "068bc6a1fb0620fb"
+      },
+      "archived_prompt_identity": {
+        "all_match": true,
+        "cells": [
+          {
+            "gold_match": true,
+            "label": "A48_j8",
+            "n_facts_match": true,
+            "prompt_match": true
+          },
+          {
+            "gold_match": true,
+            "label": "A_j8",
+            "n_facts_match": true,
+            "prompt_match": true
+          },
+          {
+            "gold_match": true,
+            "label": "A_j32",
+            "n_facts_match": true,
+            "prompt_match": true
+          },
+          {
+            "gold_match": true,
+            "label": "A_j64",
+            "n_facts_match": true,
+            "prompt_match": true
+          }
+        ]
+      },
+      "item_a_archived_golds_match": true,
+      "items": {
+        "A": {
+          "golds": {
+            "16": "crep",
+            "24": "clixg",
+            "32": "knalt",
+            "64": "brelt",
+            "8": "crilt"
+          },
+          "n_facts": 128,
+          "path_len": 64,
+          "seed": 148261120,
+          "seed_frozen_match": true,
+          "src": "smixg"
+        },
+        "B": {
+          "golds": {
+            "16": "zudt",
+            "24": "drong",
+            "32": "brund",
+            "64": "crudrk",
+            "8": "flackm"
+          },
+          "n_facts": 128,
+          "path_len": 64,
+          "seed": 148261481,
+          "seed_frozen_match": true,
+          "src": "vong"
+        },
+        "C": {
+          "golds": {
+            "16": "stond",
+            "24": "blek",
+            "32": "whork",
+            "64": "stronm",
+            "8": "zark"
+          },
+          "n_facts": 128,
+          "path_len": 64,
+          "seed": 148261516,
+          "seed_frozen_match": true,
+          "src": "knap"
+        },
+        "D": {
+          "golds": {
+            "16": "blixst",
+            "24": "drind",
+            "32": "blixx",
+            "64": "studt",
+            "8": "pludt"
+          },
+          "n_facts": 128,
+          "path_len": 64,
+          "seed": 148261569,
+          "seed_frozen_match": true,
+          "src": "bran"
+        }
+      },
+      "row": "archived_certification",
+      "seeds_all_match": true
+    },
+    "discount": 0.75,
+    "dup_pairs": [
+      [
+        "A_j64",
+        "A_j64_dup"
+      ],
+      [
+        "C_j64",
+        "C_j64_dup"
+      ]
+    ],
+    "gate_rate": 21.046,
+    "gate_version": "r98-cost-response-ask-1",
+    "grid_rule": "tier1 (four items at asks 8 and 64) dispatches at a discounted arm-shaped rate of at least 6 tokens/s; tier2 (asks 16 and 32 added, giving every item a 4-point ask sweep) and tier3 (two identical-bytes duplicates at ask 64) dispatch only while the cumulative priced tokens of all admitted tiers stay inside 1500 s; a later tier never rides on top of a refused one",
+    "level": 64,
+    "max_retries_total": 2,
+    "max_tokens": 2048,
+    "position_convention": "reached is the gold-path position of the declared name when the name is on the queried path, else 0; position_class keeps gold / on_path_under / on_path_over / none / off_path / no_answer distinct",
+    "price": {
+      "deep": 1560,
+      "dup": 1560,
+      "shallow": 400
+    },
+    "rows": [
+      "model_resolution",
+      "archived_certification",
+      "items_selected",
+      "anchor_replication",
+      "pre_dispatch_rate",
+      "dispatch_spend",
+      "grid_selected",
+      "cost_response_completion",
+      "cost_response_reasoning",
+      "cost_verdict",
+      "budget_design_precondition",
+      "cost_census",
+      "progress_per_item",
+      "progress_pooled",
+      "progress_verdict",
+      "collapse_replication",
+      "cost_vs_progress",
+      "self_agreement_dups",
+      "turnover_shape",
+      "trace_exposure"
+    ],
+    "scan": 6000,
+    "seed_base": 20261005,
+    "selection": {
+      "budget_s": 1500,
+      "cells": [
+        "A_j8",
+        "A_j64",
+        "B_j8",
+        "B_j64",
+        "C_j8",
+        "C_j64",
+        "D_j8",
+        "D_j64"
+      ],
+      "discount": 0.75,
+      "effective_rate": 15.784,
+      "grid": [
+        8,
+        64
+      ],
+      "grid_name": "asks_8_64",
+      "measured_rate": 21.046,
+      "min_rate": 6.0,
+      "priced_time_s": 496.7,
+      "priced_tokens": 7840,
+      "rule": "tier1 (four items at asks 8 and 64) dispatches at a discounted arm-shaped rate of at least 6 tokens/s; tier2 (asks 16 and 32 added, giving every item a 4-point ask sweep) and tier3 (two identical-bytes duplicates at ask 64) dispatch only while the cumulative priced tokens of all admitted tiers stay inside 1500 s; a later tier never rides on top of a refused one",
+      "status": {
+        "tier1_wall": "dispatched",
+        "tier2_sweep": "refused_by_rate_floor",
+        "tier3_dup": "refused_by_rate_floor"
+      },
+      "tier_plan": [
+        {
+          "cells": [
+            "A_j8",
+            "A_j64",
+            "B_j8",
+            "B_j64",
+            "C_j8",
+            "C_j64",
+            "D_j8",
+            "D_j64"
+          ],
+          "priced_cumulative": 7840,
+          "tier": "tier1_wall"
+        },
+        {
+          "cells": [
+            "A_j16",
+            "A_j24",
+            "A_j32",
+            "B_j16",
+            "B_j24",
+            "B_j32",
+            "C_j16",
+            "C_j24",
+            "C_j32",
+            "D_j16",
+            "D_j24",
+            "D_j32"
+          ],
+          "priced_cumulative": 26560,
+          "tier": "tier2_sweep"
+        },
+        {
+          "cells": [
+            "A_j64_dup",
+            "C_j64_dup"
+          ],
+          "priced_cumulative": 29680,
+          "tier": "tier3_dup"
+        }
+      ],
+      "verdict": "dispatch"
+    },
+    "tier_plan": [
+      {
+        "cells": [
+          "A_j8",
+          "A_j64",
+          "B_j8",
+          "B_j64",
+          "C_j8",
+          "C_j64",
+          "D_j8",
+          "D_j64"
+        ],
+        "priced_cumulative": 7840,
+        "tier": "tier1_wall"
+      },
+      {
+        "cells": [
+          "A_j16",
+          "A_j24",
+          "A_j32",
+          "B_j16",
+          "B_j24",
+          "B_j32",
+          "C_j16",
+          "C_j24",
+          "C_j32",
+          "D_j16",
+          "D_j24",
+          "D_j32"
+        ],
+        "priced_cumulative": 26560,
+        "tier": "tier2_sweep"
+      },
+      {
+        "cells": [
+          "A_j64_dup",
+          "C_j64_dup"
+        ],
+        "priced_cumulative": 29680,
+        "tier": "tier3_dup"
+      }
+    ]
+  },
+  "registered_rules": {
+    "bars": {
+      "exact_permutation_max_n": 8,
+      "min_delivered_cells": 4,
+      "p_max": 0.05,
+      "perm_n": 2000,
+      "perm_seed": 20261228,
+      "rho_min": 0.5,
+      "slope_bar": 8.0
+    },
+    "cost_status": "flat_constant is a measured verdict, not a missing measurement: a constant cost series has undefined Spearman and reads binds: no",
+    "grid": "tier1 (four items at asks 8 and 64) dispatches at a discounted arm-shaped rate of at least 6 tokens/s; tier2 (asks 16 and 32 added, giving every item a 4-point ask sweep) and tier3 (two identical-bytes duplicates at ask 64) dispatch only while the cumulative priced tokens of all admitted tiers stay inside 1500 s; a later tier never rides on top of a refused one",
+    "n4_note": "with 4 points the smallest attainable two-sided permutation p is 0.0833, above the 0.05 bar",
+    "permutation_floor": "the permutation test is two-sided, so the smallest attainable p at n points is 2/n!: 1/12 at n = 4, 1/60 at n = 5. A 4-point arm cannot clear p < 0.05 however clean the curve is, so a per-item cost row over 4 asks is descriptive and the pooled row is the evaluable one",
+    "position_convention": "reached is the gold-path position of the declared name when the name is on the queried path, else 0",
+    "progress_shape": "a full-sweep Spearman cancels tracking against collapse, so tracking is read as the prefix census and the segment at or below ask 32"
+  },
+  "rows": {
+    "anchor_replication": {
+      "archived_declared_r61": "trackst",
+      "cap": 2048,
+      "completion_tokens": 350,
+      "declared": "trackst",
+      "delivered": true,
+      "elapsed_s": 16.63,
+      "error": null,
+      "finish_reason": "stop",
+      "gold": "trackst",
+      "label": "A48_j8_probe1",
+      "rate_tok_s": 21.046,
+      "reasoning_tokens": 346,
+      "replicates_archived_declared": true
+    },
+    "archived_certification": {
+      "anchor": {
+        "expected16": "068bc6a1fb0620fb",
+        "match": true,
+        "n_facts": 96,
+        "seed": 116261051,
+        "yesno_digest16": "068bc6a1fb0620fb"
+      },
+      "archived_prompt_identity": {
+        "all_match": true,
+        "cells": [
+          {
+            "gold_match": true,
+            "label": "A48_j8",
+            "n_facts_match": true,
+            "prompt_match": true
+          },
+          {
+            "gold_match": true,
+            "label": "A_j8",
+            "n_facts_match": true,
+            "prompt_match": true
+          },
+          {
+            "gold_match": true,
+            "label": "A_j32",
+            "n_facts_match": true,
+            "prompt_match": true
+          },
+          {
+            "gold_match": true,
+            "label": "A_j64",
+            "n_facts_match": true,
+            "prompt_match": true
+          }
+        ]
+      },
+      "item_a_archived_golds_match": true,
+      "items": {
+        "A": {
+          "golds": {
+            "16": "crep",
+            "24": "clixg",
+            "32": "knalt",
+            "64": "brelt",
+            "8": "crilt"
+          },
+          "n_facts": 128,
+          "path_len": 64,
+          "seed": 148261120,
+          "seed_frozen_match": true,
+          "src": "smixg"
+        },
+        "B": {
+          "golds": {
+            "16": "zudt",
+            "24": "drong",
+            "32": "brund",
+            "64": "crudrk",
+            "8": "flackm"
+          },
+          "n_facts": 128,
+          "path_len": 64,
+          "seed": 148261481,
+          "seed_frozen_match": true,
+          "src": "vong"
+        },
+        "C": {
+          "golds": {
+            "16": "stond",
+            "24": "blek",
+            "32": "whork",
+            "64": "stronm",
+            "8": "zark"
+          },
+          "n_facts": 128,
+          "path_len": 64,
+          "seed": 148261516,
+          "seed_frozen_match": true,
+          "src": "knap"
+        },
+        "D": {
+          "golds": {
+            "16": "blixst",
+            "24": "drind",
+            "32": "blixx",
+            "64": "studt",
+            "8": "pludt"
+          },
+          "n_facts": 128,
+          "path_len": 64,
+          "seed": 148261569,
+          "seed_frozen_match": true,
+          "src": "bran"
+        }
+      },
+      "row": "archived_certification",
+      "seeds_all_match": true
+    },
+    "budget_design_precondition": {
+      "consequence": "a budget-controlled arm is expressible on this column",
+      "items_with_both_cost_axes_flat": 0,
+      "row": "budget_design_precondition",
+      "state": "mixed"
+    },
+    "collapse_replication": {
+      "archived_shape": {
+        "max_position_reached": 35,
+        "plateau_completion_range": [
+          1556,
+          1558
+        ],
+        "prefix_mastered_j": 32
+      },
+      "items_with_shape": [
+        "A",
+        "C",
+        "D"
+      ],
+      "n_items_swept": 4,
+      "note": "the archived shape is gold at asks 8, 16 and 32 and not delivered_correct at ask 64",
+      "per_item": {
+        "A": {
+          "ask64_class": "no_answer",
+          "ask64_reached": 0,
+          "ask64_state": "delivered_wrong",
+          "gold_asks": [
+            8
+          ],
+          "row": "collapse_shape",
+          "shape": "tracks_then_collapses",
+          "swept_asks": [
+            8
+          ],
+          "tracked_cutoff_ask": 32
+        },
+        "B": {
+          "ask64_class": "gold",
+          "ask64_reached": 64,
+          "ask64_state": "delivered_correct",
+          "gold_asks": [
+            8
+          ],
+          "row": "collapse_shape",
+          "shape": "no_collapse",
+          "swept_asks": [
+            8
+          ],
+          "tracked_cutoff_ask": 32
+        },
+        "C": {
+          "ask64_class": "none",
+          "ask64_reached": 0,
+          "ask64_state": "delivered_wrong",
+          "gold_asks": [
+            8
+          ],
+          "row": "collapse_shape",
+          "shape": "tracks_then_collapses",
+          "swept_asks": [
+            8
+          ],
+          "tracked_cutoff_ask": 32
+        },
+        "D": {
+          "ask64_class": "none",
+          "ask64_reached": 0,
+          "ask64_state": "delivered_wrong",
+          "gold_asks": [
+            8
+          ],
+          "row": "collapse_shape",
+          "shape": "tracks_then_collapses",
+          "swept_asks": [
+            8
+          ],
+          "tracked_cutoff_ask": 32
+        }
+      },
+      "verdict": "reproduces"
+    },
+    "cost_census": {
+      "distinct_counts": 8,
+      "finish_reasons": {
+        "stop": 9
+      },
+      "n_records": 9,
+      "plateaus": {
+        "1556": [
+          "07da52f82dfb0eb17b14202f6de9f0d87e0e983507d00e5f73cdc23d9fce076f",
+          "14e9d59ba8d48de8477938a29c5d64fa379b32e193b8612ad5c87108b51e7238"
+        ]
+      },
+      "row": "cost_census",
+      "unused_rung": {
+        "A48_j8_probe1": 1698,
+        "A_j64": 490,
+        "A_j8": 1693,
+        "B_j64": 491,
+        "B_j8": 1721,
+        "C_j64": 492,
+        "C_j8": 1738,
+        "D_j64": 492,
+        "D_j8": 1561
+      }
+    },
+    "cost_response_completion": {
+      "per_item": {
+        "A": {
+          "axis": "ask_j",
+          "bars": {
+            "min_delivered_cells": 4,
+            "p_max": 0.05,
+            "perm_method_at_this_n": {
+              "method": "exact",
+              "null_size": "2! enumerations, duplicate rankings folded"
+            },
+            "perm_n": 2000,
+            "perm_seed": 20261228,
+            "rho_min": 0.5
+          },
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "distinct_values": [
+            355,
+            1558
+          ],
+          "field": "completion_tokens",
+          "min_attainable_p": 1.0,
+          "n_cells": 2,
+          "n_delivered": 2,
+          "note": "fewer than 4 delivered cells on this axis",
+          "p": null,
+          "rho": null,
+          "slope": null,
+          "status": "not_evaluable",
+          "values": {
+            "A_j64": 1558,
+            "A_j8": 355
+          }
+        },
+        "B": {
+          "axis": "ask_j",
+          "bars": {
+            "min_delivered_cells": 4,
+            "p_max": 0.05,
+            "perm_method_at_this_n": {
+              "method": "exact",
+              "null_size": "2! enumerations, duplicate rankings folded"
+            },
+            "perm_n": 2000,
+            "perm_seed": 20261228,
+            "rho_min": 0.5
+          },
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "distinct_values": [
+            327,
+            1557
+          ],
+          "field": "completion_tokens",
+          "min_attainable_p": 1.0,
+          "n_cells": 2,
+          "n_delivered": 2,
+          "note": "fewer than 4 delivered cells on this axis",
+          "p": null,
+          "rho": null,
+          "slope": null,
+          "status": "not_evaluable",
+          "values": {
+            "B_j64": 1557,
+            "B_j8": 327
+          }
+        },
+        "C": {
+          "axis": "ask_j",
+          "bars": {
+            "min_delivered_cells": 4,
+            "p_max": 0.05,
+            "perm_method_at_this_n": {
+              "method": "exact",
+              "null_size": "2! enumerations, duplicate rankings folded"
+            },
+            "perm_n": 2000,
+            "perm_seed": 20261228,
+            "rho_min": 0.5
+          },
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "distinct_values": [
+            310,
+            1556
+          ],
+          "field": "completion_tokens",
+          "min_attainable_p": 1.0,
+          "n_cells": 2,
+          "n_delivered": 2,
+          "note": "fewer than 4 delivered cells on this axis",
+          "p": null,
+          "rho": null,
+          "slope": null,
+          "status": "not_evaluable",
+          "values": {
+            "C_j64": 1556,
+            "C_j8": 310
+          }
+        },
+        "D": {
+          "axis": "ask_j",
+          "bars": {
+            "min_delivered_cells": 4,
+            "p_max": 0.05,
+            "perm_method_at_this_n": {
+              "method": "exact",
+              "null_size": "2! enumerations, duplicate rankings folded"
+            },
+            "perm_n": 2000,
+            "perm_seed": 20261228,
+            "rho_min": 0.5
+          },
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "distinct_values": [
+            487,
+            1556
+          ],
+          "field": "completion_tokens",
+          "min_attainable_p": 1.0,
+          "n_cells": 2,
+          "n_delivered": 2,
+          "note": "fewer than 4 delivered cells on this axis",
+          "p": null,
+          "rho": null,
+          "slope": null,
+          "status": "not_evaluable",
+          "values": {
+            "D_j64": 1556,
+            "D_j8": 487
+          }
+        }
+      },
+      "pooled_across_items": {
+        "axis": "ask_j",
+        "bars": {
+          "min_delivered_cells": 4,
+          "p_max": 0.05,
+          "perm_method_at_this_n": {
+            "method": "exact",
+            "null_size": "8! enumerations, duplicate rankings folded"
+          },
+          "perm_n": 2000,
+          "perm_seed": 20261228,
+          "rho_min": 0.5
+        },
+        "binds": "yes",
+        "can_bind_at_this_n": true,
+        "distinct_values": [
+          310,
+          327,
+          355,
+          487,
+          1556,
+          1557,
+          1558
+        ],
+        "field": "completion_tokens",
+        "min_attainable_p": 5e-05,
+        "n_cells": 8,
+        "n_delivered": 8,
+        "note": "rho >= 0.5 and p < 0.05; {\"method\": \"exact\", \"null_size\": \"8! enumerations, duplicate rankings folded\"}; the slope bar 8.0 tokens per hop is descriptive here (issue #287 registers the rho and p bars)",
+        "p": 0.0286,
+        "range": 1248,
+        "rho": 0.8781,
+        "shape": "rises_with_ask",
+        "slope": 21.1964,
+        "slope_bar": 8.0,
+        "status": "measured",
+        "values": {
+          "A_j64": 1558,
+          "A_j8": 355,
+          "B_j64": 1557,
+          "B_j8": 327,
+          "C_j64": 1556,
+          "C_j8": 310,
+          "D_j64": 1556,
+          "D_j8": 487
+        }
+      }
+    },
+    "cost_response_reasoning": {
+      "per_item": {
+        "A": {
+          "axis": "ask_j",
+          "bars": {
+            "min_delivered_cells": 4,
+            "p_max": 0.05,
+            "perm_method_at_this_n": {
+              "method": "exact",
+              "null_size": "2! enumerations, duplicate rankings folded"
+            },
+            "perm_n": 2000,
+            "perm_seed": 20261228,
+            "rho_min": 0.5
+          },
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "distinct_values": [
+            351,
+            1553
+          ],
+          "field": "reasoning_tokens",
+          "min_attainable_p": 1.0,
+          "n_cells": 2,
+          "n_delivered": 2,
+          "note": "fewer than 4 delivered cells on this axis",
+          "p": null,
+          "rho": null,
+          "slope": null,
+          "status": "not_evaluable",
+          "values": {
+            "A_j64": 1553,
+            "A_j8": 351
+          }
+        },
+        "B": {
+          "axis": "ask_j",
+          "bars": {
+            "min_delivered_cells": 4,
+            "p_max": 0.05,
+            "perm_method_at_this_n": {
+              "method": "exact",
+              "null_size": "2! enumerations, duplicate rankings folded"
+            },
+            "perm_n": 2000,
+            "perm_seed": 20261228,
+            "rho_min": 0.5
+          },
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "distinct_values": [
+            322,
+            1553
+          ],
+          "field": "reasoning_tokens",
+          "min_attainable_p": 1.0,
+          "n_cells": 2,
+          "n_delivered": 2,
+          "note": "fewer than 4 delivered cells on this axis",
+          "p": null,
+          "rho": null,
+          "slope": null,
+          "status": "not_evaluable",
+          "values": {
+            "B_j64": 1553,
+            "B_j8": 322
+          }
+        },
+        "C": {
+          "axis": "ask_j",
+          "bars": {
+            "min_delivered_cells": 4,
+            "p_max": 0.05,
+            "perm_method_at_this_n": {
+              "method": "exact",
+              "null_size": "2! enumerations, duplicate rankings folded"
+            },
+            "perm_n": 2000,
+            "perm_seed": 20261228,
+            "rho_min": 0.5
+          },
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "distinct_values": [
+            306,
+            1553
+          ],
+          "field": "reasoning_tokens",
+          "min_attainable_p": 1.0,
+          "n_cells": 2,
+          "n_delivered": 2,
+          "note": "fewer than 4 delivered cells on this axis",
+          "p": null,
+          "rho": null,
+          "slope": null,
+          "status": "not_evaluable",
+          "values": {
+            "C_j64": 1553,
+            "C_j8": 306
+          }
+        },
+        "D": {
+          "axis": "ask_j",
+          "bars": {
+            "min_delivered_cells": 4,
+            "p_max": 0.05,
+            "perm_method_at_this_n": {
+              "method": "exact",
+              "null_size": "2! enumerations, duplicate rankings folded"
+            },
+            "perm_n": 2000,
+            "perm_seed": 20261228,
+            "rho_min": 0.5
+          },
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "distinct_values": [
+            482,
+            1553
+          ],
+          "field": "reasoning_tokens",
+          "min_attainable_p": 1.0,
+          "n_cells": 2,
+          "n_delivered": 2,
+          "note": "fewer than 4 delivered cells on this axis",
+          "p": null,
+          "rho": null,
+          "slope": null,
+          "status": "not_evaluable",
+          "values": {
+            "D_j64": 1553,
+            "D_j8": 482
+          }
+        }
+      },
+      "pooled_across_items": {
+        "axis": "ask_j",
+        "bars": {
+          "min_delivered_cells": 4,
+          "p_max": 0.05,
+          "perm_method_at_this_n": {
+            "method": "exact",
+            "null_size": "8! enumerations, duplicate rankings folded"
+          },
+          "perm_n": 2000,
+          "perm_seed": 20261228,
+          "rho_min": 0.5
+        },
+        "binds": "yes",
+        "can_bind_at_this_n": true,
+        "distinct_values": [
+          306,
+          322,
+          351,
+          482,
+          1553
+        ],
+        "field": "reasoning_tokens",
+        "min_attainable_p": 5e-05,
+        "n_cells": 8,
+        "n_delivered": 8,
+        "note": "rho >= 0.5 and p < 0.05; {\"method\": \"exact\", \"null_size\": \"8! enumerations, duplicate rankings folded\"}; the slope bar 8.0 tokens per hop is descriptive here (issue #287 registers the rho and p bars)",
+        "p": 0.0286,
+        "range": 1247,
+        "rho": 0.93,
+        "shape": "rises_with_ask",
+        "slope": 21.2098,
+        "slope_bar": 8.0,
+        "status": "measured",
+        "values": {
+          "A_j64": 1553,
+          "A_j8": 351,
+          "B_j64": 1553,
+          "B_j8": 322,
+          "C_j64": 1553,
+          "C_j8": 306,
+          "D_j64": 1553,
+          "D_j8": 482
+        }
+      }
+    },
+    "cost_verdict": {
+      "binds_yes_series": 0,
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "not_evaluable_series": 8,
+      "row": "cost_verdict",
+      "series_total": 8,
+      "verdict": "binds_on_none_with_un-evaluable_cells"
+    },
+    "cost_vs_progress": {
+      "n_cells": 4,
+      "note": "descriptive: does a cell that walks further cost more, over cells at ask 16 and above",
+      "p": 1.0,
+      "rho": 0.2722
+    },
+    "dispatch_spend": {
+      "arm_wall_s": 366.0,
+      "cap": 40,
+      "completion_tokens": 7706,
+      "dispatched": 8,
+      "measure_probe": 1,
+      "owed_not_dispatched": [],
+      "reasoning_tokens": 7673,
+      "registered": 8,
+      "retries": 0,
+      "total_completions_consumed": 9
+    },
+    "grid_selected": {
+      "budget_s": 1500,
+      "grid": [
+        8,
+        64
+      ],
+      "name": "asks_8_64",
+      "priced_time_s": 496.7,
+      "priced_tokens": 7840,
+      "rule": "tier1 (four items at asks 8 and 64) dispatches at a discounted arm-shaped rate of at least 6 tokens/s; tier2 (asks 16 and 32 added, giving every item a 4-point ask sweep) and tier3 (two identical-bytes duplicates at ask 64) dispatch only while the cumulative priced tokens of all admitted tiers stay inside 1500 s; a later tier never rides on top of a refused one",
+      "status": {
+        "tier1_wall": "dispatched",
+        "tier2_sweep": "refused_by_rate_floor",
+        "tier3_dup": "refused_by_rate_floor"
+      },
+      "tier_plan": [
+        {
+          "cells": [
+            "A_j8",
+            "A_j64",
+            "B_j8",
+            "B_j64",
+            "C_j8",
+            "C_j64",
+            "D_j8",
+            "D_j64"
+          ],
+          "priced_cumulative": 7840,
+          "tier": "tier1_wall"
+        },
+        {
+          "cells": [
+            "A_j16",
+            "A_j24",
+            "A_j32",
+            "B_j16",
+            "B_j24",
+            "B_j32",
+            "C_j16",
+            "C_j24",
+            "C_j32",
+            "D_j16",
+            "D_j24",
+            "D_j32"
+          ],
+          "priced_cumulative": 26560,
+          "tier": "tier2_sweep"
+        },
+        {
+          "cells": [
+            "A_j64_dup",
+            "C_j64_dup"
+          ],
+          "priced_cumulative": 29680,
+          "tier": "tier3_dup"
+        }
+      ]
+    },
+    "items_selected": {
+      "item_a_is_the_archived_item": true,
+      "level": 64,
+      "row": "items_selected",
+      "scan": 6000,
+      "seed_base": 20261005,
+      "seeds": {
+        "A": 148261120,
+        "B": 148261481,
+        "C": 148261516,
+        "D": 148261569
+      },
+      "selection_rule": "seed-ordered scan of the generator's own items at level 64, keep facts == 128 (load floor C = 2), take the first four"
+    },
+    "model_resolution": {
+      "registry_size": 1,
+      "serves_configured_column": true
+    },
+    "pre_dispatch_rate": {
+      "discount": 0.75,
+      "effective_tok_s": 15.784,
+      "shape": "arm-shaped generation on panel bytes at cap 2048 (issue #255)",
+      "value_tok_s": 21.046
+    },
+    "progress_per_item": {
+      "A": {
+        "full_sweep": {
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "min_attainable_p": 1.0,
+          "n": 2,
+          "n_delivered": 2,
+          "note": "fewer than 4 delivered cells",
+          "p": null,
+          "rho": null
+        },
+        "max_position_reached": 8,
+        "n_cells": 2,
+        "prefix_mastered_j": 8,
+        "reached_equals_ask_cells": 1,
+        "tracked_segment": {
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "min_attainable_p": 2.0,
+          "n": 1,
+          "n_delivered": 1,
+          "note": "fewer than 4 delivered cells",
+          "p": null,
+          "rho": null,
+          "segment_cutoff_ask": 8
+        }
+      },
+      "B": {
+        "full_sweep": {
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "min_attainable_p": 1.0,
+          "n": 2,
+          "n_delivered": 2,
+          "note": "fewer than 4 delivered cells",
+          "p": null,
+          "rho": null
+        },
+        "max_position_reached": 64,
+        "n_cells": 2,
+        "prefix_mastered_j": 64,
+        "reached_equals_ask_cells": 2,
+        "tracked_segment": {
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "min_attainable_p": 1.0,
+          "n": 2,
+          "n_delivered": 2,
+          "note": "fewer than 4 delivered cells",
+          "p": null,
+          "rho": null,
+          "segment_cutoff_ask": 64
+        }
+      },
+      "C": {
+        "full_sweep": {
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "min_attainable_p": 1.0,
+          "n": 2,
+          "n_delivered": 2,
+          "note": "fewer than 4 delivered cells",
+          "p": null,
+          "rho": null
+        },
+        "max_position_reached": 8,
+        "n_cells": 2,
+        "prefix_mastered_j": 8,
+        "reached_equals_ask_cells": 1,
+        "tracked_segment": {
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "min_attainable_p": 2.0,
+          "n": 1,
+          "n_delivered": 1,
+          "note": "fewer than 4 delivered cells",
+          "p": null,
+          "rho": null,
+          "segment_cutoff_ask": 8
+        }
+      },
+      "D": {
+        "full_sweep": {
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "min_attainable_p": 1.0,
+          "n": 2,
+          "n_delivered": 2,
+          "note": "fewer than 4 delivered cells",
+          "p": null,
+          "rho": null
+        },
+        "max_position_reached": 8,
+        "n_cells": 2,
+        "prefix_mastered_j": 8,
+        "reached_equals_ask_cells": 1,
+        "tracked_segment": {
+          "binds": "not_evaluable",
+          "can_bind_at_this_n": false,
+          "min_attainable_p": 2.0,
+          "n": 1,
+          "n_delivered": 1,
+          "note": "fewer than 4 delivered cells",
+          "p": null,
+          "rho": null,
+          "segment_cutoff_ask": 8
+        }
+      }
+    },
+    "progress_pooled": {
+      "full_sweep": {
+        "binds": "no",
+        "can_bind_at_this_n": true,
+        "min_attainable_p": 5e-05,
+        "n": 8,
+        "n_delivered": 8,
+        "note": "rho >= 0.5 and p < 0.05; {\"method\": \"exact\", \"null_size\": \"8! enumerations, duplicate rankings folded\"}",
+        "p": 0.1429,
+        "rho": -0.4781
+      },
+      "max_position_reached": 64,
+      "n_cells": 8,
+      "prefix_mastered_j": 64,
+      "reached_equals_ask_cells": 5,
+      "tracked_segment": {
+        "binds": "no",
+        "can_bind_at_this_n": true,
+        "min_attainable_p": 5e-05,
+        "n": 8,
+        "n_delivered": 8,
+        "note": "rho >= 0.5 and p < 0.05; {\"method\": \"exact\", \"null_size\": \"8! enumerations, duplicate rankings folded\"}",
+        "p": 0.1429,
+        "rho": -0.4781,
+        "segment_cutoff_ask": 64
+      }
+    },
+    "progress_verdict": {
+      "cutoff_ask": 32,
+      "items": 4,
+      "items_with_prefix_mastered_at_or_above_cutoff": 1,
+      "items_with_segment_binds_yes": 0,
+      "note": "the segment row can only bind when the group has enough points (see can_bind_at_this_n); the prefix census is the per-item readout",
+      "verdict": "mixed"
+    },
+    "self_agreement_dups": {
+      "A_j64_vs_A_j64_dup": {
+        "note": "a member of the pair did not dispatch",
+        "verdict": "not_evaluable"
+      },
+      "C_j64_vs_C_j64_dup": {
+        "note": "a member of the pair did not dispatch",
+        "verdict": "not_evaluable"
+      }
+    },
+    "trace_exposure": {
+      "answer_only_in_trace": 0,
+      "distinct_msg_field_sets": [
+        [
+          "content",
+          "reasoning_content",
+          "role"
+        ]
+      ],
+      "gold_name_present_in_trace_labels": [
+        "A_j64",
+        "C_j64",
+        "D_j64"
+      ],
+      "note": "the visible channel is the readout; every cell in this round carries the gold node name inside the printed fact block, so a trace substring hit is not evidence of an unsurfaced terminal",
+      "row": "trace_exposure",
+      "supply_field": {
+        "A_j64": "reasoning_content",
+        "A_j8": "reasoning_content",
+        "B_j64": "reasoning_content",
+        "B_j8": "reasoning_content",
+        "C_j64": "reasoning_content",
+        "C_j8": "reasoning_content",
+        "D_j64": "reasoning_content",
+        "D_j8": "reasoning_content"
+      }
+    },
+    "turnover_shape": {
+      "by_position_class": {
+        "gold": 5,
+        "no_answer": 1,
+        "none": 2
+      },
+      "cells": 8,
+      "delivered_correct": 5,
+      "note": "exploratory: the frozen confirmatory floor is n = 40 (pins.json); this interval is descriptive",
+      "wilson95_descriptive": [
+        0.3057,
+        0.8632
+      ]
+    }
+  },
+  "selection": {
+    "budget_s": 1500,
+    "cells": [
+      "A_j8",
+      "A_j64",
+      "B_j8",
+      "B_j64",
+      "C_j8",
+      "C_j64",
+      "D_j8",
+      "D_j64"
+    ],
+    "discount": 0.75,
+    "effective_rate": 15.784,
+    "grid": [
+      8,
+      64
+    ],
+    "grid_name": "asks_8_64",
+    "measured_rate": 21.046,
+    "min_rate": 6.0,
+    "priced_time_s": 496.7,
+    "priced_tokens": 7840,
+    "rule": "tier1 (four items at asks 8 and 64) dispatches at a discounted arm-shaped rate of at least 6 tokens/s; tier2 (asks 16 and 32 added, giving every item a 4-point ask sweep) and tier3 (two identical-bytes duplicates at ask 64) dispatch only while the cumulative priced tokens of all admitted tiers stay inside 1500 s; a later tier never rides on top of a refused one",
+    "status": {
+      "tier1_wall": "dispatched",
+      "tier2_sweep": "refused_by_rate_floor",
+      "tier3_dup": "refused_by_rate_floor"
+    },
+    "tier_plan": [
+      {
+        "cells": [
+          "A_j8",
+          "A_j64",
+          "B_j8",
+          "B_j64",
+          "C_j8",
+          "C_j64",
+          "D_j8",
+          "D_j64"
+        ],
+        "priced_cumulative": 7840,
+        "tier": "tier1_wall"
+      },
+      {
+        "cells": [
+          "A_j16",
+          "A_j24",
+          "A_j32",
+          "B_j16",
+          "B_j24",
+          "B_j32",
+          "C_j16",
+          "C_j24",
+          "C_j32",
+          "D_j16",
+          "D_j24",
+          "D_j32"
+        ],
+        "priced_cumulative": 26560,
+        "tier": "tier2_sweep"
+      },
+      {
+        "cells": [
+          "A_j64_dup",
+          "C_j64_dup"
+        ],
+        "priced_cumulative": 29680,
+        "tier": "tier3_dup"
+      }
+    ],
+    "verdict": "dispatch"
+  }
+}

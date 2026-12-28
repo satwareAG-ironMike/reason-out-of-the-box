@@ -5,6 +5,45 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-28 (nightly round 98, issue #65): the cost does move with the ask at the 8-to-64 contrast, and the flatness is an interior plateau
+
+- `research/nightly-2026-12-28-0400/`: instrument `cost_response_ask_r98.py` (`--selftest` 102
+  checks, 18 labelled negative controls each seen failing; `--measure`, `--plan`, `--run`,
+  `--recompute`, `--check-readme`), `gate.json` with the plan blob published as a re-derivable
+  `plan_seed` plus its own `assembled_sha256`, `measure.json`, `sampler.json`, `prompts.jsonl`,
+  `prompts_text.jsonl`, `raw.jsonl` (8 records), `summary.json`, `README.md`. Four level-64
+  load-floor items (the archived one plus seeds 148261481, 148261516, 148261569), asks 8 and 64,
+  `temperature` 0, 9 completions of the 40-prompt reservation.
+- Paid issue #287's registered cost-response row, in the opposite direction from the proposal's
+  expectation at the coarse contrast: pooled over 8 delivered cells the cost rises with the ask
+  (rho 0.8781 completion, 0.93 reasoning, OLS slope 21.2 tokens per hop, exact-enumeration null
+  p 0.0286). The flatness round 97 measured is confined to the interior: four distinct items all
+  pinned at 1553 `reasoning_tokens` and 1556 to 1558 completion tokens at ask 64, with 1556 shared
+  by two distinct prompt digests (issue #281 plateau). Deep wall pays out 1 of 4 items with 490 to
+  492 tokens of the 2048 rung unused and `finish_reason` `stop`; `A_j64` is a format failure
+  (`no_answer`), not a depth failure (issue #252).
+- Registered measurement-design gap found and filed: the registered permutation test is two-sided,
+  so the smallest attainable p at n points is 2/n! (1/12 at n = 4, 1/60 at n = 5), and a 4-point
+  arm reads `binds: no` whatever the data does. The instrument prints `can_bind_at_this_n` and
+  `min_attainable_p` on every cost and progress row and enumerates the null exactly at n at or
+  below 8; it also separates tracking from collapse, because a full-sweep Spearman cancels a
+  monotone prefix against a post-turnover `none` (this firing's pooled progress rho -0.4781,
+  p 0.1429).
+- Disclosed instrument change, made before any panel cell dispatched and while no registered row
+  existed: the first arm-shaped rate probe on this slot read 2.913 tokens/s (145.21 s for 423
+  tokens) and refused every tier; the instrument was changed to take at most one re-probe when the
+  first falls below the 6 tokens/s floor and to price against the mean of the two. The published
+  `measure.json` records the 21.046 tokens/s probe; the refused reading is recorded in the round
+  README and on issue #255. Tier2 (12 cells, 26,560 priced tokens, 1,683 s against the 1500 s
+  budget) and tier3 (2 duplicate cells) are refused and registered owed.
+- Literature placement only, abstract-level, 10 free-API calls, no archive entry added:
+  arXiv:2408.03314, arXiv:2501.19393, arXiv:2502.07266, arXiv:2507.14417, arXiv:2305.18654,
+  arXiv:2505.05410.
+- Left unchanged, with reason: root and child `AGENTS.md` files (the round's contracts are
+  unchanged; the `plan_seed` shape and the 4-point floor are carried by the round README and the
+  new issue), `archive/` (no paper archived), `evaluation/frozen/` (untouched), `generators/`
+  (untouched), `.github` and rulesets (never touched by a round).
+
 ### 2026-12-13 (doc collection, issue #83): intro pages synced with the queue and the cap state
 
 - Collected window: the 14 days to 2026-12-13 on `origin/main`. Nothing merged in the window:
