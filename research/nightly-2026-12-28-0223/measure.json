@@ -1,0 +1,24 @@
+{
+  "anchor_dispatch_consumes_prompt": true,
+  "arm_shaped_probe": {
+    "archived_declared_r61": "trackst",
+    "cap": 2048,
+    "completion_tokens": 320,
+    "declared": "trackst",
+    "elapsed_s": 7.73,
+    "error": null,
+    "finish_reason": "stop",
+    "gold": "trackst",
+    "label": "A48_j8",
+    "rate_tok_s": 41.397,
+    "replicates_archived_declared": true
+  },
+  "measured_rate_tok_s": 41.397,
+  "model_resolution": {
+    "registry_size": 1,
+    "serves_configured_column": true
+  },
+  "note": "issue #255: the rate a panel is priced against is measured on an arm-shaped generation on panel bytes, not on a short probe; the discount is registered",
+  "registry_size": 1,
+  "row_model_resolution": "model_resolution"
+}
