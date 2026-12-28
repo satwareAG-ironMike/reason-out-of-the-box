@@ -93,6 +93,14 @@ maintainer owns deletion or relocation. Durable conclusions do not stay here: th
   blob differs from the compact sorted-key sha256 of `gate.json` with its own `blob` field removed,
   when any `raw.jsonl` record carries a different blob, or when it cites a 64 hex blob that is
   neither this gate's nor a certified archive's.
+- Two hashes, not one (round 97 shape, issue #137): a gate that emits result rows after the dispatch
+  pins `blob` as the frozen **plan** blob - the compact sorted-key sha256 of the gate seed, which is
+  what every `raw.jsonl` record must carry - and gives the assembled gate its own
+  `assembled_sha256` over every emitted row including that `blob`. `--check-readme` then checks the
+  plan blob against the records and the assembled hash against the gate; `--recompute` re-derives
+  the plan blob from its seed inputs and refuses the rebuild when the records disagree with it,
+  never copying it from the gate file. A README or comment that quotes "the gate blob" must name
+  which of the two it means.
 
 ## Verification
 
